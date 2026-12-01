@@ -1914,7 +1914,8 @@ export default function App(){
   }
 
   return (
-    <div className="app-shell" style={{background:"#f6f5f2",fontFamily:"'Barlow Condensed',sans-serif",color:"#14223b",display:"flex",flexDirection:"column"}}>
+    <div className="app-shell" style={{position:"relative",isolation:"isolate",background:"#f6f5f2",fontFamily:"'Barlow Condensed',sans-serif",color:"#14223b",display:"flex",flexDirection:"column"}}>
+      <div aria-hidden="true" style={{position:"fixed",inset:0,zIndex:-1,pointerEvents:"none",backgroundImage:"url(/crest.png)",backgroundRepeat:"no-repeat",backgroundPosition:"center 58%",backgroundSize:"min(72vmin,640px)",opacity:0.07}} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Oswald:wght@400;700&display=swap');
         *{box-sizing:border-box}
@@ -1922,6 +1923,7 @@ export default function App(){
         ::-webkit-scrollbar-thumb{background:#cfd6e2;border-radius:2px}
         select option{background:#ffffff}
         .app-shell{height:100vh;height:100dvh;}
+        .app-header button,.app-header .player-count-label{white-space:nowrap;}
         .sidebar-toggle-btn{display:none;}
         @media (max-width:480px){
           .app-header{flex-wrap:wrap;row-gap:8px;padding:8px 12px !important;}
@@ -1952,14 +1954,17 @@ export default function App(){
       `}</style>
 
       {/* HEADER */}
-      <div className="app-header" style={{background:"#16428a",borderBottom:"3px solid #f5b133",padding:"9px 18px",display:"flex",alignItems:"center",gap:12,flexShrink:0}}>
+      <div className="app-header" style={{background:"#16428a",borderBottom:"3px solid #f5b133",padding:"9px 16px",display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
 
 
-        <div>
-          <div className="app-title-main" style={{fontFamily:"'Oswald',sans-serif",fontSize:26,fontWeight:700,letterSpacing:3,color:"#f5b133",lineHeight:1}}>EZRA FM</div>
-          <div style={{fontSize:9.5,color:"#c9d6f2",fontWeight:400,letterSpacing:0.5,marginTop:2}}>EZRA FOOTBALL MANAGER · 선수 능력치 관리</div>
+        <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
+          <img src="/elephant-logo.png" alt="에스라 풋볼 클럽 로고" className="app-title-logo" style={{width:36,height:36,flexShrink:0,display:"block"}} />
+          <div>
+          <div className="app-title-main" style={{fontFamily:"'Oswald',sans-serif",fontSize:23,fontWeight:700,letterSpacing:2,color:"#f5b133",lineHeight:1}}>EZRA FM</div>
+          <div style={{fontSize:9,color:"#c9d6f2",fontWeight:400,letterSpacing:0.3,marginTop:2,whiteSpace:"nowrap"}}>EZRA FOOTBALL MANAGER · 선수 능력치 관리</div>
+          </div>
         </div>
-        <div className="nav-row" style={{display:"flex",gap:3,marginLeft:16,flexWrap:"wrap"}}>
+        <div className="nav-row" style={{display:"flex",gap:3,marginLeft:6,flexWrap:"wrap"}}>
           {NAV.map(n=>(
             <button key={n} onClick={()=>{
               if(n==="베스트 11" && nav!=="베스트 11" && activeMatchId!==null){
