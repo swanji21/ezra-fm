@@ -4,8 +4,8 @@
   "description": "에스라 풋볼 매니저 · 선수 능력치 관리",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#04101f",
-  "theme_color": "#071c34",
+  "background_color": "#f6f5f2",
+  "theme_color": "#16428a",
   "icons": [
     {
       "src": "/icon-192.png",

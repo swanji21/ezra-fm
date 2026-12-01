@@ -164,9 +164,9 @@ const FORMATION_NOTES = {
 
 // 포메이션 라인 연결용 포지션 그룹 (골키퍼는 제외 / 수비 / 미드필더 / 공격수)
 const POSITION_GROUPS = [
-  {key:"def", positions:["CB","LB","RB"], color:"#4499dd"},
-  {key:"mid", positions:["CDM","CM","CAM","LM","RM"], color:"#ffd54f"},
-  {key:"att", positions:["LW","RW","ST"], color:"#ff7043"},
+  {key:"def", positions:["CB","LB","RB"], color:"#1b50a8"},
+  {key:"mid", positions:["CDM","CM","CAM","LM","RM"], color:"#b7860b"},
+  {key:"att", positions:["LW","RW","ST"], color:"#e8711c"},
 ];
 
 // 선수 목록 "포지션별 보기"용 그룹
@@ -207,11 +207,11 @@ function mkAttrs(bias){
 }
 
 function getColor(v){
-  if(v>=85) return "#00e676";
-  if(v>=75) return "#69f0ae";
-  if(v>=65) return "#ffeb3b";
-  if(v>=55) return "#ff9800";
-  return "#ef5350";
+  if(v>=85) return "#15803d";
+  if(v>=75) return "#1f9d55";
+  if(v>=65) return "#b7860b";
+  if(v>=55) return "#e8711c";
+  return "#d8443a";
 }
 
 // 피치 좌표계: x/y 0~100, 실제 필드 경계는 x 3~97, y 3~155 (Pitch의 필드 마킹과 일치)
@@ -250,7 +250,7 @@ function mkPlayer(id,name,pos,age,club,tid,meta,bias){
 }
 
 const INIT_TEAMS = [
-  {id:"t1",name:"FC 서울스타",badge:"⭐",color:"#1e6fbf"},
+  {id:"t1",name:"FC 서울스타",badge:"⭐",color:"#16428a"},
   {id:"t2",name:"부산 유나이티드",badge:"🔥",color:"#c0392b"},
 ];
 
@@ -265,7 +265,7 @@ const INIT_PLAYERS = [
 
 // ---------- UI atoms ----------
 
-const INPUT = {background:"#0c1f38",border:"1px solid #1d4a86",color:"#e6f1ff",borderRadius:4,padding:"5px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,width:"100%",outline:"none"};
+const INPUT = {background:"#ffffff",border:"1px solid #d6d2ca",color:"#14223b",borderRadius:4,padding:"5px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,width:"100%",outline:"none"};
 
 function GoogleIcon(){
   return (
@@ -300,21 +300,21 @@ function Avatar({photo,name,size,color,ovrVal,mode,number,pos}){
 
 function Bar({ab, value, editing, onChange, barColor}){
   const score = abScore(ab, value);                 // 0~100 정규화 점수 (값 없으면 null)
-  const col = barColor || (score!=null ? getColor(score) : "#2f5c99");
+  const col = barColor || (score!=null ? getColor(score) : "#5b6b82");
   return (
     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
-      <span style={{width:92,fontSize:11,color:"#8899aa",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
-        {ab.label}{ab.unit ? <span style={{color:"#4a6a8a"}}> ({ab.unit})</span> : null}
+      <span style={{width:92,fontSize:11,color:"#6b7a90",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
+        {ab.label}{ab.unit ? <span style={{color:"#6b7a90"}}> ({ab.unit})</span> : null}
       </span>
       {editing
         ? <>
             <input type="number" step={ab.unit ? "any" : "1"} value={value===null||value===undefined?"":value} placeholder="-"
               onChange={e=>onChange(e.target.value==="" ? "" : Number(e.target.value))}
               style={{...INPUT,width:64,padding:"2px 6px",fontWeight:700}} />
-            {ab.direction==="low" && <span style={{fontSize:8,color:"#ff9800",flexShrink:0}} title="낮을수록 좋은 지표">↓좋음</span>}
+            {ab.direction==="low" && <span style={{fontSize:8,color:"#e8711c",flexShrink:0}} title="낮을수록 좋은 지표">↓좋음</span>}
           </>
         : <>
-            <div style={{flex:1,height:5,background:"#0c1f38",borderRadius:3,overflow:"hidden"}}>
+            <div style={{flex:1,height:5,background:"#ffffff",borderRadius:3,overflow:"hidden"}}>
               <div style={{width:`${score??0}%`,height:"100%",background:col,borderRadius:3}} />
             </div>
             <span style={{minWidth:44,textAlign:"right",fontSize:12,fontWeight:700,color:col,fontFamily:"'Barlow Condensed',sans-serif"}}>{fmtVal(ab, value)}</span>
@@ -334,11 +334,11 @@ function Radar({attrs, prev, abilities, radar}){
       <div style={{width:size,display:"flex",flexDirection:"column",gap:9,padding:"18px 4px"}}>
         {axes.map(ax=>{const v=radarAxisScore(ax,attrs,abilities); return (
           <div key={ax.id}>
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#8899aa",marginBottom:3}}><span>{ax.label}</span><span style={{color:getColor(v),fontWeight:700}}>{v}</span></div>
-            <div style={{height:6,background:"#0c1f38",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:getColor(v)}}/></div>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#6b7a90",marginBottom:3}}><span>{ax.label}</span><span style={{color:getColor(v),fontWeight:700}}>{v}</span></div>
+            <div style={{height:6,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:getColor(v)}}/></div>
           </div>
         );})}
-        {n===0 && <div style={{fontSize:11,color:"#4a6ea0",textAlign:"center"}}>레이더 축이 없습니다</div>}
+        {n===0 && <div style={{fontSize:11,color:"#6b7a90",textAlign:"center"}}>레이더 축이 없습니다</div>}
       </div>
     );
   }
@@ -350,22 +350,22 @@ function Radar({attrs, prev, abilities, radar}){
   return (
     <svg width={size} height={size} style={{overflow:"visible"}}>
       {[25,50,75,99].map(lvl => (
-        <polygon key={lvl} fill="none" stroke="#1d4a86" strokeWidth={0.7} opacity={0.5}
+        <polygon key={lvl} fill="none" stroke="#cfd6e2" strokeWidth={0.7} opacity={0.5}
           points={axes.map((_,i)=>{const p=pt(i,lvl); return `${p.x},${p.y}`;}).join(" ")} />
       ))}
-      {axes.map((_,i)=>{const p=pt(i,99); return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#1d4a86" strokeWidth={0.7} opacity={0.4} />;  })}
-      {pvals && <path d={path(pvals)} fill="rgba(255,152,0,0.1)" stroke="#ff9800" strokeWidth={1.2} strokeDasharray="4 3" />}
-      <path d={path(vals)} fill="rgba(30,107,168,0.18)" stroke="#4499dd" strokeWidth={2} />
-      {vals.map((v,i)=>{const p=pt(i,v); return <circle key={i} cx={p.x} cy={p.y} r={3.5} fill={getColor(v)} stroke="#04101f" strokeWidth={1} />;  })}
+      {axes.map((_,i)=>{const p=pt(i,99); return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#cfd6e2" strokeWidth={0.7} opacity={0.4} />;  })}
+      {pvals && <path d={path(pvals)} fill="rgba(255,152,0,0.1)" stroke="#e8711c" strokeWidth={1.2} strokeDasharray="4 3" />}
+      <path d={path(vals)} fill="rgba(30,107,168,0.18)" stroke="#1b50a8" strokeWidth={2} />
+      {vals.map((v,i)=>{const p=pt(i,v); return <circle key={i} cx={p.x} cy={p.y} r={3.5} fill={getColor(v)} stroke="#ffffff" strokeWidth={1} />;  })}
       {axes.map((ax,i)=>{const p=pt(i,99); const lx=cx+(p.x-cx)*1.24, ly=cy+(p.y-cy)*1.24;
-        return <text key={ax.id||i} x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={9} fill="#7799bb" fontFamily="'Barlow Condensed',sans-serif" fontWeight={700}>{ax.label}</text>;
+        return <text key={ax.id||i} x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={9} fill="#5b6b82" fontFamily="'Barlow Condensed',sans-serif" fontWeight={700}>{ax.label}</text>;
       })}
     </svg>
   );
 }
 
 // 그룹(기술/신체/정신…)별 레이더 색상
-const RADAR_GROUP_COLORS = ["#4aa3e0","#3ecb8f","#f0a83a","#c07ae0","#e0648a","#4ad0c0","#a0d048","#e0904a"];
+const RADAR_GROUP_COLORS = ["#2a66c9","#1f9d55","#c47a12","#8b5cf6","#d94677","#0e9488","#65a30d","#e8711c"];
 function groupColorAt(i){ return RADAR_GROUP_COLORS[i % RADAR_GROUP_COLORS.length]; }
 
 // 그룹별 색상으로 겹쳐 보이는 레이더 + 그룹 클릭 시 세부 축(능력치) 드릴다운
@@ -387,11 +387,11 @@ function GroupRadar({attrs, groups, abilities, drillGroup, onDrill}){
         <div style={{width:size,display:"flex",flexDirection:"column",gap:9,padding:"14px 8px"}}>
           {abs.map(ab=>{const v=abScore(ab,attrs?.[ab.key])??0;return (
             <div key={ab.key}>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#8899aa",marginBottom:3}}><span>{ab.label}</span><span style={{color:col,fontWeight:700}}>{fmtVal(ab,attrs?.[ab.key])}</span></div>
-              <div style={{height:6,background:"#0c1f38",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:col}}/></div>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#6b7a90",marginBottom:3}}><span>{ab.label}</span><span style={{color:col,fontWeight:700}}>{fmtVal(ab,attrs?.[ab.key])}</span></div>
+              <div style={{height:6,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:col}}/></div>
             </div>
           );})}
-          {n===0 && <div style={{fontSize:11,color:"#4a6ea0",textAlign:"center"}}>이 분류에 세부 축이 없습니다</div>}
+          {n===0 && <div style={{fontSize:11,color:"#6b7a90",textAlign:"center"}}>이 분류에 세부 축이 없습니다</div>}
         </div>
       );
     }
@@ -399,11 +399,11 @@ function GroupRadar({attrs, groups, abilities, drillGroup, onDrill}){
     const path = vs => vs.map((v,i)=>{const p=polar(i,n,v);return `${i===0?"M":"L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`;}).join(" ")+"Z";
     return (
       <svg width={size} height={size} style={{overflow:"visible"}}>
-        {[25,50,75,99].map(lvl=><polygon key={lvl} fill="none" stroke="#1d4a86" strokeWidth={0.7} opacity={0.5} points={abs.map((_,i)=>{const p=polar(i,n,lvl);return `${p.x},${p.y}`;}).join(" ")} />)}
-        {abs.map((_,i)=>{const p=axisPt(i,n);return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#1d4a86" strokeWidth={0.7} opacity={0.4}/>;})}
+        {[25,50,75,99].map(lvl=><polygon key={lvl} fill="none" stroke="#cfd6e2" strokeWidth={0.7} opacity={0.5} points={abs.map((_,i)=>{const p=polar(i,n,lvl);return `${p.x},${p.y}`;}).join(" ")} />)}
+        {abs.map((_,i)=>{const p=axisPt(i,n);return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#cfd6e2" strokeWidth={0.7} opacity={0.4}/>;})}
         <path d={path(vals)} fill={col+"33"} stroke={col} strokeWidth={2}/>
-        {vals.map((v,i)=>{const p=polar(i,n,v);return <circle key={i} cx={p.x} cy={p.y} r={3} fill={col} stroke="#04101f" strokeWidth={1}/>;})}
-        {abs.map((ab,i)=>{const p=axisPt(i,n);const lx=cx+(p.x-cx)*1.2,ly=cy+(p.y-cy)*1.2;return <text key={i} x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={8.5} fill="#9bb8d4" fontFamily="'Barlow Condensed',sans-serif" fontWeight={700}>{ab.label}</text>;})}
+        {vals.map((v,i)=>{const p=polar(i,n,v);return <circle key={i} cx={p.x} cy={p.y} r={3} fill={col} stroke="#ffffff" strokeWidth={1}/>;})}
+        {abs.map((ab,i)=>{const p=axisPt(i,n);const lx=cx+(p.x-cx)*1.2,ly=cy+(p.y-cy)*1.2;return <text key={i} x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={8.5} fill="#5b6b82" fontFamily="'Barlow Condensed',sans-serif" fontWeight={700}>{ab.label}</text>;})}
       </svg>
     );
   }
@@ -418,7 +418,7 @@ function GroupRadar({attrs, groups, abilities, drillGroup, onDrill}){
         {groups.map((g,gi)=>{const v=groupScore(g.id,attrs,abilities);const col=groupColorAt(gi);return (
           <div key={g.id} onClick={()=>onDrill&&onDrill(g.id)} style={{cursor:"pointer"}}>
             <div style={{display:"flex",justifyContent:"space-between",fontSize:11,marginBottom:3}}><span style={{color:col,fontWeight:700}}>{g.name} ▸</span><span style={{color:col,fontWeight:700}}>{v}</span></div>
-            <div style={{height:6,background:"#0c1f38",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:col}}/></div>
+            <div style={{height:6,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}><div style={{width:`${v}%`,height:"100%",background:col}}/></div>
           </div>
         );})}
       </div>
@@ -429,7 +429,7 @@ function GroupRadar({attrs, groups, abilities, drillGroup, onDrill}){
   return (
     <svg width={size} height={size} style={{overflow:"visible"}}>
       {/* 참조 링 (그룹마다 축 수가 달라 공통 그리드는 원으로) */}
-      {[25,50,75,99].map(lvl=><circle key={lvl} cx={cx} cy={cy} r={r*lvl/99} fill="none" stroke="#1d4a86" strokeWidth={0.6} opacity={0.4}/>)}
+      {[25,50,75,99].map(lvl=><circle key={lvl} cx={cx} cy={cy} r={r*lvl/99} fill="none" stroke="#cfd6e2" strokeWidth={0.6} opacity={0.4}/>)}
       {/* 그룹별 폴리곤 겹침 */}
       {activeGroups.map(g=>{
         const gi = groups.indexOf(g);
@@ -445,7 +445,7 @@ function GroupRadar({attrs, groups, abilities, drillGroup, onDrill}){
           </g>
         );
       })}
-      {activeGroups.length===0 && <text x={cx} y={cy} textAnchor="middle" fontSize={11} fill="#4a6ea0">능력치가 없습니다</text>}
+      {activeGroups.length===0 && <text x={cx} y={cy} textAnchor="middle" fontSize={11} fill="#6b7a90">능력치가 없습니다</text>}
     </svg>
   );
 }
@@ -465,16 +465,16 @@ function AbilityGrowthLine({ab, history}){
   const first = valid[0], last = valid[valid.length-1];
   const improved = ab.direction==="low" ? last<first : last>first;
   const same = last===first;
-  const trendCol = same ? "#8899aa" : improved ? "#00e676" : "#ef5350";
+  const trendCol = same ? "#6b7a90" : improved ? "#15803d" : "#d8443a";
   return (
-    <div style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderBottom:"1px solid #123258"}}>
+    <div style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderBottom:"1px solid #e6e2db"}}>
       <div style={{width:82,flexShrink:0}}>
-        <div style={{fontSize:12,fontWeight:700,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>{ab.label}</div>
-        <div style={{fontSize:9,color:"#4a6a8a"}}>{ab.direction==="low"?"낮을수록↑":"높을수록↑"}</div>
+        <div style={{fontSize:12,fontWeight:700,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>{ab.label}</div>
+        <div style={{fontSize:9,color:"#6b7a90"}}>{ab.direction==="low"?"낮을수록↑":"높을수록↑"}</div>
       </div>
       <svg width={W} height={H} style={{flex:1,maxWidth:W}}>
-        <path d={seg.join(" ")} fill="none" stroke="#4499dd" strokeWidth={2} strokeLinejoin="round" />
-        {nums.map((v,i)=> v==null ? null : <circle key={i} cx={xf(i)} cy={yf(v)} r={3} fill="#4499dd" stroke="#04101f" strokeWidth={1} />)}
+        <path d={seg.join(" ")} fill="none" stroke="#1b50a8" strokeWidth={2} strokeLinejoin="round" />
+        {nums.map((v,i)=> v==null ? null : <circle key={i} cx={xf(i)} cy={yf(v)} r={3} fill="#1b50a8" stroke="#ffffff" strokeWidth={1} />)}
         <text x={xf(nums.length-1)+6} y={yf(last)+3} fontSize={11} fontWeight={700} fill={trendCol} fontFamily="'Barlow Condensed',sans-serif">{fmtVal(ab,last)}</text>
       </svg>
     </div>
@@ -482,7 +482,7 @@ function AbilityGrowthLine({ab, history}){
 }
 
 function GrowthLine({history, abilities}){
-  if(!history||history.length<2) return <p style={{color:"#4a6ea0",fontSize:12}}>스냅샷 2개 이상 필요</p>;
+  if(!history||history.length<2) return <p style={{color:"#6b7a90",fontSize:12}}>스냅샷 2개 이상 필요</p>;
   const W=360,H=100,pl=32,pr=10,pt2=14,pb=26;
   const iW=W-pl-pr, iH=H-pt2-pb;
   const ov = h => ovrFrom(h.attrs, abilities);
@@ -494,14 +494,14 @@ function GrowthLine({history, abilities}){
   const area = d+` L${xf(history.length-1).toFixed(1)},${(pt2+iH).toFixed(1)} L${pl},${(pt2+iH).toFixed(1)} Z`;
   return (
     <svg width={W} height={H} style={{width:"100%",maxWidth:W}}>
-      {[0,0.5,1].map(t=>{const y=pt2+iH*t; return <line key={t} x1={pl} y1={y} x2={pl+iW} y2={y} stroke="#1d4a86" strokeWidth={0.6} strokeDasharray="4 3" />;  })}
+      {[0,0.5,1].map(t=>{const y=pt2+iH*t; return <line key={t} x1={pl} y1={y} x2={pl+iW} y2={y} stroke="#cfd6e2" strokeWidth={0.6} strokeDasharray="4 3" />;  })}
       <path d={area} fill="rgba(30,107,168,0.1)" />
-      <path d={d} fill="none" stroke="#4499dd" strokeWidth={2} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="#1b50a8" strokeWidth={2} strokeLinejoin="round" />
       {history.map((h,i)=>{const v=ov(h),x=xf(i),y=yf(v); return (
         <g key={i}>
-          <circle cx={x} cy={y} r={4} fill={getColor(v)} stroke="#04101f" strokeWidth={1.5} />
+          <circle cx={x} cy={y} r={4} fill={getColor(v)} stroke="#ffffff" strokeWidth={1.5} />
           <text x={x} y={y-9} textAnchor="middle" fontSize={9} fill={getColor(v)} fontFamily="'Barlow Condensed',sans-serif" fontWeight={700}>{v}</text>
-          <text x={x} y={pt2+iH+14} textAnchor="middle" fontSize={8} fill="#4a6ea0" fontFamily="'Barlow Condensed',sans-serif">{h.label}</text>
+          <text x={x} y={pt2+iH+14} textAnchor="middle" fontSize={8} fill="#6b7a90" fontFamily="'Barlow Condensed',sans-serif">{h.label}</text>
         </g>
       );  })}
     </svg>
@@ -1174,30 +1174,30 @@ function QuickInputModal({ab, color, initVal, onSave, onClose}){
   const presets = ab.unit ? [] : [40,50,60,70,75,80,85,90,95,99];
   return (
     <div onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.65)",zIndex:3000,display:"flex",alignItems:"center",justifyContent:"center"}}>
-      <div onClick={e=>e.stopPropagation()} style={{background:"#0a1c34",border:`2px solid ${color}`,borderRadius:14,padding:"22px 24px",minWidth:290,maxWidth:350,boxShadow:"0 10px 40px rgba(0,0,0,0.7)"}}>
-        <div style={{fontSize:10,color:"#4a6ea0",marginBottom:4,letterSpacing:1,textTransform:"uppercase"}}>능력치 입력</div>
+      <div onClick={e=>e.stopPropagation()} style={{background:"#ffffff",border:`2px solid ${color}`,borderRadius:14,padding:"22px 24px",minWidth:290,maxWidth:350,boxShadow:"0 10px 40px rgba(0,0,0,0.7)"}}>
+        <div style={{fontSize:10,color:"#6b7a90",marginBottom:4,letterSpacing:1,textTransform:"uppercase"}}>능력치 입력</div>
         <div style={{fontSize:17,fontWeight:700,color:color,marginBottom:18,fontFamily:"'Barlow Condensed',sans-serif"}}>
-          {ab.label}{ab.unit?<span style={{fontSize:11,color:"#4a6ea0",fontWeight:400}}> ({ab.unit})</span>:null}
+          {ab.label}{ab.unit?<span style={{fontSize:11,color:"#6b7a90",fontWeight:400}}> ({ab.unit})</span>:null}
         </div>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16}}>
-          <button onPointerDown={()=>adjust(-1)} style={{width:50,height:50,fontSize:26,fontWeight:700,background:"#0c1f38",border:`1px solid ${color}66`,color:color,borderRadius:10,cursor:"pointer",flexShrink:0,touchAction:"manipulation"}}>−</button>
+          <button onPointerDown={()=>adjust(-1)} style={{width:50,height:50,fontSize:26,fontWeight:700,background:"#ffffff",border:`1px solid ${color}66`,color:color,borderRadius:10,cursor:"pointer",flexShrink:0,touchAction:"manipulation"}}>−</button>
           <input type="number" value={tmpVal} onChange={e=>setTmpVal(e.target.value)}
             onKeyDown={e=>{if(e.key==="Enter")commit();if(e.key==="Escape")onClose();}}
             autoFocus
-            style={{flex:1,fontSize:32,fontWeight:900,color:color,background:"#04101f",border:`2px solid ${color}`,borderRadius:10,textAlign:"center",padding:"8px 4px",outline:"none",fontFamily:"'Barlow Condensed',sans-serif"}} />
-          <button onPointerDown={()=>adjust(1)} style={{width:50,height:50,fontSize:26,fontWeight:700,background:"#0c1f38",border:`1px solid ${color}66`,color:color,borderRadius:10,cursor:"pointer",flexShrink:0,touchAction:"manipulation"}}>+</button>
+            style={{flex:1,fontSize:32,fontWeight:900,color:color,background:"#f6f5f2",border:`2px solid ${color}`,borderRadius:10,textAlign:"center",padding:"8px 4px",outline:"none",fontFamily:"'Barlow Condensed',sans-serif"}} />
+          <button onPointerDown={()=>adjust(1)} style={{width:50,height:50,fontSize:26,fontWeight:700,background:"#ffffff",border:`1px solid ${color}66`,color:color,borderRadius:10,cursor:"pointer",flexShrink:0,touchAction:"manipulation"}}>+</button>
         </div>
         {presets.length>0 && (
           <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:18}}>
             {presets.map(v=>(
               <button key={v} onPointerDown={()=>setTmpVal(String(v))}
-                style={{padding:"7px 11px",background:String(v)===tmpVal?color:"#0c1f38",border:`1px solid ${color}55`,color:String(v)===tmpVal?"#04101f":color,borderRadius:7,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"'Barlow Condensed',sans-serif",touchAction:"manipulation"}}>{v}</button>
+                style={{padding:"7px 11px",background:String(v)===tmpVal?color:"#14223b",border:`1px solid ${color}55`,color:String(v)===tmpVal?"#ffffff":color,borderRadius:7,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"'Barlow Condensed',sans-serif",touchAction:"manipulation"}}>{v}</button>
             ))}
           </div>
         )}
         <div style={{display:"flex",gap:8}}>
-          <button onClick={onClose} style={{flex:1,padding:"13px",background:"#0c1f38",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:9,fontSize:14,fontWeight:700,cursor:"pointer",touchAction:"manipulation"}}>취소</button>
-          <button onClick={commit} style={{flex:2,padding:"13px",background:color,border:"none",color:"#04101f",borderRadius:9,fontSize:15,fontWeight:900,cursor:"pointer",touchAction:"manipulation"}}>저장</button>
+          <button onClick={onClose} style={{flex:1,padding:"13px",background:"#ffffff",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:9,fontSize:14,fontWeight:700,cursor:"pointer",touchAction:"manipulation"}}>취소</button>
+          <button onClick={commit} style={{flex:2,padding:"13px",background:color,border:"none",color:"#14223b",borderRadius:9,fontSize:15,fontWeight:900,cursor:"pointer",touchAction:"manipulation"}}>저장</button>
         </div>
       </div>
     </div>
@@ -1219,36 +1219,36 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
   function handleSave(){const u={};MENTAL_SURVEY.forEach((d,di)=>{const avg=domainAvgs[di];if(avg!==null)u[d.attrKey]=toAttrScale(avg);});onSave(u);}
   return (
     <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",display:"flex",alignItems:"flex-start",justifyContent:"center",zIndex:1000,overflowY:"auto",padding:"16px 0",WebkitOverflowScrolling:"touch"}}>
-      <div style={{background:"#0a1c34",border:"1px solid #1d4a86",borderRadius:10,width:"min(520px,94vw)",display:"flex",flexDirection:"column",maxHeight:"92vh"}}>
-        <div style={{padding:"14px 16px",borderBottom:"1px solid #123258",flexShrink:0}}>
+      <div style={{background:"#ffffff",border:"1px solid #d6d2ca",borderRadius:10,width:"min(520px,94vw)",display:"flex",flexDirection:"column",maxHeight:"92vh"}}>
+        <div style={{padding:"14px 16px",borderBottom:"1px solid #e6e2db",flexShrink:0}}>
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:step==="survey"?8:0}}>
             <div style={{flex:1}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,color:"#f5b133",letterSpacing:1}}>🧠 멘탈 설문 측정</div>
-              <div style={{fontSize:11,color:"#6f97c4",marginTop:2}}>{player?.name} · 정신력 자가 평가 (28문항)</div>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,color:"#b7791f",letterSpacing:1}}>🧠 멘탈 설문 측정</div>
+              <div style={{fontSize:11,color:"#5b6b82",marginTop:2}}>{player?.name} · 정신력 자가 평가 (28문항)</div>
             </div>
-            <button onClick={onClose} style={{background:"transparent",border:"none",color:"#6f97c4",fontSize:20,cursor:"pointer",lineHeight:1,padding:"4px 6px"}}>✕</button>
+            <button onClick={onClose} style={{background:"transparent",border:"none",color:"#5b6b82",fontSize:20,cursor:"pointer",lineHeight:1,padding:"4px 6px"}}>✕</button>
           </div>
-          {step==="survey"&&<><div style={{height:5,background:"#0c1f38",borderRadius:3,overflow:"hidden"}}><div style={{width:`${(answered/TOTAL_Q)*100}%`,height:"100%",background:"linear-gradient(90deg,#1e6fbf,#f5b133)",borderRadius:3,transition:"width 0.25s"}} /></div><div style={{fontSize:10,color:"#6f97c4",marginTop:3,textAlign:"right"}}>{answered} / {TOTAL_Q} 문항 완료</div></>}
-          {step==="preview"&&<div style={{fontSize:12,color:"#f5b133",fontWeight:700,marginTop:4}}>✅ 28문항 완료 — 결과 확인 후 저장하세요</div>}
+          {step==="survey"&&<><div style={{height:5,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}><div style={{width:`${(answered/TOTAL_Q)*100}%`,height:"100%",background:"linear-gradient(90deg,#16428a,#f5b133)",borderRadius:3,transition:"width 0.25s"}} /></div><div style={{fontSize:10,color:"#5b6b82",marginTop:3,textAlign:"right"}}>{answered} / {TOTAL_Q} 문항 완료</div></>}
+          {step==="preview"&&<div style={{fontSize:12,color:"#b7791f",fontWeight:700,marginTop:4}}>✅ 28문항 완료 — 결과 확인 후 저장하세요</div>}
         </div>
         {step==="survey"&&(
           <div style={{flex:1,overflowY:"auto",padding:"12px 16px",WebkitOverflowScrolling:"touch"}}>
             {MENTAL_SURVEY.map((domain,di)=>(
               <div key={di} style={{marginBottom:20}}>
-                <div style={{fontSize:13,fontWeight:700,color:"#8fbaf0",letterSpacing:0.5,marginBottom:8,paddingBottom:5,borderBottom:"1px solid #123258",fontFamily:"'Oswald',sans-serif",display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
-                  <span style={{color:"#f5b133"}}>{di+1}.</span> {domain.label}
-                  <span style={{fontSize:10,color:"#4a6ea0",fontWeight:400,fontFamily:"'Barlow Condensed',sans-serif"}}>→ {attrLabelOf(domain.attrKey)}</span>
-                  {answers[di].filter(x=>x!==null).length===4&&<span style={{fontSize:10,color:"#69f0ae",marginLeft:"auto"}}>✓ 완료</span>}
+                <div style={{fontSize:13,fontWeight:700,color:"#2a4a7a",letterSpacing:0.5,marginBottom:8,paddingBottom:5,borderBottom:"1px solid #e6e2db",fontFamily:"'Oswald',sans-serif",display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
+                  <span style={{color:"#b7791f"}}>{di+1}.</span> {domain.label}
+                  <span style={{fontSize:10,color:"#6b7a90",fontWeight:400,fontFamily:"'Barlow Condensed',sans-serif"}}>→ {attrLabelOf(domain.attrKey)}</span>
+                  {answers[di].filter(x=>x!==null).length===4&&<span style={{fontSize:10,color:"#1f9d55",marginLeft:"auto"}}>✓ 완료</span>}
                 </div>
                 {domain.questions.map((q,qi)=>{
                   const val=answers[di][qi];const qNum=di*4+qi+1;
                   return (
-                    <div key={qi} style={{marginBottom:12,background:"#0c1f38",borderRadius:7,padding:"10px 12px"}}>
-                      <div style={{fontSize:12,color:"#c0d8f0",marginBottom:8,lineHeight:1.55}}><span style={{color:"#4a6ea0",fontWeight:700}}>{qNum}. </span>{q}</div>
+                    <div key={qi} style={{marginBottom:12,background:"#ffffff",borderRadius:7,padding:"10px 12px"}}>
+                      <div style={{fontSize:12,color:"#5b6b82",marginBottom:8,lineHeight:1.55}}><span style={{color:"#6b7a90",fontWeight:700}}>{qNum}. </span>{q}</div>
                       <div style={{display:"flex",gap:4,marginBottom:4}}>
-                        {SCALE.map(s=><button key={s} onClick={()=>setAnswer(di,qi,s)} style={{flex:1,padding:"8px 2px",background:val===s?"#f5b133":"#0a1c34",border:val===s?"1px solid #f5b133":"1px solid #1d4a86",color:val===s?"#04101f":"#6f97c4",borderRadius:5,fontSize:14,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",cursor:"pointer"}} title={SCALE_LABELS[s]}>{s}</button>)}
+                        {SCALE.map(s=><button key={s} onClick={()=>setAnswer(di,qi,s)} style={{flex:1,padding:"8px 2px",background:val===s?"#b7791f":"#ffffff",border:val===s?"1px solid #b7791f":"1px solid #cfd6e2",color:val===s?"#ffffff":"#5b6b82",borderRadius:5,fontSize:14,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",cursor:"pointer"}} title={SCALE_LABELS[s]}>{s}</button>)}
                       </div>
-                      <div style={{display:"flex",justifyContent:"space-between",fontSize:9,color:"#4a6ea0"}}><span>전혀 아니다</span><span>매우 그렇다</span></div>
+                      <div style={{display:"flex",justifyContent:"space-between",fontSize:9,color:"#6b7a90"}}><span>전혀 아니다</span><span>매우 그렇다</span></div>
                     </div>
                   );
                 })}
@@ -1258,34 +1258,34 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
         )}
         {step==="preview"&&(
           <div style={{flex:1,overflowY:"auto",padding:"14px 16px",WebkitOverflowScrolling:"touch"}}>
-            <div style={{fontFamily:"'Oswald',sans-serif",fontSize:13,fontWeight:700,color:"#f5b133",marginBottom:10}}>📊 영역별 평균 점수</div>
-            <div style={{fontSize:11,color:"#6f97c4",marginBottom:12}}>아래 점수가 선수의 정신 능력치에 반영됩니다.</div>
+            <div style={{fontFamily:"'Oswald',sans-serif",fontSize:13,fontWeight:700,color:"#b7791f",marginBottom:10}}>📊 영역별 평균 점수</div>
+            <div style={{fontSize:11,color:"#5b6b82",marginBottom:12}}>아래 점수가 선수의 정신 능력치에 반영됩니다.</div>
             {MENTAL_SURVEY.map((domain,di)=>{
               const avg=domainAvgs[di];const attrLabel=attrLabelOf(domain.attrKey);const attrScore=avg!==null?toAttrScale(avg):null;
               return (
-                <div key={di} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"#0c1f38",border:"1px solid #123258",borderRadius:7,marginBottom:7}}>
+                <div key={di} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"#ffffff",border:"1px solid #e6e2db",borderRadius:7,marginBottom:7}}>
                   <div style={{flex:1}}>
-                    <div style={{fontSize:12,fontWeight:700,color:"#e6f1ff",marginBottom:2}}>{domain.label}</div>
-                    <div style={{fontSize:10,color:"#4a6ea0"}}>→ {attrLabel}</div>
-                    <div style={{marginTop:5,height:4,background:"#0a1c34",borderRadius:2,overflow:"hidden"}}><div style={{width:attrScore?`${attrScore}%`:"0%",height:"100%",background:getColor(attrScore||0),borderRadius:2}} /></div>
+                    <div style={{fontSize:12,fontWeight:700,color:"#14223b",marginBottom:2}}>{domain.label}</div>
+                    <div style={{fontSize:10,color:"#6b7a90"}}>→ {attrLabel}</div>
+                    <div style={{marginTop:5,height:4,background:"#ffffff",borderRadius:2,overflow:"hidden"}}><div style={{width:attrScore?`${attrScore}%`:"0%",height:"100%",background:getColor(attrScore||0),borderRadius:2}} /></div>
                   </div>
                   <div style={{textAlign:"right",flexShrink:0}}>
-                    <div style={{fontSize:17,fontWeight:900,color:"#8fbaf0",fontFamily:"'Oswald',sans-serif"}}>{avg!==null?avg.toFixed(1):"-"}<span style={{fontSize:10,color:"#4a6ea0"}}> / 5</span></div>
-                    <div style={{fontSize:12,fontWeight:700,color:getColor(attrScore||0)}}>{attrScore||"-"}<span style={{fontSize:9,color:"#4a6ea0"}}> / 99</span></div>
+                    <div style={{fontSize:17,fontWeight:900,color:"#2a4a7a",fontFamily:"'Oswald',sans-serif"}}>{avg!==null?avg.toFixed(1):"-"}<span style={{fontSize:10,color:"#6b7a90"}}> / 5</span></div>
+                    <div style={{fontSize:12,fontWeight:700,color:getColor(attrScore||0)}}>{attrScore||"-"}<span style={{fontSize:9,color:"#6b7a90"}}> / 99</span></div>
                   </div>
                 </div>
               );
             })}
-            <div style={{marginTop:12,padding:"10px 12px",background:"#071525",border:"1px solid #1d4a86",borderRadius:7,fontSize:10,color:"#6f97c4",lineHeight:1.8}}>
-              <div style={{fontWeight:700,color:"#8fbaf0",marginBottom:5,fontSize:11}}>🔗 능력치 매칭 안내</div>
-              {MENTAL_SURVEY.map((d,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:6}}><span style={{color:"#8fbaf0"}}>{d.label}</span><span style={{color:"#4a6ea0"}}>→</span><span style={{color:"#f5b133"}}>{attrLabelOf(d.attrKey)}</span></div>))}
-              <div style={{marginTop:6,fontSize:9,color:"#4a6ea0"}}>설문 점수(1–5)는 능력치 범위(30–99)로 변환됩니다.</div>
+            <div style={{marginTop:12,padding:"10px 12px",background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:7,fontSize:10,color:"#5b6b82",lineHeight:1.8}}>
+              <div style={{fontWeight:700,color:"#2a4a7a",marginBottom:5,fontSize:11}}>🔗 능력치 매칭 안내</div>
+              {MENTAL_SURVEY.map((d,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:6}}><span style={{color:"#2a4a7a"}}>{d.label}</span><span style={{color:"#6b7a90"}}>→</span><span style={{color:"#b7791f"}}>{attrLabelOf(d.attrKey)}</span></div>))}
+              <div style={{marginTop:6,fontSize:9,color:"#6b7a90"}}>설문 점수(1–5)는 능력치 범위(30–99)로 변환됩니다.</div>
             </div>
           </div>
         )}
-        <div style={{padding:"10px 16px",borderTop:"1px solid #123258",flexShrink:0,display:"flex",gap:8}}>
-          {step==="survey"&&<><button onClick={onClose} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"9px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>취소</button><button onClick={()=>setStep("preview")} disabled={!allDone} style={{flex:1,background:allDone?"#1e6fbf":"#0c1f38",border:"none",color:allDone?"#fff":"#4a6ea0",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:allDone?"pointer":"default",opacity:allDone?1:0.6}}>{allDone?"완료 → 결과 확인":`완료 (${answered}/${TOTAL_Q} 답변)`}</button></>}
-          {step==="preview"&&<><button onClick={()=>setStep("survey")} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"9px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 수정</button><button onClick={handleSave} style={{flex:1,background:"linear-gradient(135deg,#f5b133,#d9911c)",border:"none",color:"#04101f",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>✅ 저장하기</button></>}
+        <div style={{padding:"10px 16px",borderTop:"1px solid #e6e2db",flexShrink:0,display:"flex",gap:8}}>
+          {step==="survey"&&<><button onClick={onClose} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"9px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>취소</button><button onClick={()=>setStep("preview")} disabled={!allDone} style={{flex:1,background:allDone?"#16428a":"#ffffff",border:"none",color:allDone?"#fff":"#6b7a90",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:allDone?"pointer":"default",opacity:allDone?1:0.6}}>{allDone?"완료 → 결과 확인":`완료 (${answered}/${TOTAL_Q} 답변)`}</button></>}
+          {step==="preview"&&<><button onClick={()=>setStep("survey")} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"9px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 수정</button><button onClick={handleSave} style={{flex:1,background:"linear-gradient(135deg,#f5b133,#e09a22)",border:"none",color:"#14223b",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>✅ 저장하기</button></>}
         </div>
       </div>
     </div>
@@ -1306,7 +1306,7 @@ export default function App(){
   const [newP, setNewP] = useState(null);
   const [fTeam, setFTeam] = useState("all");
   const [search, setSearch] = useState("");
-  const [newTeam, setNewTeam] = useState({name:"",badge:"🏆",color:"#1e6fbf"});
+  const [newTeam, setNewTeam] = useState({name:"",badge:"🏆",color:"#16428a"});
   const [addTeam, setAddTeam] = useState(false);
   const [snapModal, setSnapModal] = useState(false);
   const [importOpen, setImportOpen] = useState(false); // 아카데미 회원 불러오기
@@ -1588,10 +1588,10 @@ export default function App(){
   }, [cmpPlayers, schema]);
   // 평균 대비 표시(값 축약 + 위/아래 화살표)
   function cmpMark(sc, avgSc){
-    if(sc==null || avgSc==null) return {arrow:"", col:"#4a6a8a"};
-    if(sc>avgSc) return {arrow:"▲", col:"#00e676"};
-    if(sc<avgSc) return {arrow:"▼", col:"#ef5350"};
-    return {arrow:"=", col:"#8899aa"};
+    if(sc==null || avgSc==null) return {arrow:"", col:"#6b7a90"};
+    if(sc>avgSc) return {arrow:"▲", col:"#15803d"};
+    if(sc<avgSc) return {arrow:"▼", col:"#d8443a"};
+    return {arrow:"=", col:"#6b7a90"};
   }
   const fmtAvg = (ab, v) => v==null ? "-" : (ab.unit ? `${Math.round(v*10)/10}${ab.unit}` : `${Math.round(v)}`);
   useEffect(() => { setRadarGroup(null); }, [sel?.id]); // 선수 바꾸면 레이더는 오버뷰로
@@ -1751,7 +1751,7 @@ export default function App(){
   function saveTeamFn(){
     if(!newTeam.name.trim()) return;
     setTeams(ts=>[...ts,{id:"t"+Date.now(),...newTeam}]);
-    setAddTeam(false); setNewTeam({name:"",badge:"🏆",color:"#1e6fbf"});
+    setAddTeam(false); setNewTeam({name:"",badge:"🏆",color:"#16428a"});
   }
   function delTeam(tid){ setTeams(ts=>ts.filter(t=>t.id!==tid)); setPlayers(ps=>ps.map(p=>p.tid===tid?{...p,tid:""}:p)); }
   function assignTeam(pid,tid){ setPlayers(ps=>ps.map(p=>p.id===pid?{...p,tid}:p)); if(sel?.id===pid) setSel(s=>({...s,tid})); }
@@ -1874,32 +1874,32 @@ export default function App(){
   const NAV=["선수","팀 관리","베스트 11","경기 일정"];
   const DTABS=["개요","능력치","포지션 적합도","성장 추적","훈련 추천"];
 
-  const cardStyle = {background:"#0a1c34",border:"1px solid #123258",borderRadius:8,padding:"12px 15px"};
+  const cardStyle = {background:"#ffffff",border:"1px solid #e6e2db",borderRadius:8,padding:"12px 15px"};
 
   function renderPlayerRow(p){
     const v=ovr(p.attrs), isSel=sel?.id===p.id;
-    const tc=p.tid?teamMap[p.tid]?.color:"#1e6fbf";
+    const tc=p.tid?teamMap[p.tid]?.color:"#16428a";
     return (
       <div key={p.id} onClick={()=>{setSel(p);setEditing(false);setEditD(null);setDtab("개요");}}
-        style={{background:isSel?"#123258":"#0a1c34",border:isSel?`1px solid ${tc}`:"1px solid #123258",borderLeft:isSel?`3px solid ${tc}`:"3px solid transparent",borderRadius:6,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:10,marginBottom:5,transition:"all 0.15s"}}>
+        style={{background:isSel?"#e6e2db":"#ffffff",border:isSel?`1px solid ${tc}`:"1px solid #e6e2db",borderLeft:isSel?`3px solid ${tc}`:"3px solid transparent",borderRadius:6,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:10,marginBottom:5,transition:"all 0.15s"}}>
         <Avatar photo={p.photo} name={p.name} size={36} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
         <div style={{flex:1,minWidth:0}}>
-          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:13,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
-          <div style={{fontSize:10,color:"#6f97c4"}}>{p.club}</div>
+          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:13,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
+          <div style={{fontSize:10,color:"#5b6b82"}}>{p.club}</div>
         </div>
-        <div style={{background:"#123258",borderRadius:3,padding:"2px 6px",fontSize:11,fontWeight:700,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0}}>{p.pos}</div>
+        <div style={{background:"#e9edf3",borderRadius:3,padding:"2px 6px",fontSize:11,fontWeight:700,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0}}>{p.pos}</div>
       </div>
     );
   }
 
   return (
-    <div className="app-shell" style={{background:"#04101f",fontFamily:"'Barlow Condensed',sans-serif",color:"#e6f1ff",display:"flex",flexDirection:"column"}}>
+    <div className="app-shell" style={{background:"#f6f5f2",fontFamily:"'Barlow Condensed',sans-serif",color:"#14223b",display:"flex",flexDirection:"column"}}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Oswald:wght@400;700&display=swap');
         *{box-sizing:border-box}
         ::-webkit-scrollbar{width:4px}
-        ::-webkit-scrollbar-thumb{background:#1d4a86;border-radius:2px}
-        select option{background:#0c1f38}
+        ::-webkit-scrollbar-thumb{background:#cfd6e2;border-radius:2px}
+        select option{background:#ffffff}
         .app-shell{height:100vh;height:100dvh;}
         .sidebar-toggle-btn{display:none;}
         @media (max-width:480px){
@@ -1912,7 +1912,7 @@ export default function App(){
 
           .sidebar-toggle-btn{display:flex !important;}
           .player-layout{flex-direction:column !important;height:auto !important;overflow:visible !important;}
-          .player-sidebar{width:100% !important;height:42vh !important;border-right:none !important;border-bottom:1px solid #123258;}
+          .player-sidebar{width:100% !important;height:42vh !important;border-right:none !important;border-bottom:1px solid #e6e2db;}
           .player-sidebar.collapsed{display:none !important;}
           .player-main{height:auto !important;overflow-y:visible !important;padding:12px 14px !important;}
           .player-header-card{flex-wrap:wrap !important;}
@@ -1922,7 +1922,7 @@ export default function App(){
 
           .best11-layout{flex-direction:column !important;height:auto !important;overflow:visible !important;}
           .best11-pitch-col{flex:none !important;width:100% !important;overflow-y:visible !important;padding:12px !important;}
-          .best11-picker-col{flex:none !important;width:100% !important;border-left:none !important;border-top:1px solid #123258;overflow:visible !important;}
+          .best11-picker-col{flex:none !important;width:100% !important;border-left:none !important;border-top:1px solid #e6e2db;overflow:visible !important;}
           .best11-picker-col > div{overflow-y:visible !important;}
 
           button{min-height:40px;padding-top:8px !important;padding-bottom:8px !important;}
@@ -1931,12 +1931,12 @@ export default function App(){
       `}</style>
 
       {/* HEADER */}
-      <div className="app-header" style={{background:"linear-gradient(90deg,#071c34,#0a2547)",borderBottom:"2px solid #f5b133",padding:"9px 18px",display:"flex",alignItems:"center",gap:12,flexShrink:0}}>
+      <div className="app-header" style={{background:"#16428a",borderBottom:"3px solid #f5b133",padding:"9px 18px",display:"flex",alignItems:"center",gap:12,flexShrink:0}}>
 
 
         <div>
           <div className="app-title-main" style={{fontFamily:"'Oswald',sans-serif",fontSize:26,fontWeight:700,letterSpacing:3,color:"#f5b133",lineHeight:1}}>EZRA FM</div>
-          <div style={{fontSize:9.5,color:"#a0b8d8",fontWeight:400,letterSpacing:0.5,marginTop:2}}>EZRA FOOTBALL MANAGER · 선수 능력치 관리</div>
+          <div style={{fontSize:9.5,color:"#c9d6f2",fontWeight:400,letterSpacing:0.5,marginTop:2}}>EZRA FOOTBALL MANAGER · 선수 능력치 관리</div>
         </div>
         <div className="nav-row" style={{display:"flex",gap:3,marginLeft:16,flexWrap:"wrap"}}>
           {NAV.map(n=>(
@@ -1949,37 +1949,37 @@ export default function App(){
                 setSlotPositions({}); setSlotPosOverrides({}); setBench([]); setSelSlot(null);
               }
               setNav(n);
-            }} style={{background:nav===n?"#f5b133":"transparent",border:nav===n?"1px solid #f5b133":"1px solid #1d4a86",color:nav===n?"#04101f":"#6f97c4",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>
+            }} style={{background:nav===n?"#f5b133":"transparent",border:nav===n?"1px solid #f5b133":"1px solid rgba(255,255,255,0.35)",color:nav===n?"#14223b":"#e3ebf9",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>
               {n==="베스트 11"?"🏆 "+n:n==="경기 일정"?"📅 "+n:n}
             </button>
           ))}
         </div>
-        <div className="card-mode-toggle" style={{display:"flex",gap:2,background:"#0c1f38",border:"1px solid #1d4a86",borderRadius:5,padding:2}}>
-          <button onClick={()=>setCardMode("stats")} style={{background:cardMode==="stats"?"#1e6fbf":"transparent",border:"none",color:cardMode==="stats"?"#fff":"#6f97c4",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>능력치</button>
-          <button onClick={()=>setCardMode("number")} style={{background:cardMode==="number"?"#1e6fbf":"transparent",border:"none",color:cardMode==="number"?"#fff":"#6f97c4",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>등번호</button>
-          <button onClick={()=>setCardMode("position")} style={{background:cardMode==="position"?"#1e6fbf":"transparent",border:"none",color:cardMode==="position"?"#fff":"#6f97c4",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>포지션</button>
+        <div className="card-mode-toggle" style={{display:"flex",gap:2,background:"rgba(255,255,255,0.12)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:5,padding:2}}>
+          <button onClick={()=>setCardMode("stats")} style={{background:cardMode==="stats"?"#ffffff":"transparent",border:"none",color:cardMode==="stats"?"#16428a":"#c9d6f2",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>능력치</button>
+          <button onClick={()=>setCardMode("number")} style={{background:cardMode==="number"?"#ffffff":"transparent",border:"none",color:cardMode==="number"?"#16428a":"#c9d6f2",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>등번호</button>
+          <button onClick={()=>setCardMode("position")} style={{background:cardMode==="position"?"#ffffff":"transparent",border:"none",color:cardMode==="position"?"#16428a":"#c9d6f2",borderRadius:4,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>포지션</button>
         </div>
-        <button onClick={()=>setAttrMgrOpen(true)} title="능력치 항목 관리" style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"5px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>⚙ 능력치</button>
-        <span className="player-count-label" style={{marginLeft:"auto",fontSize:10,color:"#4a6ea0"}}>선수 {players.length}명 · 팀 {teams.length}개</span>
+        <button onClick={()=>setAttrMgrOpen(true)} title="능력치 항목 관리" style={{background:"transparent",border:"1px solid rgba(255,255,255,0.35)",color:"#e3ebf9",borderRadius:5,padding:"5px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>⚙ 능력치</button>
+        <span className="player-count-label" style={{marginLeft:"auto",fontSize:10,color:"#c9d6f2"}}>선수 {players.length}명 · 팀 {teams.length}개</span>
 
         {!authLoading && (user ? (
           <div className="auth-controls" style={{display:"flex",alignItems:"center",gap:8}}>
             <div style={{display:"flex",alignItems:"center",gap:6}}>
               {user.photoURL
                 ? <img src={user.photoURL} alt={user.displayName||"user"} referrerPolicy="no-referrer" style={{width:22,height:22,borderRadius:"50%"}} />
-                : <div style={{width:22,height:22,borderRadius:"50%",background:"#1d4a86"}} />
+                : <div style={{width:22,height:22,borderRadius:"50%",background:"#e9edf3"}} />
               }
-              <span style={{fontSize:11,color:"#8899aa",maxWidth:100,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.displayName||user.email}</span>
+              <span style={{fontSize:11,color:"#e3ebf9",maxWidth:100,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.displayName||user.email}</span>
             </div>
             {cloudError ? (
               <>
-                <button title={cloudError} onClick={()=>alert("동기화 실패 원인:\n"+cloudError)} style={{background:"transparent",border:"none",color:"#ef5350",fontSize:9,fontFamily:"'Barlow Condensed',sans-serif",cursor:"pointer",textDecoration:"underline"}}>⚠ 동기화 실패 (탭하여 원인 보기)</button>
-                <button onClick={retryCloudSync} style={{background:"transparent",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"4px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>재시도</button>
+                <button title={cloudError} onClick={()=>alert("동기화 실패 원인:\n"+cloudError)} style={{background:"transparent",border:"none",color:"#d8443a",fontSize:9,fontFamily:"'Barlow Condensed',sans-serif",cursor:"pointer",textDecoration:"underline"}}>⚠ 동기화 실패 (탭하여 원인 보기)</button>
+                <button onClick={retryCloudSync} style={{background:"transparent",border:"1px solid #fca5a5",color:"#fecaca",borderRadius:5,padding:"4px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>재시도</button>
               </>
             ) : (
-              <span style={{fontSize:9,color:cloudReady?"#69f0ae":"#ffb84d"}}>{cloudReady?"☁ 동기화됨":"⏳ 동기화 중…"}</span>
+              <span style={{fontSize:9,color:cloudReady?"#86efac":"#fdba74"}}>{cloudReady?"☁ 동기화됨":"⏳ 동기화 중…"}</span>
             )}
-            <button onClick={handleLogout} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"5px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>로그아웃</button>
+            <button onClick={handleLogout} style={{background:"transparent",border:"1px solid rgba(255,255,255,0.35)",color:"#e3ebf9",borderRadius:5,padding:"5px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>로그아웃</button>
           </div>
         ) : (
           <button className="auth-controls" onClick={handleLogin} style={{display:"flex",alignItems:"center",gap:6,background:"#fff",border:"1px solid #ccc",color:"#333",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>
@@ -1992,21 +1992,21 @@ export default function App(){
       {/* ===== PLAYER VIEW ===== */}
       {nav==="선수" && (
         <div className="player-layout" style={{display:"flex",flex:1,minHeight:0,overflow:"hidden"}}>
-          <button className="sidebar-toggle-btn" onClick={()=>setSidebarOpen(v=>!v)} style={{alignItems:"center",justifyContent:"center",gap:6,background:"#123258",border:"none",borderBottom:"1px solid #1d4a86",color:"#8fbaf0",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer",flexShrink:0}}>
+          <button className="sidebar-toggle-btn" onClick={()=>setSidebarOpen(v=>!v)} style={{alignItems:"center",justifyContent:"center",gap:6,background:"#e9edf3",border:"none",borderBottom:"1px solid #d6d2ca",color:"#2a4a7a",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer",flexShrink:0}}>
             ☰ 선수 목록 {sidebarOpen?"숨기기":`보기 (${players.length})`}
           </button>
           {/* sidebar */}
-          <div className={`player-sidebar${sidebarOpen?"":" collapsed"}`} style={{width:232,background:"#050f1a",borderRight:"1px solid #123258",display:"flex",flexDirection:"column",flexShrink:0}}>
-            <div style={{padding:"9px 10px",borderBottom:"1px solid #123258",display:"flex",flexDirection:"column",gap:5}}>
+          <div className={`player-sidebar${sidebarOpen?"":" collapsed"}`} style={{width:232,background:"#eef0f4",borderRight:"1px solid #e6e2db",display:"flex",flexDirection:"column",flexShrink:0}}>
+            <div style={{padding:"9px 10px",borderBottom:"1px solid #e6e2db",display:"flex",flexDirection:"column",gap:5}}>
               <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="검색…" style={{...INPUT,fontSize:11,padding:"5px 9px"}} />
               <select value={fTeam} onChange={e=>setFTeam(e.target.value)} style={{...INPUT,fontSize:11,padding:"4px 8px"}}>
                 <option value="all">전체 팀</option>
                 {teams.map(t=><option key={t.id} value={t.id}>{t.badge} {t.name}</option>)}
                 <option value="none">팀 없음</option>
               </select>
-              <div style={{display:"flex",gap:2,background:"#0c1f38",border:"1px solid #1d4a86",borderRadius:5,padding:2}}>
-                <button onClick={()=>setSidebarViewMode("all")} style={{flex:1,background:sidebarViewMode==="all"?"#1e6fbf":"transparent",border:"none",color:sidebarViewMode==="all"?"#fff":"#6f97c4",borderRadius:4,padding:"4px 6px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>전체 보기</button>
-                <button onClick={()=>setSidebarViewMode("position")} style={{flex:1,background:sidebarViewMode==="position"?"#1e6fbf":"transparent",border:"none",color:sidebarViewMode==="position"?"#fff":"#6f97c4",borderRadius:4,padding:"4px 6px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>포지션별 보기</button>
+              <div style={{display:"flex",gap:2,background:"#ffffff",border:"1px solid #d6d2ca",borderRadius:5,padding:2}}>
+                <button onClick={()=>setSidebarViewMode("all")} style={{flex:1,background:sidebarViewMode==="all"?"#16428a":"transparent",border:"none",color:sidebarViewMode==="all"?"#fff":"#5b6b82",borderRadius:4,padding:"4px 6px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>전체 보기</button>
+                <button onClick={()=>setSidebarViewMode("position")} style={{flex:1,background:sidebarViewMode==="position"?"#16428a":"transparent",border:"none",color:sidebarViewMode==="position"?"#fff":"#5b6b82",borderRadius:4,padding:"4px 6px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>포지션별 보기</button>
               </div>
             </div>
             <div style={{flex:1,overflowY:"auto",padding:"7px 9px"}}>
@@ -2017,23 +2017,23 @@ export default function App(){
                     if(groupPlayers.length===0) return null;
                     return (
                       <div key={g.key} style={{marginBottom:12}}>
-                        <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:5,borderBottom:"1px solid #123258",paddingBottom:3}}>{g.label} ({groupPlayers.length})</div>
+                        <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:5,borderBottom:"1px solid #e6e2db",paddingBottom:3}}>{g.label} ({groupPlayers.length})</div>
                         {groupPlayers.map(renderPlayerRow)}
                       </div>
                     );
                   })}
-                  {filtered.length===0 && <p style={{color:"#4a6ea0",fontSize:12,textAlign:"center",marginTop:20}}>검색 결과 없음</p>}
+                  {filtered.length===0 && <p style={{color:"#6b7a90",fontSize:12,textAlign:"center",marginTop:20}}>검색 결과 없음</p>}
                 </>
               ) : (
                 <>
                   {filtered.map(renderPlayerRow)}
-                  {filtered.length===0 && <p style={{color:"#4a6ea0",fontSize:12,textAlign:"center",marginTop:20}}>검색 결과 없음</p>}
+                  {filtered.length===0 && <p style={{color:"#6b7a90",fontSize:12,textAlign:"center",marginTop:20}}>검색 결과 없음</p>}
                 </>
               )}
             </div>
-            <div style={{padding:"9px 10px",borderTop:"1px solid #123258",display:"flex",flexDirection:"column",gap:6}}>
-              <button onClick={startAdd} style={{width:"100%",background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 선수 추가</button>
-              <button onClick={()=>{setImportText("");setImportOpen(true);}} style={{width:"100%",background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"7px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>📥 아카데미 회원 불러오기</button>
+            <div style={{padding:"9px 10px",borderTop:"1px solid #e6e2db",display:"flex",flexDirection:"column",gap:6}}>
+              <button onClick={startAdd} style={{width:"100%",background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 선수 추가</button>
+              <button onClick={()=>{setImportText("");setImportOpen(true);}} style={{width:"100%",background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"7px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>📥 아카데미 회원 불러오기</button>
             </div>
           </div>
 
@@ -2043,43 +2043,43 @@ export default function App(){
             {/* ADD FORM */}
             {adding && newP && (
               <div>
-                <div style={{fontFamily:"'Oswald',sans-serif",fontSize:18,fontWeight:700,marginBottom:14,color:"#4499dd",letterSpacing:2}}>새 선수 등록</div>
+                <div style={{fontFamily:"'Oswald',sans-serif",fontSize:18,fontWeight:700,marginBottom:14,color:"#1b50a8",letterSpacing:2}}>새 선수 등록</div>
                 <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:14}}>
                   <div style={{position:"relative",cursor:"pointer"}} onClick={()=>photoRef.current?.click()}>
-                    <Avatar photo={newP.photo} name={newP.name||"?"} size={68} ovrVal={65} color="#4499dd" />
-                    <div style={{position:"absolute",bottom:0,right:0,background:"#1e6fbf",borderRadius:"50%",width:22,height:22,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,border:"1px solid #3a8ae0",cursor:"pointer"}}>📷</div>
+                    <Avatar photo={newP.photo} name={newP.name||"?"} size={68} ovrVal={65} color="#1b50a8" />
+                    <div style={{position:"absolute",bottom:0,right:0,background:"#16428a",borderRadius:"50%",width:22,height:22,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,border:"1px solid #2a66c9",cursor:"pointer"}}>📷</div>
                   </div>
-                  <div style={{fontSize:11,color:"#4f82c4"}}>클릭해서 사진 업로드<br/><span style={{fontSize:10,color:"#4a6ea0"}}>JPG / PNG</span></div>
+                  <div style={{fontSize:11,color:"#2a66c9"}}>클릭해서 사진 업로드<br/><span style={{fontSize:10,color:"#6b7a90"}}>JPG / PNG</span></div>
                   <input ref={photoRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>loadPhoto(e.target.files[0],"new")} />
                 </div>
                 <div className="add-player-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:9,marginBottom:14}}>
                   {[{l:"이름",k:"name",t:"text"},{l:"등번호",k:"number",t:"number"},{l:"나이",k:"age",t:"number"},{l:"구단",k:"club",t:"text"},{l:"키(cm)",k:"heightCm",t:"number"},{l:"몸무게(kg)",k:"weightKg",t:"number"},{l:"사이즈",k:"size",t:"text"}].map(({l,k,t})=>(
                     <div key={k}>
-                      <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>{l}</div>
+                      <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>{l}</div>
                       <input type={t} value={newP[k]} onChange={e=>setNewP(p=>({...p,[k]:e.target.value}))} style={INPUT} />
                     </div>
                   ))}
                   <div>
-                    <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>포지션</div>
+                    <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>포지션</div>
                     <select value={newP.pos} onChange={e=>setNewP(p=>({...p,pos:e.target.value}))} style={INPUT}>
                       {POSITIONS.map(pos=><option key={pos}>{pos}</option>)}
                     </select>
                   </div>
                   <div>
-                    <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>팀</div>
+                    <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>팀</div>
                     <select value={newP.tid} onChange={e=>setNewP(p=>({...p,tid:e.target.value}))} style={INPUT}>
                       <option value="">팀 없음</option>
                       {teams.map(t=><option key={t.id} value={t.id}>{t.badge} {t.name}</option>)}
                     </select>
                   </div>
                   <div>
-                    <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>성별</div>
+                    <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>성별</div>
                     <select value={newP.gender||""} onChange={e=>setNewP(p=>({...p,gender:e.target.value}))} style={INPUT}>
                       {["","남","여"].map(o=><option key={o} value={o}>{o===""?"-":o}</option>)}
                     </select>
                   </div>
                   <div>
-                    <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>수준</div>
+                    <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>수준</div>
                     <select value={newP.level||""} onChange={e=>setNewP(p=>({...p,level:e.target.value}))} style={INPUT}>
                       {["","취미","전문"].map(o=><option key={o} value={o}>{o===""?"-":o}</option>)}
                     </select>
@@ -2087,15 +2087,15 @@ export default function App(){
                 </div>
                 {groups.map(g=>(
                   <div key={g.id} style={{marginBottom:12}}>
-                    <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:5,borderBottom:"1px solid #123258",paddingBottom:3}}>{g.name}</div>
+                    <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:5,borderBottom:"1px solid #e6e2db",paddingBottom:3}}>{g.name}</div>
                     {(abilitiesByGroup[g.id]||[]).map(ab=>(
                       <Bar key={ab.key} ab={ab} value={newP.attrs[ab.key]} editing={true} onChange={v=>setNewP(p=>({...p,attrs:{...p.attrs,[ab.key]:v}}))} />
                     ))}
                   </div>
                 ))}
                 <div style={{display:"flex",gap:8,marginTop:10}}>
-                  <button onClick={saveNew} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 20px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
-                  <button onClick={()=>{setAdding(false);setNewP(null);}} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"8px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
+                  <button onClick={saveNew} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 20px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
+                  <button onClick={()=>{setAdding(false);setNewP(null);}} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"8px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
                 </div>
               </div>
             )}
@@ -2104,17 +2104,17 @@ export default function App(){
             {!adding && display && (
               <div>
                 {/* header */}
-                <div className="player-header-card" style={{...cardStyle,border:`1px solid ${selTeam?.color||"#1d4a86"}`,marginBottom:12,display:"flex",alignItems:"center",gap:14}}>
+                <div className="player-header-card" style={{...cardStyle,border:`1px solid ${selTeam?.color||"#d6d2ca"}`,marginBottom:12,display:"flex",alignItems:"center",gap:14}}>
                   <div style={{position:"relative",flexShrink:0}}>
                     <Avatar photo={display.photo} name={display.name} size={62} ovrVal={ovrVal} color={getColor(ovrVal)} mode={cardMode} number={display.number} pos={display.pos} />
                     {editing && (
                       <>
-                        <div onClick={()=>editPhotoRef.current?.click()} style={{position:"absolute",bottom:0,right:0,background:"#1e6fbf",borderRadius:"50%",width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,cursor:"pointer",border:"1px solid #3a8ae0"}}>📷</div>
+                        <div onClick={()=>editPhotoRef.current?.click()} style={{position:"absolute",bottom:0,right:0,background:"#16428a",borderRadius:"50%",width:20,height:20,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,cursor:"pointer",border:"1px solid #2a66c9"}}>📷</div>
                         <input ref={editPhotoRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>loadPhoto(e.target.files[0],"edit")} />
                       </>
                     )}
                     {!editing && (
-                      <div style={{position:"absolute",bottom:-2,right:-2,background:"#123258",borderRadius:3,padding:"1px 5px",fontSize:10,fontWeight:900,color:getColor(ovrVal),fontFamily:"'Oswald',sans-serif",border:`1px solid ${getColor(ovrVal)}44`}}>{ovrVal}</div>
+                      <div style={{position:"absolute",bottom:-2,right:-2,background:"#e9edf3",borderRadius:3,padding:"1px 5px",fontSize:10,fontWeight:900,color:getColor(ovrVal),fontFamily:"'Oswald',sans-serif",border:`1px solid ${getColor(ovrVal)}44`}}>{ovrVal}</div>
                     )}
                   </div>
                   <div style={{flex:1}}>
@@ -2123,33 +2123,33 @@ export default function App(){
                       : <div style={{fontFamily:"'Oswald',sans-serif",fontSize:20,fontWeight:700,letterSpacing:1,marginBottom:5}}>{display.name}</div>
                     }
                     <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
-                      <div style={{background:"#0c1f38",borderRadius:4,padding:"3px 8px"}}>
-                        <span style={{fontSize:9,color:"#4a6ea0"}}>포지션 </span>
+                      <div style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                        <span style={{fontSize:9,color:"#6b7a90"}}>포지션 </span>
                         {editing
-                          ? <select value={editD.pos} onChange={e=>setEditD(d=>({...d,pos:e.target.value}))} style={{background:"transparent",border:"none",color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700}}>
+                          ? <select value={editD.pos} onChange={e=>setEditD(d=>({...d,pos:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700}}>
                               {POSITIONS.map(o=><option key={o}>{o}</option>)}
                             </select>
-                          : <span style={{fontSize:12,fontWeight:700,color:"#4499dd"}}>{display.pos}</span>
+                          : <span style={{fontSize:12,fontWeight:700,color:"#1b50a8"}}>{display.pos}</span>
                         }
                       </div>
                       {[{k:"number",l:"등번호",unit:""},{k:"age",l:"나이",unit:""},{k:"club",l:"구단",unit:""},{k:"heightCm",l:"키",unit:"cm"},{k:"weightKg",l:"몸무게",unit:"kg"},{k:"size",l:"사이즈",unit:""}].map(({k,l,unit})=>(
-                        <div key={k} style={{background:"#0c1f38",borderRadius:4,padding:"3px 8px"}}>
-                          <span style={{fontSize:9,color:"#4a6ea0"}}>{l} </span>
+                        <div key={k} style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                          <span style={{fontSize:9,color:"#6b7a90"}}>{l} </span>
                           {editing
-                            ? <input type={k==="club"||k==="size"?"text":"number"} value={editD[k]} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,width:70,outline:"none"}} />
-                            : <span style={{fontSize:12,fontWeight:700,color:"#4499dd"}}>{display[k]}{display[k]!==""&&display[k]!=null?unit:""}</span>
+                            ? <input type={k==="club"||k==="size"?"text":"number"} value={editD[k]} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,width:70,outline:"none"}} />
+                            : <span style={{fontSize:12,fontWeight:700,color:"#1b50a8"}}>{display[k]}{display[k]!==""&&display[k]!=null?unit:""}</span>
                           }
                         </div>
                       ))}
                       {/* 성별 / 수준(취미·전문) — 비교 기준 */}
                       {[{k:"gender",l:"성별",opts:["","남","여"]},{k:"level",l:"수준",opts:["","취미","전문"]}].map(({k,l,opts})=>(
-                        <div key={k} style={{background:"#0c1f38",borderRadius:4,padding:"3px 8px"}}>
-                          <span style={{fontSize:9,color:"#4a6ea0"}}>{l} </span>
+                        <div key={k} style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                          <span style={{fontSize:9,color:"#6b7a90"}}>{l} </span>
                           {editing
-                            ? <select value={editD[k]||""} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,outline:"none"}}>
+                            ? <select value={editD[k]||""} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,outline:"none"}}>
                                 {opts.map(o=><option key={o} value={o}>{o===""?"-":o}</option>)}
                               </select>
-                            : <span style={{fontSize:12,fontWeight:700,color:"#4499dd"}}>{display[k]||"-"}</span>
+                            : <span style={{fontSize:12,fontWeight:700,color:"#1b50a8"}}>{display[k]||"-"}</span>
                           }
                         </div>
                       ))}
@@ -2159,16 +2159,16 @@ export default function App(){
                   <div style={{display:"flex",gap:5,flexShrink:0,flexDirection:"column"}}>
                     {editing ? (
                       <>
-                        <button onClick={saveEdit} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"7px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>저장</button>
-                        <button onClick={cancelEdit} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"7px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>취소</button>
+                        <button onClick={saveEdit} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"7px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>저장</button>
+                        <button onClick={cancelEdit} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"7px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>취소</button>
                       </>
                     ) : (
                       <>
-                        <button onClick={startEdit} style={{background:"#1d4a86",border:"1px solid #2a63a8",color:"#8fbaf0",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>✏ 편집</button>
-                        <button onClick={handlePrintPlayer} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>🖨 프린트</button>
-                        <button onClick={()=>setPlayerReportOpen(true)} style={{background:"linear-gradient(135deg,#1a5c99,#0e3f70)",border:"1px solid #2a7acc",color:"#7ecfff",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>📋 리포트</button>
-                        <button onClick={()=>setMentalSurveyPlayer(sel)} style={{background:"linear-gradient(135deg,#f5b133,#d9911c)",border:"none",color:"#04101f",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>🧠 멘탈 설문</button>
-                        <button onClick={delPlayer} style={{background:"#2a1010",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"7px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>삭제</button>
+                        <button onClick={startEdit} style={{background:"#e9edf3",border:"1px solid #9ec0ee",color:"#2a4a7a",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>✏ 편집</button>
+                        <button onClick={handlePrintPlayer} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>🖨 프린트</button>
+                        <button onClick={()=>setPlayerReportOpen(true)} style={{background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"1px solid #2a66c9",color:"#fff",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>📋 리포트</button>
+                        <button onClick={()=>setMentalSurveyPlayer(sel)} style={{background:"linear-gradient(135deg,#f5b133,#e09a22)",border:"none",color:"#14223b",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>🧠 멘탈 설문</button>
+                        <button onClick={delPlayer} style={{background:"#fbeceb",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"7px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>삭제</button>
                       </>
                     )}
                   </div>
@@ -2177,7 +2177,7 @@ export default function App(){
                 {/* tabs */}
                 <div style={{display:"flex",gap:3,marginBottom:12}}>
                   {DTABS.map(t=>(
-                    <button key={t} onClick={()=>setDtab(t)} style={{background:dtab===t?"#1e6fbf":"#0a1c34",border:dtab===t?"1px solid #3a8ae0":"1px solid #123258",color:dtab===t?"#fff":"#6f97c4",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{t}</button>
+                    <button key={t} onClick={()=>setDtab(t)} style={{background:dtab===t?"#16428a":"#ffffff",border:dtab===t?"1px solid #2a66c9":"1px solid #e6e2db",color:dtab===t?"#fff":"#5b6b82",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{t}</button>
                   ))}
                 </div>
 
@@ -2185,20 +2185,20 @@ export default function App(){
                   <div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"flex-start"}}>
                     {/* 좌: 프로필 사진 + 레이더 + OVR (FM식 프로필) */}
                     <div style={{...cardStyle,display:"flex",flexDirection:"column",alignItems:"center",flex:"0 0 240px"}}>
-                      <div onClick={()=>profilePhotoRef.current?.click()} title="클릭해서 사진 추가/교체" style={{width:150,height:180,borderRadius:10,overflow:"hidden",border:`2px solid ${selTeam?.color||"#1d4a86"}`,background:"linear-gradient(160deg,#0c1f38,#0a1c34)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",position:"relative",marginBottom:12}}>
+                      <div onClick={()=>profilePhotoRef.current?.click()} title="클릭해서 사진 추가/교체" style={{width:150,height:180,borderRadius:10,overflow:"hidden",border:`2px solid ${selTeam?.color||"#d6d2ca"}`,background:"linear-gradient(160deg,#ffffff,#ffffff)",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",position:"relative",marginBottom:12}}>
                         {display.photo
                           ? <img src={display.photo} alt={display.name} style={{width:"100%",height:"100%",objectFit:"cover"}} />
-                          : <div style={{textAlign:"center",color:"#2f5c99"}}><div style={{fontSize:44,lineHeight:1}}>👤</div><div style={{fontSize:11,fontWeight:700,marginTop:6}}>사진 추가</div></div>}
-                        <div style={{position:"absolute",bottom:7,right:7,background:"rgba(30,107,168,0.92)",borderRadius:"50%",width:28,height:28,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,border:"1px solid #3a8ae0"}}>📷</div>
+                          : <div style={{textAlign:"center",color:"#5b6b82"}}><div style={{fontSize:44,lineHeight:1}}>👤</div><div style={{fontSize:11,fontWeight:700,marginTop:6}}>사진 추가</div></div>}
+                        <div style={{position:"absolute",bottom:7,right:7,background:"rgba(30,107,168,0.92)",borderRadius:"50%",width:28,height:28,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,border:"1px solid #2a66c9"}}>📷</div>
                       </div>
-                      {display.photo && <button onClick={removeProfilePhoto} style={{background:"transparent",border:"1px solid #3a1a1a",color:"#cc6666",borderRadius:5,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,cursor:"pointer",marginBottom:10}}>사진 삭제</button>}
+                      {display.photo && <button onClick={removeProfilePhoto} style={{background:"transparent",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,cursor:"pointer",marginBottom:10}}>사진 삭제</button>}
                       <input ref={profilePhotoRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{setProfilePhoto(e.target.files[0]); e.target.value="";}} />
-                      <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:6,display:"flex",alignItems:"center",gap:6}}>
+                      <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:6,display:"flex",alignItems:"center",gap:6}}>
                         {radarGroup ? `${groups.find(g=>g.id===radarGroup)?.name||""} 세부 축` : "레이더 차트"}
                       </div>
                       <GroupRadar attrs={display.attrs} groups={groups} abilities={abilities} drillGroup={radarGroup} onDrill={setRadarGroup} />
                       {radarGroup
-                        ? <button onClick={()=>setRadarGroup(null)} style={{marginTop:8,background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"5px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>← 전체 보기</button>
+                        ? <button onClick={()=>setRadarGroup(null)} style={{marginTop:8,background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"5px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>← 전체 보기</button>
                         : (
                           <div style={{marginTop:8,display:"flex",gap:5,flexWrap:"wrap",justifyContent:"center"}}>
                             {groups.map((g,gi)=>(
@@ -2207,21 +2207,21 @@ export default function App(){
                           </div>
                         )
                       }
-                      <div style={{fontSize:9,color:"#2f5c99",marginTop:5}}>{radarGroup?"위 항목이 이 분류의 세부 축입니다":"그룹(색)을 누르면 세부 축이 보입니다"}</div>
+                      <div style={{fontSize:9,color:"#5b6b82",marginTop:5}}>{radarGroup?"위 항목이 이 분류의 세부 축입니다":"그룹(색)을 누르면 세부 축이 보입니다"}</div>
                       <div style={{marginTop:10,display:"flex",alignItems:"baseline",gap:6}}>
-                        <span style={{fontSize:11,color:"#6f97c4",fontWeight:700}}>OVR</span>
+                        <span style={{fontSize:11,color:"#5b6b82",fontWeight:700}}>OVR</span>
                         <span style={{fontSize:26,fontWeight:900,color:getColor(ovrVal),fontFamily:"'Oswald',sans-serif"}}>{ovrVal}</span>
                         {(()=>{const m=cmpMark(ovrVal,cmpAvg.avgOvr);const d=ovrVal-cmpAvg.avgOvr;return <span style={{fontSize:11,fontWeight:700,color:m.col}}>{m.arrow} 평균 {cmpAvg.avgOvr} ({d>0?"+":""}{d})</span>;})()}
                       </div>
                       {/* 평균 비교 대상 선택 */}
                       <div style={{marginTop:8,display:"flex",alignItems:"center",gap:4,flexWrap:"wrap",justifyContent:"center"}}>
-                        <span style={{fontSize:9,color:"#4a6a8a"}}>비교</span>
+                        <span style={{fontSize:9,color:"#6b7a90"}}>비교</span>
                         {[["all","전체"],["pos","포지션"],["team","팀"],["age","나이"],["gender","성별"],["level","수준"]].map(([v,l])=>(
-                          <button key={v} onClick={()=>setCmpScope(v)} style={{background:cmpScope===v?"#1d4a86":"transparent",border:cmpScope===v?"1px solid #2a63a8":"1px solid #123258",color:cmpScope===v?"#8fbaf0":"#4f82c4",borderRadius:5,padding:"2px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>{l}</button>
+                          <button key={v} onClick={()=>setCmpScope(v)} style={{background:cmpScope===v?"#cfd6e2":"transparent",border:cmpScope===v?"1px solid #2a66c9":"1px solid #e6e2db",color:cmpScope===v?"#2a4a7a":"#2a66c9",borderRadius:5,padding:"2px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer"}}>{l}</button>
                         ))}
                       </div>
-                      <div style={{fontSize:9,color:"#2f5c99",marginTop:3}}>비교 대상 {cmpAvg.count}명</div>
-                      <button onClick={()=>setAttrMgrOpen(true)} style={{marginTop:8,background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>⚙ 레이더 · 능력치 설정</button>
+                      <div style={{fontSize:9,color:"#5b6b82",marginTop:3}}>비교 대상 {cmpAvg.count}명</div>
+                      <button onClick={()=>setAttrMgrOpen(true)} style={{marginTop:8,background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>⚙ 레이더 · 능력치 설정</button>
                     </div>
                     {/* 우: FM식 능력치 그리드 (그룹별 열, 항목마다 숫자값) */}
                     <div style={{flex:1,minWidth:240,display:"flex",gap:12,flexWrap:"wrap",alignItems:"flex-start"}}>
@@ -2236,7 +2236,7 @@ export default function App(){
                             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:7,paddingBottom:5,borderBottom:`1px solid ${gc}44`}}>
                               <span style={{fontSize:12,fontWeight:700,color:gc,letterSpacing:1,borderLeft:`3px solid ${gc}`,paddingLeft:5}}>{g.name}</span>
                               <span style={{display:"flex",alignItems:"baseline",gap:5}}>
-                                <span style={{fontSize:9,color:"#4a6a8a"}}>Ø{gAvg}</span>
+                                <span style={{fontSize:9,color:"#6b7a90"}}>Ø{gAvg}</span>
                                 <span style={{fontSize:15,fontWeight:900,color:gc,fontFamily:"'Oswald',sans-serif"}}>{avg}</span>
                                 <span style={{fontSize:10,color:gm.col}}>{gm.arrow}</span>
                               </span>
@@ -2246,10 +2246,10 @@ export default function App(){
                               const aRaw=cmpAvg.avgRaw[ab.key]; const aSc=cmpAvg.avgScore[ab.key]; const m=cmpMark(sc,aSc);
                               return (
                                 <div key={ab.key} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0"}}>
-                                  <span style={{flex:1,minWidth:0,fontSize:12,color:"#c0d4e8",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
-                                    {ab.label}{ab.unit?<span style={{color:"#4a6a8a",fontSize:10}}> ({ab.unit})</span>:null}{ab.direction==="low"?<span style={{color:"#ff9800",fontSize:9}} title="낮을수록 좋음"> ↓</span>:null}
+                                  <span style={{flex:1,minWidth:0,fontSize:12,color:"#5b6b82",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
+                                    {ab.label}{ab.unit?<span style={{color:"#6b7a90",fontSize:10}}> ({ab.unit})</span>:null}{ab.direction==="low"?<span style={{color:"#e8711c",fontSize:9}} title="낮을수록 좋음"> ↓</span>:null}
                                   </span>
-                                  <span style={{fontSize:10,color:"#4a6a8a",minWidth:34,textAlign:"right",flexShrink:0}} title="비교 대상 평균">Ø{fmtAvg(ab,aRaw)}</span>
+                                  <span style={{fontSize:10,color:"#6b7a90",minWidth:34,textAlign:"right",flexShrink:0}} title="비교 대상 평균">Ø{fmtAvg(ab,aRaw)}</span>
                                   <span style={{fontSize:12.5,fontWeight:700,color:gc,fontFamily:"'Barlow Condensed',sans-serif",minWidth:34,textAlign:"right",flexShrink:0}}>{fmtVal(ab,raw)}</span>
                                   <span style={{fontSize:9,color:m.col,width:9,textAlign:"center",flexShrink:0}}>{m.arrow}</span>
                                 </div>
@@ -2274,14 +2274,14 @@ export default function App(){
                         const gc=groupColorAt(gi);
                         const active=curGroup?.id===g.id;
                         return (
-                        <button key={g.id} onClick={()=>setACat(g.id)} style={{background:active?gc+"33":"transparent",border:`1px solid ${active?gc:"#123258"}`,color:active?gc:"#4f82c4",borderRadius:5,padding:"4px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{g.name}</button>
+                        <button key={g.id} onClick={()=>setACat(g.id)} style={{background:active?gc+"33":"transparent",border:`1px solid ${active?gc:"#e6e2db"}`,color:active?gc:"#2a66c9",borderRadius:5,padding:"4px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{g.name}</button>
                         );
                       })}
-                      <button onClick={()=>setAttrMgrOpen(true)} title="능력치 항목 관리" style={{marginLeft:"auto",background:"transparent",border:"1px solid #123258",color:"#6f97c4",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>⚙ 능력치 관리</button>
+                      <button onClick={()=>setAttrMgrOpen(true)} title="능력치 항목 관리" style={{marginLeft:"auto",background:"transparent",border:"1px solid #e6e2db",color:"#5b6b82",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>⚙ 능력치 관리</button>
                     </div>
                     <div style={cardStyle}>
                       <div style={{fontSize:10,color:curGrpColor,fontWeight:700,letterSpacing:2,marginBottom:9,borderLeft:`3px solid ${curGrpColor}`,paddingLeft:6}}>{curGroup?.name||""}</div>
-                      {curAbs.length===0 && <div style={{fontSize:12,color:"#4a6ea0"}}>이 그룹에 능력치가 없습니다. ⚙ 능력치 관리에서 추가하세요.</div>}
+                      {curAbs.length===0 && <div style={{fontSize:12,color:"#6b7a90"}}>이 그룹에 능력치가 없습니다. ⚙ 능력치 관리에서 추가하세요.</div>}
                       {curAbs.map(ab=>{
                         const val = editing ? editD.attrs[ab.key] : display.attrs[ab.key];
                         const sc = abScore(ab, val);
@@ -2290,14 +2290,14 @@ export default function App(){
                         ) : (
                           <div key={ab.key} onClick={()=>setQuickInput({ab, color:curGrpColor})}
                             style={{display:"flex",alignItems:"center",gap:8,marginBottom:5,cursor:"pointer",borderRadius:6,padding:"3px 4px",transition:"background 0.15s"}}
-                            onMouseEnter={e=>e.currentTarget.style.background="#0c1f38"}
+                            onMouseEnter={e=>e.currentTarget.style.background="#ffffff"}
                             onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-                            <span style={{width:92,fontSize:11,color:"#8899aa",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{ab.label}</span>
-                            <div style={{flex:1,height:8,background:"#0c1f38",borderRadius:4,overflow:"hidden"}}>
+                            <span style={{width:92,fontSize:11,color:"#6b7a90",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{ab.label}</span>
+                            <div style={{flex:1,height:8,background:"#ffffff",borderRadius:4,overflow:"hidden"}}>
                               <div style={{width:`${sc??0}%`,height:"100%",background:curGrpColor,borderRadius:4}} />
                             </div>
                             <span style={{minWidth:36,textAlign:"right",fontSize:13,fontWeight:700,color:curGrpColor,fontFamily:"'Barlow Condensed',sans-serif"}}>{val!=null&&val!==""?val:"-"}</span>
-                            <span style={{fontSize:10,color:"#2f5c99",flexShrink:0}}>✏</span>
+                            <span style={{fontSize:10,color:"#5b6b82",flexShrink:0}}>✏</span>
                           </div>
                         );
                       })}
@@ -2311,14 +2311,14 @@ export default function App(){
                   const sorted = Object.entries(fits).sort((a,b)=>b[1]-a[1]);
                   const max = sorted[0]?.[1] || 1;
                   const topPos = sorted[0]?.[0];
-                  const posColors = {GK:"#f4a72b",CB:"#4499dd",LB:"#4499dd",RB:"#4499dd",CDM:"#44bb88",CM:"#44bb88",CAM:"#44bb88",LW:"#ee6644",RW:"#ee6644",ST:"#ee6644"};
+                  const posColors = {GK:"#c47a12",CB:"#1b50a8",LB:"#1b50a8",RB:"#1b50a8",CDM:"#1f9d55",CM:"#1f9d55",CAM:"#1f9d55",LW:"#e8711c",RW:"#e8711c",ST:"#e8711c"};
                   const posGroupLabel = {GK:"GK",CB:"수비",LB:"수비",RB:"수비",CDM:"미드",CM:"미드",CAM:"미드",LW:"공격",RW:"공격",ST:"공격"};
                   const POS_ORDER = ["GK","CB","LB","RB","CDM","CM","CAM","LW","RW","ST"];
                   return (
                   <div>
                     {/* 포지션 선택 버튼 */}
                     <div style={{...cardStyle,marginBottom:12,padding:"10px 12px"}}>
-                      <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:8}}>포지션 선택</div>
+                      <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:8}}>포지션 선택</div>
                       <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
                         {POS_ORDER.map(pos=>{
                           const s = fits[pos]??0;
@@ -2327,15 +2327,15 @@ export default function App(){
                           return (
                             <button key={pos} onClick={()=>setSelPosTab(active?null:pos)}
                               style={{padding:"5px 11px",borderRadius:6,fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer",
-                                border:`1.5px solid ${active?col:"#1e3a5f"}`,
-                                background:active?col+"22":"#0d1b2a",
-                                color:active?col:"#4477aa"}}>
+                                border:`1.5px solid ${active?col:"#e6e2db"}`,
+                                background:active?col+"22":"#eef0f4",
+                                color:active?col:"#5b6b82"}}>
                               {pos}
-                              <span style={{marginLeft:4,fontSize:11,fontWeight:900,color:active?col:s>=70?"#00e676":s>=50?"#ffeb3b":"#ef5350"}}>{s}</span>
+                              <span style={{marginLeft:4,fontSize:11,fontWeight:900,color:active?col:s>=70?"#15803d":s>=50?"#b7860b":"#d8443a"}}>{s}</span>
                             </button>
                           );
                         })}
-                        {selPosTab&&<button onClick={()=>setSelPosTab(null)} style={{padding:"5px 11px",borderRadius:6,fontSize:11,cursor:"pointer",border:"1px solid #1e3a5f",background:"transparent",color:"#4477aa"}}>전체보기</button>}
+                        {selPosTab&&<button onClick={()=>setSelPosTab(null)} style={{padding:"5px 11px",borderRadius:6,fontSize:11,cursor:"pointer",border:"1px solid #e6e2db",background:"transparent",color:"#5b6b82"}}>전체보기</button>}
                       </div>
                     </div>
 
@@ -2351,21 +2351,21 @@ export default function App(){
                           <div style={{...cardStyle,marginBottom:12,display:"flex",alignItems:"center",gap:16}}>
                             <div style={{textAlign:"center",minWidth:72}}>
                               <div style={{fontSize:36,fontWeight:900,color:col,fontFamily:"'Oswald',sans-serif",lineHeight:1}}>{pos}</div>
-                              <div style={{fontSize:10,color:"#4477aa",marginTop:3}}>{posGroupLabel[pos]}</div>
+                              <div style={{fontSize:10,color:"#5b6b82",marginTop:3}}>{posGroupLabel[pos]}</div>
                             </div>
                             <div style={{flex:1}}>
-                              <div style={{fontSize:11,color:"#4477aa",marginBottom:4}}>{display.name} 포지션 적합도</div>
+                              <div style={{fontSize:11,color:"#5b6b82",marginBottom:4}}>{display.name} 포지션 적합도</div>
                               <div style={{display:"flex",alignItems:"baseline",gap:6}}>
-                                <div style={{fontSize:38,fontWeight:900,color:score>=70?"#00e676":score>=50?"#ffeb3b":"#ef5350",fontFamily:"'Oswald',sans-serif",lineHeight:1}}>{score}</div>
-                                <div style={{fontSize:12,color:"#335577"}}>/100</div>
+                                <div style={{fontSize:38,fontWeight:900,color:score>=70?"#15803d":score>=50?"#b7860b":"#d8443a",fontFamily:"'Oswald',sans-serif",lineHeight:1}}>{score}</div>
+                                <div style={{fontSize:12,color:"#93a0b3"}}>/100</div>
                               </div>
-                              <div style={{marginTop:6,height:6,background:"#0d1b2a",borderRadius:3,overflow:"hidden"}}>
-                                <div style={{width:`${score}%`,height:"100%",background:score>=70?"#00e676":score>=50?"#ffeb3b":"#ef5350",borderRadius:3}} />
+                              <div style={{marginTop:6,height:6,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}>
+                                <div style={{width:`${score}%`,height:"100%",background:score>=70?"#15803d":score>=50?"#b7860b":"#d8443a",borderRadius:3}} />
                               </div>
                             </div>
                           </div>
                           <div style={cardStyle}>
-                            <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:12}}>핵심 능력치 분석</div>
+                            <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:12}}>핵심 능력치 분석</div>
                             {allKeys.map(([key, w])=>{
                               const ab = abilities.find(a=>a.key===key);
                               if(!ab) return null;
@@ -2375,38 +2375,38 @@ export default function App(){
                               return (
                                 <div key={key} style={{marginBottom:10}}>
                                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
-                                    <div style={{flex:1,fontSize:11,color:"#88bbdd"}}>{ab.label}</div>
-                                    <div style={{fontSize:10,color:"#335577"}}>필요 {needed}</div>
-                                    <div style={{fontSize:13,fontWeight:700,color:s===null?"#335577":s>=70?"#00e676":s>=50?"#ffeb3b":"#ef5350",fontFamily:"'Oswald',sans-serif",width:28,textAlign:"right"}}>{s??"-"}</div>
+                                    <div style={{flex:1,fontSize:11,color:"#2a66c9"}}>{ab.label}</div>
+                                    <div style={{fontSize:10,color:"#93a0b3"}}>필요 {needed}</div>
+                                    <div style={{fontSize:13,fontWeight:700,color:s===null?"#93a0b3":s>=70?"#15803d":s>=50?"#b7860b":"#d8443a",fontFamily:"'Oswald',sans-serif",width:28,textAlign:"right"}}>{s??"-"}</div>
                                   </div>
-                                  <div style={{height:6,background:"#0d1b2a",borderRadius:3,overflow:"hidden",position:"relative"}}>
-                                    <div style={{position:"absolute",left:`${needed}%`,top:0,bottom:0,width:2,background:"#1e3a5f"}} />
-                                    {s!==null&&<div style={{width:`${s}%`,height:"100%",background:s>=70?"#00e676":s>=50?"#ffeb3b":"#ef5350",borderRadius:3,opacity:0.85}} />}
+                                  <div style={{height:6,background:"#eef0f4",borderRadius:3,overflow:"hidden",position:"relative"}}>
+                                    <div style={{position:"absolute",left:`${needed}%`,top:0,bottom:0,width:2,background:"#e9edf3"}} />
+                                    {s!==null&&<div style={{width:`${s}%`,height:"100%",background:s>=70?"#15803d":s>=50?"#b7860b":"#d8443a",borderRadius:3,opacity:0.85}} />}
                                   </div>
                                 </div>
                               );
                             })}
                           </div>
                           <div style={{...cardStyle,marginTop:12}}>
-                            <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:8}}>강점 / 보완 필요</div>
+                            <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:8}}>강점 / 보완 필요</div>
                             <div style={{display:"flex",gap:8}}>
                               <div style={{flex:1}}>
-                                <div style={{fontSize:10,color:"#00e676",marginBottom:6}}>✓ 강점</div>
+                                <div style={{fontSize:10,color:"#15803d",marginBottom:6}}>✓ 강점</div>
                                 {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s!==null&&s>=70;}).slice(0,4).map(([key])=>{
                                   const ab=abilities.find(a=>a.key===key);
                                   const s=abScore(ab,display.attrs?.[key]);
-                                  return <div key={key} style={{fontSize:11,color:"#00e676",marginBottom:4}}>● {ab.label} <span style={{fontWeight:700}}>{s}</span></div>;
+                                  return <div key={key} style={{fontSize:11,color:"#15803d",marginBottom:4}}>● {ab.label} <span style={{fontWeight:700}}>{s}</span></div>;
                                 })}
-                                {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s!==null&&s>=70;}).length===0&&<div style={{fontSize:11,color:"#335577"}}>—</div>}
+                                {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s!==null&&s>=70;}).length===0&&<div style={{fontSize:11,color:"#93a0b3"}}>—</div>}
                               </div>
                               <div style={{flex:1}}>
-                                <div style={{fontSize:10,color:"#ef5350",marginBottom:6}}>↑ 보완</div>
+                                <div style={{fontSize:10,color:"#d8443a",marginBottom:6}}>↑ 보완</div>
                                 {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s===null||s<50;}).slice(0,4).map(([key])=>{
                                   const ab=abilities.find(a=>a.key===key);
                                   const s=abScore(ab,display.attrs?.[key]);
-                                  return <div key={key} style={{fontSize:11,color:"#ef5350",marginBottom:4}}>● {ab.label} <span style={{fontWeight:700}}>{s??"-"}</span></div>;
+                                  return <div key={key} style={{fontSize:11,color:"#d8443a",marginBottom:4}}>● {ab.label} <span style={{fontWeight:700}}>{s??"-"}</span></div>;
                                 })}
-                                {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s===null||s<50;}).length===0&&<div style={{fontSize:11,color:"#335577"}}>—</div>}
+                                {allKeys.filter(([key])=>{const ab=abilities.find(a=>a.key===key);const s=abScore(ab,display.attrs?.[key]);return s===null||s<50;}).length===0&&<div style={{fontSize:11,color:"#93a0b3"}}>—</div>}
                               </div>
                             </div>
                           </div>
@@ -2417,27 +2417,27 @@ export default function App(){
                     <div>
                       <div style={{...cardStyle,marginBottom:12,display:"flex",alignItems:"center",gap:16}}>
                         <div style={{textAlign:"center",minWidth:72}}>
-                          <div style={{fontSize:32,fontWeight:900,color:posColors[topPos]||"#4499dd",fontFamily:"'Oswald',sans-serif",lineHeight:1}}>{topPos}</div>
-                          <div style={{fontSize:10,color:"#4477aa",marginTop:3}}>최적 포지션</div>
+                          <div style={{fontSize:32,fontWeight:900,color:posColors[topPos]||"#1b50a8",fontFamily:"'Oswald',sans-serif",lineHeight:1}}>{topPos}</div>
+                          <div style={{fontSize:10,color:"#5b6b82",marginTop:3}}>최적 포지션</div>
                         </div>
                         <div style={{flex:1}}>
-                          <div style={{fontSize:12,color:"#88bbdd",fontWeight:700,marginBottom:4}}>{display.name}의 능력치 프로필 분석</div>
-                          <div style={{fontSize:11,color:"#4477aa"}}>상위 3: {sorted.slice(0,3).map(([p,s])=>`${p}(${s})`).join(" · ")}</div>
-                          <div style={{fontSize:10,color:"#335577",marginTop:4}}>※ 포지션 선택 시 상세 분석</div>
+                          <div style={{fontSize:12,color:"#2a66c9",fontWeight:700,marginBottom:4}}>{display.name}의 능력치 프로필 분석</div>
+                          <div style={{fontSize:11,color:"#5b6b82"}}>상위 3: {sorted.slice(0,3).map(([p,s])=>`${p}(${s})`).join(" · ")}</div>
+                          <div style={{fontSize:10,color:"#93a0b3",marginTop:4}}>※ 포지션 선택 시 상세 분석</div>
                         </div>
                       </div>
                       <div style={cardStyle}>
-                        <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:12}}>포지션별 적합도</div>
+                        <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:12}}>포지션별 적합도</div>
                         {sorted.map(([pos, score], i) => (
                           <div key={pos} style={{marginBottom:9,cursor:"pointer"}} onClick={()=>setSelPosTab(pos)}>
                             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
-                              <div style={{width:38,fontSize:12,fontWeight:700,color:i<3?posColors[pos]:"#4477aa",fontFamily:"'Barlow Condensed',sans-serif"}}>{pos}</div>
-                              <div style={{fontSize:10,color:"#335577",width:32}}>{posGroupLabel[pos]}</div>
-                              <div style={{flex:1,height:8,background:"#0d1b2a",borderRadius:4,overflow:"hidden"}}>
-                                <div style={{width:`${score/max*100}%`,height:"100%",background:i<3?posColors[pos]:"#1e3a5f",borderRadius:4}} />
+                              <div style={{width:38,fontSize:12,fontWeight:700,color:i<3?posColors[pos]:"#5b6b82",fontFamily:"'Barlow Condensed',sans-serif"}}>{pos}</div>
+                              <div style={{fontSize:10,color:"#93a0b3",width:32}}>{posGroupLabel[pos]}</div>
+                              <div style={{flex:1,height:8,background:"#eef0f4",borderRadius:4,overflow:"hidden"}}>
+                                <div style={{width:`${score/max*100}%`,height:"100%",background:i<3?posColors[pos]:"#9ec0ee",borderRadius:4}} />
                               </div>
-                              <div style={{width:32,textAlign:"right",fontSize:13,fontWeight:700,color:i<3?posColors[pos]:"#4477aa",fontFamily:"'Oswald',sans-serif"}}>{score}</div>
-                              {i===0&&<span style={{fontSize:10,color:"#f4a72b"}}>★</span>}
+                              <div style={{width:32,textAlign:"right",fontSize:13,fontWeight:700,color:i<3?posColors[pos]:"#5b6b82",fontFamily:"'Oswald',sans-serif"}}>{score}</div>
+                              {i===0&&<span style={{fontSize:10,color:"#c47a12"}}>★</span>}
                             </div>
                           </div>
                         ))}
@@ -2461,11 +2461,11 @@ export default function App(){
                   return (
                   <div>
                     <div style={{...cardStyle,marginBottom:12,display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
-                      <span style={{fontSize:11,color:"#4aa3e0",fontWeight:700,letterSpacing:1}}>⚽ 약점 역량 기반 맞춤 훈련 제안</span>
-                      <button onClick={()=>setTrainCatalogOpen(true)} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"4px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🔧 카탈로그 편집</button>
+                      <span style={{fontSize:11,color:"#2a66c9",fontWeight:700,letterSpacing:1}}>⚽ 약점 역량 기반 맞춤 훈련 제안</span>
+                      <button onClick={()=>setTrainCatalogOpen(true)} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"4px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🔧 카탈로그 편집</button>
                     </div>
                     {displayWeak.length===0 && (
-                      <div style={{...cardStyle,color:"#4a6ea0",fontSize:12,textAlign:"center",padding:24}}>능력치 데이터가 없습니다. 능력치를 입력해주세요.</div>
+                      <div style={{...cardStyle,color:"#6b7a90",fontSize:12,textAlign:"center",padding:24}}>능력치 데이터가 없습니다. 능력치를 입력해주세요.</div>
                     )}
                     {displayWeak.map(({ab, score})=>{
                       const gi = groups.findIndex(g=>g.id===ab.group);
@@ -2477,21 +2477,21 @@ export default function App(){
                           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
                             <span style={{fontWeight:700,color:gc,fontSize:13,fontFamily:"'Barlow Condensed',sans-serif"}}>{ab.label}</span>
                             <span style={{background:gc+"33",color:gc,borderRadius:4,padding:"1px 7px",fontSize:11,fontWeight:700}}>{score}점</span>
-                            <span style={{fontSize:10,color:"#4a6ea0",marginLeft:2}}>{grpName}</span>
-                            {score<60 && <span style={{fontSize:10,color:"#e05858",fontWeight:700,marginLeft:"auto"}}>⚠ 취약</span>}
+                            <span style={{fontSize:10,color:"#6b7a90",marginLeft:2}}>{grpName}</span>
+                            {score<60 && <span style={{fontSize:10,color:"#d8443a",fontWeight:700,marginLeft:"auto"}}>⚠ 취약</span>}
                           </div>
                           {recs.length > 0 ? (
                             <div>
-                              <div style={{fontSize:10,color:"#4a6ea0",marginBottom:5,letterSpacing:0.5}}>추천 훈련</div>
+                              <div style={{fontSize:10,color:"#6b7a90",marginBottom:5,letterSpacing:0.5}}>추천 훈련</div>
                               {recs.map((r,i)=>(
-                                <div key={i} style={{display:"flex",alignItems:"center",gap:7,padding:"5px 8px",background:"#071526",borderRadius:5,marginBottom:4}}>
+                                <div key={i} style={{display:"flex",alignItems:"center",gap:7,padding:"5px 8px",background:"#eef0f4",borderRadius:5,marginBottom:4}}>
                                   <span style={{color:gc,fontSize:12,fontWeight:700}}>{i+1}</span>
-                                  <span style={{fontSize:12,color:"#c0d4ee"}}>{r}</span>
+                                  <span style={{fontSize:12,color:"#5b6b82"}}>{r}</span>
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <div style={{fontSize:11,color:"#4a6ea0"}}>이 그룹에 훈련 항목이 없습니다. 카탈로그 편집에서 추가하세요.</div>
+                            <div style={{fontSize:11,color:"#6b7a90"}}>이 그룹에 훈련 항목이 없습니다. 카탈로그 편집에서 추가하세요.</div>
                           )}
                         </div>
                       );
@@ -2503,33 +2503,33 @@ export default function App(){
                 {dtab==="성장 추적" && (
                   <div>
                     <div style={{display:"flex",alignItems:"center",marginBottom:11}}>
-                      <span style={{fontSize:11,color:"#4f82c4",fontWeight:700,letterSpacing:1}}>OVR 성장 추이</span>
-                      <button onClick={()=>setSnapModal(true)} style={{marginLeft:"auto",background:"#1d4a86",border:"1px solid #2a63a8",color:"#8fbaf0",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📸 스냅샷 기록</button>
+                      <span style={{fontSize:11,color:"#2a66c9",fontWeight:700,letterSpacing:1}}>OVR 성장 추이</span>
+                      <button onClick={()=>setSnapModal(true)} style={{marginLeft:"auto",background:"#e9edf3",border:"1px solid #9ec0ee",color:"#2a4a7a",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📸 스냅샷 기록</button>
                     </div>
                     <div style={{...cardStyle,marginBottom:12}}>
                       <GrowthLine history={sel?.history||[]} abilities={abilities} />
                     </div>
                     <div style={{...cardStyle,marginBottom:12}}>
-                      <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:9}}>능력치별 변화 (단위 기준)</div>
-                      {(sel?.history||[]).length<2 && <p style={{color:"#4a6ea0",fontSize:12}}>스냅샷 2개 이상이면 능력치별 추이가 표시됩니다</p>}
+                      <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:9}}>능력치별 변화 (단위 기준)</div>
+                      {(sel?.history||[]).length<2 && <p style={{color:"#6b7a90",fontSize:12}}>스냅샷 2개 이상이면 능력치별 추이가 표시됩니다</p>}
                       {(sel?.history||[]).length>=2 && (() => {
                         const rows = abilities.map(ab => <AbilityGrowthLine key={ab.key} ab={ab} history={sel.history} />).filter(Boolean);
-                        return rows.length ? rows : <p style={{color:"#4a6ea0",fontSize:12}}>변화를 표시할 데이터가 없습니다</p>;
+                        return rows.length ? rows : <p style={{color:"#6b7a90",fontSize:12}}>변화를 표시할 데이터가 없습니다</p>;
                       })()}
                     </div>
                     <div style={cardStyle}>
-                      <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:9}}>스냅샷 이력 (OVR)</div>
-                      {(sel?.history||[]).length===0 && <p style={{color:"#4a6ea0",fontSize:12}}>스냅샷이 없습니다</p>}
+                      <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:9}}>스냅샷 이력 (OVR)</div>
+                      {(sel?.history||[]).length===0 && <p style={{color:"#6b7a90",fontSize:12}}>스냅샷이 없습니다</p>}
                       {[...(sel?.history||[])].reverse().map((h,i,arr)=>{
                         const v2=ovr(h.attrs), p2=arr[i+1], diff=p2?v2-ovr(p2.attrs):0;
                         return (
-                          <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:"1px solid #123258"}}>
+                          <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:"1px solid #e6e2db"}}>
                             <span style={{fontSize:17,fontWeight:900,color:getColor(v2),fontFamily:"'Oswald',sans-serif",width:32}}>{v2}</span>
                             <div style={{flex:1}}>
-                              <div style={{fontSize:12,fontWeight:700,color:"#e6f1ff"}}>{h.label}</div>
-                              <div style={{fontSize:10,color:"#4a6ea0"}}>{h.date}</div>
+                              <div style={{fontSize:12,fontWeight:700,color:"#14223b"}}>{h.label}</div>
+                              <div style={{fontSize:10,color:"#6b7a90"}}>{h.date}</div>
                             </div>
-                            {diff!==0 && <span style={{fontSize:12,fontWeight:700,color:diff>0?"#00e676":"#ef5350"}}>{diff>0?"+":""}{diff}</span>}
+                            {diff!==0 && <span style={{fontSize:12,fontWeight:700,color:diff>0?"#15803d":"#d8443a"}}>{diff>0?"+":""}{diff}</span>}
                           </div>
                         );
                       })}
@@ -2539,7 +2539,7 @@ export default function App(){
               </div>
             )}
 
-            {!adding && !display && <p style={{color:"#4a6ea0",textAlign:"center",marginTop:80,fontSize:15}}>선수를 선택하세요</p>}
+            {!adding && !display && <p style={{color:"#6b7a90",textAlign:"center",marginTop:80,fontSize:15}}>선수를 선택하세요</p>}
           </div>
         </div>
       )}
@@ -2549,17 +2549,17 @@ export default function App(){
         <div className="team-view" style={{flex:1,overflowY:"auto",padding:"16px 24px"}}>
           <div style={{display:"flex",alignItems:"center",marginBottom:16}}>
             <span style={{fontFamily:"'Oswald',sans-serif",fontSize:19,fontWeight:700,letterSpacing:2}}>팀 관리</span>
-            <button onClick={()=>setAddTeam(true)} style={{marginLeft:"auto",background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:5,padding:"7px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 팀 추가</button>
+            <button onClick={()=>setAddTeam(true)} style={{marginLeft:"auto",background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:5,padding:"7px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 팀 추가</button>
           </div>
           {addTeam && (
-            <div style={{...cardStyle,border:"1px solid #1d4a86",marginBottom:16}}>
-              <div style={{fontSize:11,color:"#4499dd",fontWeight:700,letterSpacing:1,marginBottom:9}}>새 팀 만들기</div>
+            <div style={{...cardStyle,border:"1px solid #d6d2ca",marginBottom:16}}>
+              <div style={{fontSize:11,color:"#1b50a8",fontWeight:700,letterSpacing:1,marginBottom:9}}>새 팀 만들기</div>
               <div style={{display:"flex",gap:9,alignItems:"flex-end",flexWrap:"wrap"}}>
-                <div style={{flex:2,minWidth:110}}><div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>팀 이름</div><input value={newTeam.name} onChange={e=>setNewTeam(t=>({...t,name:e.target.value}))} style={INPUT} /></div>
-                <div style={{flex:1,minWidth:70}}><div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>배지</div><input value={newTeam.badge} onChange={e=>setNewTeam(t=>({...t,badge:e.target.value}))} style={INPUT} /></div>
-                <div style={{flex:1,minWidth:70}}><div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>컬러</div><input type="color" value={newTeam.color} onChange={e=>setNewTeam(t=>({...t,color:e.target.value}))} style={{...INPUT,padding:2,height:33}} /></div>
-                <button onClick={saveTeamFn} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
-                <button onClick={()=>setAddTeam(false)} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"8px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
+                <div style={{flex:2,minWidth:110}}><div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>팀 이름</div><input value={newTeam.name} onChange={e=>setNewTeam(t=>({...t,name:e.target.value}))} style={INPUT} /></div>
+                <div style={{flex:1,minWidth:70}}><div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>배지</div><input value={newTeam.badge} onChange={e=>setNewTeam(t=>({...t,badge:e.target.value}))} style={INPUT} /></div>
+                <div style={{flex:1,minWidth:70}}><div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>컬러</div><input type="color" value={newTeam.color} onChange={e=>setNewTeam(t=>({...t,color:e.target.value}))} style={{...INPUT,padding:2,height:33}} /></div>
+                <button onClick={saveTeamFn} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
+                <button onClick={()=>setAddTeam(false)} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"8px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
               </div>
             </div>
           )}
@@ -2568,33 +2568,33 @@ export default function App(){
               const roster=players.filter(p=>p.tid===team.id);
               const avgO=roster.length?Math.round(roster.reduce((s,p)=>s+ovr(p.attrs),0)/roster.length):0;
               return (
-                <div key={team.id} style={{background:"#0a1c34",border:`1px solid ${team.color}44`,borderLeft:`4px solid ${team.color}`,borderRadius:8,padding:"14px 18px"}}>
+                <div key={team.id} style={{background:"#ffffff",border:`1px solid ${team.color}44`,borderLeft:`4px solid ${team.color}`,borderRadius:8,padding:"14px 18px"}}>
                   <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10}}>
                     <span style={{fontSize:26}}>{team.badge}</span>
                     <div>
                       <div style={{fontFamily:"'Oswald',sans-serif",fontSize:17,fontWeight:700}}>{team.name}</div>
-                      <div style={{fontSize:11,color:"#4a6ea0"}}>선수 {roster.length}명{roster.length>0?` · 평균 OVR `:""}{roster.length>0&&<span style={{color:getColor(avgO),fontWeight:700}}>{avgO}</span>}</div>
+                      <div style={{fontSize:11,color:"#6b7a90"}}>선수 {roster.length}명{roster.length>0?` · 평균 OVR `:""}{roster.length>0&&<span style={{color:getColor(avgO),fontWeight:700}}>{avgO}</span>}</div>
                     </div>
-                    <button onClick={()=>delTeam(team.id)} style={{marginLeft:"auto",background:"#2a1010",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"5px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>팀 삭제</button>
+                    <button onClick={()=>delTeam(team.id)} style={{marginLeft:"auto",background:"#fbeceb",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"5px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>팀 삭제</button>
                   </div>
-                  {roster.length===0 && <p style={{color:"#4a6ea0",fontSize:12,marginBottom:10}}>소속 선수 없음</p>}
+                  {roster.length===0 && <p style={{color:"#6b7a90",fontSize:12,marginBottom:10}}>소속 선수 없음</p>}
                   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(180px,1fr))",gap:7}}>
                     {roster.map(p=>{
                       const v=ovr(p.attrs);
                       return (
-                        <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,background:"#0a1a2e",borderRadius:5,padding:"7px 10px"}}>
+                        <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,background:"#eef0f4",borderRadius:5,padding:"7px 10px"}}>
                           <Avatar photo={p.photo} name={p.name} size={30} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
                           <div style={{flex:1,minWidth:0}}>
-                            <div style={{fontSize:12,fontWeight:700,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
-                            <div style={{fontSize:10,color:"#4f82c4"}}>{p.pos} · {p.club}</div>
+                            <div style={{fontSize:12,fontWeight:700,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
+                            <div style={{fontSize:10,color:"#2a66c9"}}>{p.pos} · {p.club}</div>
                           </div>
-                          <button onClick={()=>assignTeam(p.id,"")} style={{background:"transparent",border:"none",color:"#4a6ea0",cursor:"pointer",fontSize:11}}>✕</button>
+                          <button onClick={()=>assignTeam(p.id,"")} style={{background:"transparent",border:"none",color:"#6b7a90",cursor:"pointer",fontSize:11}}>✕</button>
                         </div>
                       );
                     })}
                   </div>
                   <div style={{marginTop:10}}>
-                    <select onChange={e=>{if(e.target.value){assignTeam(parseInt(e.target.value),team.id);e.target.value="";}}} style={{...INPUT,maxWidth:210,fontSize:11,color:"#4f82c4"}}>
+                    <select onChange={e=>{if(e.target.value){assignTeam(parseInt(e.target.value),team.id);e.target.value="";}}} style={{...INPUT,maxWidth:210,fontSize:11,color:"#2a66c9"}}>
                       <option value="">+ 선수 영입하기</option>
                       {players.filter(p=>p.tid!==team.id).map(p=><option key={p.id} value={p.id}>{p.name} ({p.pos}) OVR {ovr(p.attrs)}</option>)}
                     </select>
@@ -2612,13 +2612,13 @@ export default function App(){
           {/* pitch */}
           <div className="best11-pitch-col" style={{flex:"0 0 420px",padding:"14px 14px 14px 18px",display:"flex",flexDirection:"column",gap:10,overflowY:"auto"}}>
             {activeMatch && (
-              <div style={{background:"#0d2a1a",border:"1px solid #1e5a30",borderRadius:8,padding:"9px 13px",display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+              <div style={{background:"#e7f4ec",border:"1px solid #b7dfc6",borderRadius:8,padding:"9px 13px",display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
                 <div style={{flex:1,minWidth:120}}>
-                  <div style={{fontSize:9,color:"#69f0ae",fontWeight:700,letterSpacing:1}}>📌 경기 라인업 편집 중</div>
-                  <div style={{fontSize:12,fontWeight:700,color:"#e6f1ff"}}>{activeMatch.date} · vs {activeMatch.opponent} ({activeMatch.homeAway==="home"?"홈":"원정"})</div>
+                  <div style={{fontSize:9,color:"#1f9d55",fontWeight:700,letterSpacing:1}}>📌 경기 라인업 편집 중</div>
+                  <div style={{fontSize:12,fontWeight:700,color:"#14223b"}}>{activeMatch.date} · vs {activeMatch.opponent} ({activeMatch.homeAway==="home"?"홈":"원정"})</div>
                 </div>
-                <button onClick={saveMatchLineup} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"6px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>💾 라인업 저장</button>
-                <button onClick={exitMatchEdit} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"6px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>닫기</button>
+                <button onClick={saveMatchLineup} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"6px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>💾 라인업 저장</button>
+                <button onClick={exitMatchEdit} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"6px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>닫기</button>
               </div>
             )}
             <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
@@ -2626,71 +2626,71 @@ export default function App(){
               <select value={formation} onChange={e=>{const f=e.target.value;setFormation(f);setLineup(Array(FORMATIONS[f].length).fill(null));setSelSlot(null);setSlotPositions({});setSlotPosOverrides({});}} style={{...INPUT,width:"auto",fontSize:12,padding:"5px 10px",flex:1,minWidth:90}}>
                 {Object.keys(FORMATIONS).map(f=><option key={f}>{f}</option>)}
               </select>
-              <button onClick={()=>setRecFormOpen(true)} style={{background:"linear-gradient(135deg,#1e6fbf,#8e44ad)",border:"none",color:"#fff",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🎯 추천</button>
-              <button onClick={clearLineup} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>초기화</button>
+              <button onClick={()=>setRecFormOpen(true)} style={{background:"linear-gradient(135deg,#16428a,#8e44ad)",border:"none",color:"#fff",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🎯 추천</button>
+              <button onClick={clearLineup} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>초기화</button>
             </div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-              <button onClick={()=>setShowBench(v=>!v)} style={{background:showBench?"#1e6fbf":"transparent",border:showBench?"1px solid #3a8ae0":"1px solid #1d4a86",color:showBench?"#fff":"#6f97c4",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🪑 벤치 {showBench?"끄기":"켜기"}</button>
-              <button onClick={()=>setShowZones(v=>!v)} style={{background:showZones?"#1e6fbf":"transparent",border:showZones?"1px solid #3a8ae0":"1px solid #1d4a86",color:showZones?"#fff":"#6f97c4",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🔢 18존 {showZones?"끄기":"켜기"}</button>
-              <button onClick={()=>setShowChannels(v=>!v)} style={{background:showChannels?"#1e6fbf":"transparent",border:showChannels?"1px solid #3a8ae0":"1px solid #1d4a86",color:showChannels?"#fff":"#6f97c4",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📐 5채널 {showChannels?"끄기":"켜기"}</button>
-              <button onClick={handlePrintLineup} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🖨 프린트</button>
-              <button onClick={handleShareLineup} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📤 공유</button>
+              <button onClick={()=>setShowBench(v=>!v)} style={{background:showBench?"#16428a":"transparent",border:showBench?"1px solid #2a66c9":"1px solid #cfd6e2",color:showBench?"#fff":"#5b6b82",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🪑 벤치 {showBench?"끄기":"켜기"}</button>
+              <button onClick={()=>setShowZones(v=>!v)} style={{background:showZones?"#16428a":"transparent",border:showZones?"1px solid #2a66c9":"1px solid #cfd6e2",color:showZones?"#fff":"#5b6b82",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🔢 18존 {showZones?"끄기":"켜기"}</button>
+              <button onClick={()=>setShowChannels(v=>!v)} style={{background:showChannels?"#16428a":"transparent",border:showChannels?"1px solid #2a66c9":"1px solid #cfd6e2",color:showChannels?"#fff":"#5b6b82",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📐 5채널 {showChannels?"끄기":"켜기"}</button>
+              <button onClick={handlePrintLineup} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>🖨 프린트</button>
+              <button onClick={handleShareLineup} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"5px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>📤 공유</button>
             </div>
             {/* Formation notes */}
             {FORMATION_NOTES[formation] && (
-              <div style={{background:"#0a1c34",border:"1px solid #123258",borderRadius:8,padding:"10px 13px"}}>
-                <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:7}}>📋 포메이션 메모</div>
+              <div style={{background:"#ffffff",border:"1px solid #e6e2db",borderRadius:8,padding:"10px 13px"}}>
+                <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:7}}>📋 포메이션 메모</div>
                 <div style={{display:"flex",flexDirection:"column",gap:4}}>
                   <div style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-                    <span style={{fontSize:10,fontWeight:700,color:"#69f0ae",width:32,flexShrink:0}}>강점</span>
-                    <span style={{fontSize:11,color:"#e6f1ff",flex:1}}>{FORMATION_NOTES[formation].강점}</span>
+                    <span style={{fontSize:10,fontWeight:700,color:"#1f9d55",width:32,flexShrink:0}}>강점</span>
+                    <span style={{fontSize:11,color:"#14223b",flex:1}}>{FORMATION_NOTES[formation].강점}</span>
                   </div>
                   <div style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-                    <span style={{fontSize:10,fontWeight:700,color:"#ef5350",width:32,flexShrink:0}}>약점</span>
-                    <span style={{fontSize:11,color:"#e6f1ff",flex:1}}>{FORMATION_NOTES[formation].약점}</span>
+                    <span style={{fontSize:10,fontWeight:700,color:"#d8443a",width:32,flexShrink:0}}>약점</span>
+                    <span style={{fontSize:11,color:"#14223b",flex:1}}>{FORMATION_NOTES[formation].약점}</span>
                   </div>
                   <div style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-                    <span style={{fontSize:10,fontWeight:700,color:"#ffb84d",width:32,flexShrink:0}}>추천</span>
-                    <span style={{fontSize:11,color:"#8899aa",flex:1}}>{FORMATION_NOTES[formation].추천}</span>
+                    <span style={{fontSize:10,fontWeight:700,color:"#e8711c",width:32,flexShrink:0}}>추천</span>
+                    <span style={{fontSize:11,color:"#6b7a90",flex:1}}>{FORMATION_NOTES[formation].추천}</span>
                   </div>
                 </div>
               </div>
             )}
             {selSlot!==null && (
-              <div style={{background:"#0d2a1a",border:"1px solid #1e5a30",borderRadius:6,padding:"7px 12px",fontSize:12,color:"#69f0ae",fontWeight:700}}>
+              <div style={{background:"#e7f4ec",border:"1px solid #b7dfc6",borderRadius:6,padding:"7px 12px",fontSize:12,color:"#1f9d55",fontWeight:700}}>
                 📌 슬롯 {selSlot+1} ({slots[selSlot]?.p}) — 오른쪽에서 선수를 클릭하세요
               </div>
             )}
             <Pitch formation={formation} lineup={lineup} players={players} onSlot={handleSlot} selSlot={selSlot} slotPositions={slotPositions} onDragEnd={handleDragEnd} slotPosOverrides={slotPosOverrides} showZones={showZones} showChannels={showChannels} cardMode={cardMode} abilities={abilities} />
             {/* lineup table */}
             <div style={{...cardStyle}}>
-              <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:8}}>라인업</div>
+              <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:8}}>라인업</div>
               {slots.map((slot,i)=>{
                 const pid=lineup[i], p=players.find(x=>x.id===pid)||null, v=p?ovr(p.attrs):null;
                 const curPos = slotPosOverrides[i] || slot.p;
                 return (
-                  <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:"1px solid #123258"}}>
+                  <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:"1px solid #e6e2db"}}>
                     {/* Position input */}
                     <input value={curPos}
                       onChange={e=>setSlotPosOverrides(prev=>({...prev,[i]:e.target.value.toUpperCase().slice(0,4)}))}
-                      style={{background:"#123258",border:"1px solid #1d4a86",color:"#4499dd",
+                      style={{background:"#e9edf3",border:"1px solid #d6d2ca",color:"#1b50a8",
                         borderRadius:4,padding:"2px 4px",fontFamily:"'Barlow Condensed',sans-serif",
                         fontSize:11,fontWeight:700,width:48,flexShrink:0,textAlign:"center",outline:"none"}}/>
                     {p ? (
                       <>
                         <Avatar photo={p.photo} name={p.name} size={22} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
-                        <span style={{flex:1,fontSize:12,fontWeight:700,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</span>
+                        <span style={{flex:1,fontSize:12,fontWeight:700,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</span>
                         <span style={{fontSize:11,fontWeight:700,color:getColor(v),flexShrink:0}}>{v}</span>
-                        <button onClick={()=>{const nl=[...lineup];nl[i]=null;setLineup(nl);}} style={{background:"transparent",border:"none",color:"#4a6ea0",cursor:"pointer",fontSize:10,flexShrink:0}}>✕</button>
+                        <button onClick={()=>{const nl=[...lineup];nl[i]=null;setLineup(nl);}} style={{background:"transparent",border:"none",color:"#6b7a90",cursor:"pointer",fontSize:10,flexShrink:0}}>✕</button>
                       </>
                     ) : (
-                      <span style={{flex:1,fontSize:11,color:"#4a6ea0"}}>미배치</span>
+                      <span style={{flex:1,fontSize:11,color:"#6b7a90"}}>미배치</span>
                     )}
                   </div>
                 );
               })}
               {lineup.filter(Boolean).length===slots.length && (
-                <div style={{marginTop:9,background:"#0d2a1a",borderRadius:5,padding:"6px 10px",fontSize:11,color:"#69f0ae",fontWeight:700,textAlign:"center"}}>
+                <div style={{marginTop:9,background:"#e7f4ec",borderRadius:5,padding:"6px 10px",fontSize:11,color:"#1f9d55",fontWeight:700,textAlign:"center"}}>
                   ✅ 완성! 평균 OVR: {Math.round(lineup.filter(Boolean).map(pid=>ovr(players.find(p=>p.id===pid)?.attrs||{})).reduce((a,b)=>a+b,0)/slots.length)}
                 </div>
               )}
@@ -2698,19 +2698,19 @@ export default function App(){
             {/* bench */}
             {showBench && (
               <div style={{...cardStyle}}>
-                <div style={{fontSize:10,color:"#ffb84d",fontWeight:700,letterSpacing:2,marginBottom:8}}>🪑 벤치 ({bench.length}명)</div>
-                {bench.length===0 && <p style={{color:"#4a6ea0",fontSize:12}}>오른쪽 선수 목록에서 "벤치+" 버튼으로 후보를 추가하세요</p>}
+                <div style={{fontSize:10,color:"#e8711c",fontWeight:700,letterSpacing:2,marginBottom:8}}>🪑 벤치 ({bench.length}명)</div>
+                {bench.length===0 && <p style={{color:"#6b7a90",fontSize:12}}>오른쪽 선수 목록에서 "벤치+" 버튼으로 후보를 추가하세요</p>}
                 {bench.map(pid=>{
                   const p=players.find(x=>x.id===pid);
                   if(!p) return null;
                   const v=ovr(p.attrs);
                   return (
-                    <div key={pid} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:"1px solid #123258"}}>
+                    <div key={pid} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:"1px solid #e6e2db"}}>
                       <Avatar photo={p.photo} name={p.name} size={22} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
-                      <span style={{flex:1,fontSize:12,fontWeight:700,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</span>
-                      <span style={{background:"#123258",borderRadius:3,padding:"1px 6px",fontSize:10,fontWeight:700,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</span>
+                      <span style={{flex:1,fontSize:12,fontWeight:700,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</span>
+                      <span style={{background:"#e9edf3",borderRadius:3,padding:"1px 6px",fontSize:10,fontWeight:700,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</span>
                       <span style={{fontSize:11,fontWeight:700,color:getColor(v),flexShrink:0}}>{v}</span>
-                      <button onClick={()=>toggleBench(pid)} style={{background:"transparent",border:"none",color:"#4a6ea0",cursor:"pointer",fontSize:10,flexShrink:0}}>✕</button>
+                      <button onClick={()=>toggleBench(pid)} style={{background:"transparent",border:"none",color:"#6b7a90",cursor:"pointer",fontSize:10,flexShrink:0}}>✕</button>
                     </div>
                   );
                 })}
@@ -2719,9 +2719,9 @@ export default function App(){
           </div>
 
           {/* picker */}
-          <div className="best11-picker-col" style={{flex:1,background:"#050f1a",borderLeft:"1px solid #123258",display:"flex",flexDirection:"column",overflow:"hidden"}}>
-            <div style={{padding:"10px 12px",borderBottom:"1px solid #123258",flexShrink:0}}>
-              <div style={{fontSize:11,color:"#4499dd",fontWeight:700,letterSpacing:1,marginBottom:7}}>선수 선택 {selSlot!==null?`— ${slots[selSlot]?.p} 슬롯`:""}</div>
+          <div className="best11-picker-col" style={{flex:1,background:"#eef0f4",borderLeft:"1px solid #e6e2db",display:"flex",flexDirection:"column",overflow:"hidden"}}>
+            <div style={{padding:"10px 12px",borderBottom:"1px solid #e6e2db",flexShrink:0}}>
+              <div style={{fontSize:11,color:"#1b50a8",fontWeight:700,letterSpacing:1,marginBottom:7}}>선수 선택 {selSlot!==null?`— ${slots[selSlot]?.p} 슬롯`:""}</div>
               <select value={formFilter} onChange={e=>setFormFilter(e.target.value)} style={{...INPUT,fontSize:11,padding:"4px 8px"}}>
                 <option value="all">전체</option>
                 {teams.map(t=><option key={t.id} value={t.id}>{t.badge} {t.name}</option>)}
@@ -2733,18 +2733,18 @@ export default function App(){
                 const v=ovr(p.attrs), inL=lineup.includes(p.id), inBench=bench.includes(p.id);
                 return (
                   <div key={p.id} onClick={()=>selSlot!==null?assignSlot(p.id):null}
-                    style={{display:"flex",alignItems:"center",gap:9,background:inL?"#0d2a1a":inBench?"#241a0a":"#0a1c34",border:inL?"1px solid #1e5a30":inBench?"1px solid #5a3a1a":"1px solid #123258",borderRadius:6,padding:"8px 10px",marginBottom:5,cursor:selSlot!==null?"pointer":"default",opacity:inL&&selSlot===null?0.6:1,transition:"all 0.15s"}}>
+                    style={{display:"flex",alignItems:"center",gap:9,background:inL?"#e7f4ec":inBench?"#fdf3dd":"#ffffff",border:inL?"1px solid #e8f5e9":inBench?"1px solid #f3d3a8":"1px solid #e6e2db",borderRadius:6,padding:"8px 10px",marginBottom:5,cursor:selSlot!==null?"pointer":"default",opacity:inL&&selSlot===null?0.6:1,transition:"all 0.15s"}}>
                     <Avatar photo={p.photo} name={p.name} size={36} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
                     <div style={{flex:1,minWidth:0}}>
-                      <div style={{fontSize:13,fontWeight:700,color:"#e6f1ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
-                      <div style={{fontSize:10,color:"#6f97c4"}}>{p.club}</div>
+                      <div style={{fontSize:13,fontWeight:700,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
+                      <div style={{fontSize:10,color:"#5b6b82"}}>{p.club}</div>
                     </div>
                     <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:2}}>
-                      <div style={{background:"#123258",borderRadius:3,padding:"1px 6px",fontSize:11,fontWeight:700,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</div>
+                      <div style={{background:"#e9edf3",borderRadius:3,padding:"1px 6px",fontSize:11,fontWeight:700,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</div>
                       <div style={{fontSize:14,fontWeight:900,color:getColor(v),fontFamily:"'Oswald',sans-serif"}}>{v}</div>
                     </div>
-                    {inL && <span style={{fontSize:9,color:"#69f0ae",fontWeight:700,flexShrink:0}}>✓</span>}
-                    <button onClick={e=>{e.stopPropagation(); toggleBench(p.id);}} style={{background:"transparent",border:`1px solid ${inBench?"#5a3a1a":"#1d4a86"}`,color:inBench?"#ffb84d":"#6f97c4",borderRadius:4,padding:"3px 7px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer",flexShrink:0}}>{inBench?"벤치 제외":"벤치+"}</button>
+                    {inL && <span style={{fontSize:9,color:"#1f9d55",fontWeight:700,flexShrink:0}}>✓</span>}
+                    <button onClick={e=>{e.stopPropagation(); toggleBench(p.id);}} style={{background:"transparent",border:`1px solid ${inBench?"#f3d3a8":"#d6d2ca"}`,color:inBench?"#e8711c":"#5b6b82",borderRadius:4,padding:"3px 7px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:10,fontWeight:700,cursor:"pointer",flexShrink:0}}>{inBench?"벤치 제외":"벤치+"}</button>
                   </div>
                 );
               })}
@@ -2758,33 +2758,33 @@ export default function App(){
         <div className="team-view" style={{flex:1,overflowY:"auto",padding:"16px 24px"}}>
           <div style={{display:"flex",alignItems:"center",marginBottom:16}}>
             <span style={{fontFamily:"'Oswald',sans-serif",fontSize:19,fontWeight:700,letterSpacing:2}}>📅 경기 일정</span>
-            <button onClick={startAddMatch} style={{marginLeft:"auto",background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:5,padding:"7px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 경기 추가</button>
+            <button onClick={startAddMatch} style={{marginLeft:"auto",background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:5,padding:"7px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>+ 경기 추가</button>
           </div>
           {addingMatch && (
-            <div style={{...cardStyle,border:"1px solid #1d4a86",marginBottom:16}}>
-              <div style={{fontSize:11,color:"#4499dd",fontWeight:700,letterSpacing:1,marginBottom:9}}>새 경기 등록</div>
+            <div style={{...cardStyle,border:"1px solid #d6d2ca",marginBottom:16}}>
+              <div style={{fontSize:11,color:"#1b50a8",fontWeight:700,letterSpacing:1,marginBottom:9}}>새 경기 등록</div>
               <div style={{display:"flex",gap:9,alignItems:"flex-end",flexWrap:"wrap"}}>
                 <div style={{flex:1,minWidth:130}}>
-                  <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>날짜</div>
+                  <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>날짜</div>
                   <input type="date" value={newMatch.date} onChange={e=>setNewMatch(m=>({...m,date:e.target.value}))} style={INPUT} />
                 </div>
                 <div style={{flex:2,minWidth:150}}>
-                  <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>상대팀</div>
+                  <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>상대팀</div>
                   <input value={newMatch.opponent} onChange={e=>setNewMatch(m=>({...m,opponent:e.target.value}))} placeholder="예: 안양 유나이티드" style={INPUT} />
                 </div>
                 <div style={{flex:1,minWidth:100}}>
-                  <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>홈/원정</div>
+                  <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>홈/원정</div>
                   <select value={newMatch.homeAway} onChange={e=>setNewMatch(m=>({...m,homeAway:e.target.value}))} style={INPUT}>
                     <option value="home">홈</option>
                     <option value="away">원정</option>
                   </select>
                 </div>
                 <div style={{flex:2,minWidth:150}}>
-                  <div style={{fontSize:10,color:"#4f82c4",marginBottom:3}}>리그/대회 (선택)</div>
+                  <div style={{fontSize:10,color:"#2a66c9",marginBottom:3}}>리그/대회 (선택)</div>
                   <input value={newMatch.competition} onChange={e=>setNewMatch(m=>({...m,competition:e.target.value}))} placeholder="예: 사회인리그 3부" style={INPUT} />
                 </div>
-                <button onClick={saveNewMatch} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
-                <button onClick={()=>setAddingMatch(false)} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"8px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
+                <button onClick={saveNewMatch} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 16px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>저장</button>
+                <button onClick={()=>setAddingMatch(false)} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"8px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
               </div>
             </div>
           )}
@@ -2793,25 +2793,25 @@ export default function App(){
               const avgO = matchAvgOvr(m);
               return (
                 <div key={m.id} onClick={()=>openMatch(m)}
-                  style={{background:"#0a1c34",border:activeMatchId===m.id?"1px solid #3a8ae0":"1px solid #123258",borderLeft:`4px solid ${m.homeAway==="home"?"#1e6fbf":"#c0392b"}`,borderRadius:8,padding:"12px 16px",cursor:"pointer",display:"flex",alignItems:"center",gap:14}}>
+                  style={{background:"#ffffff",border:activeMatchId===m.id?"1px solid #2a66c9":"1px solid #e6e2db",borderLeft:`4px solid ${m.homeAway==="home"?"#16428a":"#c0392b"}`,borderRadius:8,padding:"12px 16px",cursor:"pointer",display:"flex",alignItems:"center",gap:14}}>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:4,flexWrap:"wrap"}}>
                       <span style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700}}>vs {m.opponent}</span>
-                      <span style={{fontSize:10,fontWeight:700,color:m.homeAway==="home"?"#4499dd":"#ef7a68",background:m.homeAway==="home"?"#123258":"#2a1010",borderRadius:3,padding:"2px 7px"}}>{m.homeAway==="home"?"홈":"원정"}</span>
+                      <span style={{fontSize:10,fontWeight:700,color:m.homeAway==="home"?"#1b50a8":"#d8443a",background:m.homeAway==="home"?"#e6e2db":"#fbeceb",borderRadius:3,padding:"2px 7px"}}>{m.homeAway==="home"?"홈":"원정"}</span>
                     </div>
-                    <div style={{fontSize:11,color:"#6f97c4"}}>{m.date}{m.competition?` · ${m.competition}`:""}</div>
+                    <div style={{fontSize:11,color:"#5b6b82"}}>{m.date}{m.competition?` · ${m.competition}`:""}</div>
                   </div>
                   <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:2,flexShrink:0}}>
-                    <span style={{fontSize:11,fontWeight:700,color:"#8fbaf0"}}>{formationShort(m.formation)}</span>
-                    <span style={{fontSize:14,fontWeight:900,color:avgO!=null?getColor(avgO):"#4a6ea0",fontFamily:"'Oswald',sans-serif"}}>{avgO!=null?`OVR ${avgO}`:"미배치"}</span>
+                    <span style={{fontSize:11,fontWeight:700,color:"#2a4a7a"}}>{formationShort(m.formation)}</span>
+                    <span style={{fontSize:14,fontWeight:900,color:avgO!=null?getColor(avgO):"#6b7a90",fontFamily:"'Oswald',sans-serif"}}>{avgO!=null?`OVR ${avgO}`:"미배치"}</span>
                   </div>
-                  <button onClick={e=>{e.stopPropagation(); handlePrintMatch(m);}} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>🖨</button>
-                  <button onClick={e=>{e.stopPropagation(); handleShareMatch(m);}} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>📤</button>
-                  <button onClick={e=>{e.stopPropagation(); delMatch(m.id);}} style={{background:"#2a1010",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>삭제</button>
+                  <button onClick={e=>{e.stopPropagation(); handlePrintMatch(m);}} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>🖨</button>
+                  <button onClick={e=>{e.stopPropagation(); handleShareMatch(m);}} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>📤</button>
+                  <button onClick={e=>{e.stopPropagation(); delMatch(m.id);}} style={{background:"#fbeceb",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"5px 9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer",flexShrink:0}}>삭제</button>
                 </div>
               );
             })}
-            {sortedMatches.length===0 && <p style={{color:"#4a6ea0",fontSize:12,textAlign:"center",marginTop:20}}>등록된 경기가 없습니다. "+ 경기 추가"로 새 경기를 등록하세요.</p>}
+            {sortedMatches.length===0 && <p style={{color:"#6b7a90",fontSize:12,textAlign:"center",marginTop:20}}>등록된 경기가 없습니다. "+ 경기 추가"로 새 경기를 등록하세요.</p>}
           </div>
         </div>
       )}
@@ -2819,52 +2819,52 @@ export default function App(){
       {/* 선수별 레이더 편집 모달 */}
       {radarEditOpen && sel && (
         <div onClick={()=>setRadarEditOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1000,padding:16}}>
-          <div onClick={e=>e.stopPropagation()} style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:12,width:640,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,padding:"14px 18px",borderBottom:"1px solid #1d4a86"}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#4499dd"}}>🎯 {sel.name} 레이더 편집</div>
+          <div onClick={e=>e.stopPropagation()} style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:12,width:640,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,padding:"14px 18px",borderBottom:"1px solid #d6d2ca"}}>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#1b50a8"}}>🎯 {sel.name} 레이더 편집</div>
               {usingCustomRadar
-                ? <span style={{fontSize:9,color:"#69f0ae",border:"1px solid #1e5a30",borderRadius:100,padding:"2px 8px"}}>선수 전용</span>
-                : <span style={{fontSize:9,color:"#6f97c4",border:"1px solid #1d4a86",borderRadius:100,padding:"2px 8px"}}>기본 레이더 사용 중</span>}
-              <button onClick={()=>setRadarEditOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#6f97c4",fontSize:18,cursor:"pointer"}}>✕</button>
+                ? <span style={{fontSize:9,color:"#1f9d55",border:"1px solid #b7dfc6",borderRadius:100,padding:"2px 8px"}}>선수 전용</span>
+                : <span style={{fontSize:9,color:"#5b6b82",border:"1px solid #d6d2ca",borderRadius:100,padding:"2px 8px"}}>기본 레이더 사용 중</span>}
+              <button onClick={()=>setRadarEditOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#5b6b82",fontSize:18,cursor:"pointer"}}>✕</button>
             </div>
             <div style={{padding:"14px 18px",overflowY:"auto"}}>
-              <div style={{fontSize:11,color:"#6f97c4",marginBottom:12,lineHeight:1.6,background:"#0a1c34",border:"1px solid #123258",borderRadius:6,padding:"8px 11px"}}>
-                선수마다 테스트 항목이 다를 수 있으니 <b style={{color:"#8fbaf0"}}>이 선수만의 레이더</b>를 만들 수 있어요. 아래에서 능력치를 누르면 <b style={{color:"#8fbaf0"}}>그 능력치 하나가 축</b>으로 추가되고, 여러 능력치를 한 축에 묶을 수도 있습니다. 편집하지 않으면 기본 레이더로 표시됩니다.
+              <div style={{fontSize:11,color:"#5b6b82",marginBottom:12,lineHeight:1.6,background:"#ffffff",border:"1px solid #e6e2db",borderRadius:6,padding:"8px 11px"}}>
+                선수마다 테스트 항목이 다를 수 있으니 <b style={{color:"#2a4a7a"}}>이 선수만의 레이더</b>를 만들 수 있어요. 아래에서 능력치를 누르면 <b style={{color:"#2a4a7a"}}>그 능력치 하나가 축</b>으로 추가되고, 여러 능력치를 한 축에 묶을 수도 있습니다. 편집하지 않으면 기본 레이더로 표시됩니다.
               </div>
 
-              <div style={{fontSize:11,color:"#4499dd",fontWeight:700,letterSpacing:1,marginBottom:6}}>＋ 능력치를 축으로 추가 (개별 항목)</div>
+              <div style={{fontSize:11,color:"#1b50a8",fontWeight:700,letterSpacing:1,marginBottom:6}}>＋ 능력치를 축으로 추가 (개별 항목)</div>
               <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:14}}>
                 {abilities.map(ab=>(
-                  <button key={ab.key} onClick={()=>addPlayerAxisFromAbility(ab.key)} style={{background:"transparent",border:"1px solid #1d4a86",color:"#8fbaf0",borderRadius:100,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>+ {ab.label}</button>
+                  <button key={ab.key} onClick={()=>addPlayerAxisFromAbility(ab.key)} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#2a4a7a",borderRadius:100,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>+ {ab.label}</button>
                 ))}
-                {abilities.length===0 && <span style={{fontSize:11,color:"#4a6ea0"}}>능력치가 없습니다</span>}
+                {abilities.length===0 && <span style={{fontSize:11,color:"#6b7a90"}}>능력치가 없습니다</span>}
               </div>
 
-              <div style={{fontSize:11,color:"#4499dd",fontWeight:700,letterSpacing:1,marginBottom:6}}>현재 축 ({playerRadar.length}) — {usingCustomRadar?"이 선수 전용":"기본값(편집 시 전용으로 전환)"}</div>
+              <div style={{fontSize:11,color:"#1b50a8",fontWeight:700,letterSpacing:1,marginBottom:6}}>현재 축 ({playerRadar.length}) — {usingCustomRadar?"이 선수 전용":"기본값(편집 시 전용으로 전환)"}</div>
               {playerRadar.map(ax=>(
-                <div key={ax.id} style={{border:"1px solid #123258",borderRadius:8,marginBottom:10,overflow:"hidden"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:8,background:"#0c1f38",padding:"8px 10px",flexWrap:"wrap"}}>
-                    <span style={{fontSize:9,color:"#4a6a8a"}}>축</span>
+                <div key={ax.id} style={{border:"1px solid #e6e2db",borderRadius:8,marginBottom:10,overflow:"hidden"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:8,background:"#ffffff",padding:"8px 10px",flexWrap:"wrap"}}>
+                    <span style={{fontSize:9,color:"#6b7a90"}}>축</span>
                     <input value={ax.label} onChange={e=>renamePlayerAxis(ax.id,e.target.value)} style={{...INPUT,fontWeight:700,width:150}} />
-                    <span style={{fontSize:10,color:"#4a6a8a"}}>{ax.keys.length}개</span>
-                    <button onClick={()=>deletePlayerAxis(ax.id)} style={{marginLeft:"auto",background:"transparent",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>축 삭제</button>
+                    <span style={{fontSize:10,color:"#6b7a90"}}>{ax.keys.length}개</span>
+                    <button onClick={()=>deletePlayerAxis(ax.id)} style={{marginLeft:"auto",background:"transparent",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>축 삭제</button>
                   </div>
                   <div style={{padding:"8px 10px",display:"flex",flexWrap:"wrap",gap:5}}>
                     {abilities.map(ab=>{
                       const on = ax.keys.includes(ab.key);
-                      return <button key={ab.key} onClick={()=>togglePlayerAxisKey(ax.id,ab.key)} style={{background:on?"#1e6fbf":"transparent",border:on?"1px solid #3a8ae0":"1px solid #1d4a86",color:on?"#fff":"#6f97c4",borderRadius:100,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>{on?"✓ ":""}{ab.label}</button>;
+                      return <button key={ab.key} onClick={()=>togglePlayerAxisKey(ax.id,ab.key)} style={{background:on?"#16428a":"transparent",border:on?"1px solid #2a66c9":"1px solid #cfd6e2",color:on?"#fff":"#5b6b82",borderRadius:100,padding:"3px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>{on?"✓ ":""}{ab.label}</button>;
                     })}
                   </div>
                 </div>
               ))}
-              <button onClick={addPlayerAxis} style={{background:"#1d4a86",border:"1px solid #2a63a8",color:"#8fbaf0",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>+ 빈 축 추가</button>
+              <button onClick={addPlayerAxis} style={{background:"#e9edf3",border:"1px solid #9ec0ee",color:"#2a4a7a",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>+ 빈 축 추가</button>
             </div>
-            <div style={{padding:"12px 18px",borderTop:"1px solid #1d4a86",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+            <div style={{padding:"12px 18px",borderTop:"1px solid #d6d2ca",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <div style={{display:"flex",gap:8}}>
-                <button onClick={()=>{ if(window.confirm("축을 모두 비우고 이 선수만의 레이더를 새로 만들까요?")) clearPlayerRadar(); }} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>비우고 새로 만들기</button>
-                <button onClick={()=>{ if(window.confirm("이 선수의 레이더를 기본 레이더로 되돌릴까요?")) resetPlayerRadar(); }} disabled={!usingCustomRadar} style={{background:"transparent",border:"1px solid #1d4a86",color:usingCustomRadar?"#6f97c4":"#2a4055",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:usingCustomRadar?"pointer":"default"}}>기본 레이더로 되돌리기</button>
+                <button onClick={()=>{ if(window.confirm("축을 모두 비우고 이 선수만의 레이더를 새로 만들까요?")) clearPlayerRadar(); }} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>비우고 새로 만들기</button>
+                <button onClick={()=>{ if(window.confirm("이 선수의 레이더를 기본 레이더로 되돌릴까요?")) resetPlayerRadar(); }} disabled={!usingCustomRadar} style={{background:"transparent",border:"1px solid #d6d2ca",color:usingCustomRadar?"#5b6b82":"#e9edf3",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:usingCustomRadar?"pointer":"default"}}>기본 레이더로 되돌리기</button>
               </div>
-              <button onClick={()=>setRadarEditOpen(false)} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
+              <button onClick={()=>setRadarEditOpen(false)} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
             </div>
           </div>
         </div>
@@ -2874,31 +2874,31 @@ export default function App(){
       {attrMgrOpen && (
         <div onClick={()=>setAttrMgrOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1000,padding:16}}>
           <datalist id="unit-presets">{UNIT_PRESETS.filter(Boolean).map(u=><option key={u} value={u} />)}</datalist>
-          <div onClick={e=>e.stopPropagation()} style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:12,width:680,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
-            <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #1d4a86"}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#4499dd"}}>⚙ 능력치 관리</div>
-              <button onClick={()=>setAttrMgrOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#6f97c4",fontSize:18,cursor:"pointer"}}>✕</button>
+          <div onClick={e=>e.stopPropagation()} style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:12,width:680,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
+            <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #d6d2ca"}}>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#1b50a8"}}>⚙ 능력치 관리</div>
+              <button onClick={()=>setAttrMgrOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#5b6b82",fontSize:18,cursor:"pointer"}}>✕</button>
             </div>
             <div style={{padding:"14px 18px",overflowY:"auto"}}>
-              <div style={{fontSize:11,color:"#6f97c4",marginBottom:12,lineHeight:1.6,background:"#0a1c34",border:"1px solid #123258",borderRadius:6,padding:"8px 11px"}}>
-                이름을 바꾸거나 항목을 삭제해도 <b style={{color:"#8fbaf0"}}>기존 선수 데이터는 안전하게 유지</b>됩니다. 단위가 있는 항목은 "기준 최소~최대"와 방향으로 0~100 점수(OVR·색상)를 계산합니다. 단위를 비우면 0~100 점수형입니다.
+              <div style={{fontSize:11,color:"#5b6b82",marginBottom:12,lineHeight:1.6,background:"#ffffff",border:"1px solid #e6e2db",borderRadius:6,padding:"8px 11px"}}>
+                이름을 바꾸거나 항목을 삭제해도 <b style={{color:"#2a4a7a"}}>기존 선수 데이터는 안전하게 유지</b>됩니다. 단위가 있는 항목은 "기준 최소~최대"와 방향으로 0~100 점수(OVR·색상)를 계산합니다. 단위를 비우면 0~100 점수형입니다.
               </div>
               {groups.map(g=>(
-                <div key={g.id} style={{border:"1px solid #123258",borderRadius:8,marginBottom:12,overflow:"hidden"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:8,background:"#0c1f38",padding:"8px 10px",flexWrap:"wrap"}}>
-                    <span style={{fontSize:9,color:"#4a6a8a"}}>그룹</span>
+                <div key={g.id} style={{border:"1px solid #e6e2db",borderRadius:8,marginBottom:12,overflow:"hidden"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:8,background:"#ffffff",padding:"8px 10px",flexWrap:"wrap"}}>
+                    <span style={{fontSize:9,color:"#6b7a90"}}>그룹</span>
                     <input value={g.name} onChange={e=>renameGroup(g.id,e.target.value)} style={{...INPUT,fontWeight:700,width:150}} />
-                    <span style={{fontSize:10,color:"#4a6a8a"}}>{(abilitiesByGroup[g.id]||[]).length}개</span>
-                    <button onClick={()=>addAbility(g.id)} style={{marginLeft:"auto",background:"#0d3a24",border:"1px solid #1e5a30",color:"#69f0ae",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>+ 능력치</button>
-                    <button onClick={()=>{ if(window.confirm(`'${g.name}' 그룹을 삭제할까요?\n소속 능력치는 삭제되지 않고 첫 그룹으로 이동합니다.`)) deleteGroup(g.id); }} style={{background:"#2a1010",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>그룹 삭제</button>
+                    <span style={{fontSize:10,color:"#6b7a90"}}>{(abilitiesByGroup[g.id]||[]).length}개</span>
+                    <button onClick={()=>addAbility(g.id)} style={{marginLeft:"auto",background:"#e7f4ec",border:"1px solid #b7dfc6",color:"#1f9d55",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>+ 능력치</button>
+                    <button onClick={()=>{ if(window.confirm(`'${g.name}' 그룹을 삭제할까요?\n소속 능력치는 삭제되지 않고 첫 그룹으로 이동합니다.`)) deleteGroup(g.id); }} style={{background:"#fbeceb",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>그룹 삭제</button>
                   </div>
                   <div style={{padding:"4px 10px 8px"}}>
                     {(abilitiesByGroup[g.id]||[]).map(ab=>{
                       const PW_LEVELS = [0, 0.5, 0.7, 0.9];
                       const PW_LABELS = {0:"—", 0.5:"보조", 0.7:"중요", 0.9:"핵심"};
-                      const PW_COLORS = {0:"#4a6a8a", 0.5:"#4499dd", 0.7:"#f4a72b", 0.9:"#00e676"};
+                      const PW_COLORS = {0:"#6b7a90", 0.5:"#1b50a8", 0.7:"#c47a12", 0.9:"#15803d"};
                       return (
-                      <div key={ab.key} style={{padding:"7px 0",borderBottom:"1px solid #123258"}}>
+                      <div key={ab.key} style={{padding:"7px 0",borderBottom:"1px solid #e6e2db"}}>
                         <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",marginBottom:6}}>
                           <input value={ab.label} onChange={e=>updateAbility(ab.key,{label:e.target.value})} placeholder="이름" style={{...INPUT,width:104}} />
                           <input list="unit-presets" value={ab.unit} onChange={e=>updateAbility(ab.key,{unit:e.target.value})} placeholder="점수" title="단위 (비우면 0~100 점수)" style={{...INPUT,width:60}} />
@@ -2906,17 +2906,17 @@ export default function App(){
                             <option value="high">↑ 높을수록</option>
                             <option value="low">↓ 낮을수록</option>
                           </select>
-                          <span style={{fontSize:9,color:"#4a6a8a"}}>기준</span>
+                          <span style={{fontSize:9,color:"#6b7a90"}}>기준</span>
                           <input type="number" value={ab.min} onChange={e=>updateAbility(ab.key,{min:e.target.value===""?0:Number(e.target.value)})} title="기준 최소" style={{...INPUT,width:52,padding:"5px 4px"}} />
-                          <span style={{fontSize:10,color:"#4a6a8a"}}>~</span>
+                          <span style={{fontSize:10,color:"#6b7a90"}}>~</span>
                           <input type="number" value={ab.max} onChange={e=>updateAbility(ab.key,{max:e.target.value===""?100:Number(e.target.value)})} title="기준 최대" style={{...INPUT,width:52,padding:"5px 4px"}} />
                           <select value={ab.group} onChange={e=>updateAbility(ab.key,{group:e.target.value})} title="그룹" style={{...INPUT,width:84}}>
                             {groups.map(gg=><option key={gg.id} value={gg.id}>{gg.name}</option>)}
                           </select>
-                          <button onClick={()=>{ if(window.confirm(`'${ab.label}' 능력치를 삭제할까요?\n선수에 입력된 값은 보존됩니다.`)) deleteAbility(ab.key); }} style={{marginLeft:"auto",background:"transparent",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>삭제</button>
+                          <button onClick={()=>{ if(window.confirm(`'${ab.label}' 능력치를 삭제할까요?\n선수에 입력된 값은 보존됩니다.`)) deleteAbility(ab.key); }} style={{marginLeft:"auto",background:"transparent",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>삭제</button>
                         </div>
                         <div style={{display:"flex",alignItems:"center",gap:4,flexWrap:"wrap"}}>
-                          <span style={{fontSize:9,color:"#4a6a8a",marginRight:2}}>포지션</span>
+                          <span style={{fontSize:9,color:"#6b7a90",marginRight:2}}>포지션</span>
                           {POSITIONS.map(pos=>{
                             const cur = ab.posWeights?.[pos] ?? 0;
                             const idx = PW_LEVELS.indexOf(cur) === -1 ? 0 : PW_LEVELS.indexOf(cur);
@@ -2926,30 +2926,30 @@ export default function App(){
                               <button key={pos} title={`${pos}: ${PW_LABELS[cur]} → 클릭하면 ${PW_LABELS[next]}`}
                                 onClick={()=>{ const pw={...(ab.posWeights||{})}; if(next===0) delete pw[pos]; else pw[pos]=next; updateAbility(ab.key,{posWeights:pw}); }}
                                 style={{padding:"2px 7px",borderRadius:4,fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer",
-                                  border:`1px solid ${cur>0?col:"#1e3040"}`,background:cur>0?col+"22":"transparent",color:col}}>
+                                  border:`1px solid ${cur>0?col:"#e6e2db"}`,background:cur>0?col+"22":"transparent",color:col}}>
                                 {pos}{cur>0&&<span style={{fontSize:9,marginLeft:2,opacity:0.8}}>{PW_LABELS[cur]}</span>}
                               </button>
                             );
                           })}
-                          <button onClick={()=>updateAbility(ab.key,{posWeights:{}})} style={{padding:"2px 6px",borderRadius:4,fontSize:9,cursor:"pointer",border:"1px solid #1e3040",background:"transparent",color:"#4a6a8a"}} title="전체 해제">✕</button>
+                          <button onClick={()=>updateAbility(ab.key,{posWeights:{}})} style={{padding:"2px 6px",borderRadius:4,fontSize:9,cursor:"pointer",border:"1px solid #e6e2db",background:"transparent",color:"#6b7a90"}} title="전체 해제">✕</button>
                         </div>
                       </div>
                       );
                     })}
-                    {(abilitiesByGroup[g.id]||[]).length===0 && <div style={{fontSize:11,color:"#4a6ea0",padding:"7px 0"}}>능력치 없음 — "+ 능력치"로 추가하세요.</div>}
+                    {(abilitiesByGroup[g.id]||[]).length===0 && <div style={{fontSize:11,color:"#6b7a90",padding:"7px 0"}}>능력치 없음 — "+ 능력치"로 추가하세요.</div>}
                   </div>
                 </div>
               ))}
-              <button onClick={addGroup} style={{background:"#1d4a86",border:"1px solid #2a63a8",color:"#8fbaf0",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>+ 그룹 추가</button>
+              <button onClick={addGroup} style={{background:"#e9edf3",border:"1px solid #9ec0ee",color:"#2a4a7a",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>+ 그룹 추가</button>
 
               {/* 레이더는 이제 그룹(기술/신체/정신…) 기준으로 자동 구성됩니다 */}
-              <div style={{marginTop:18,paddingTop:12,borderTop:"1px solid #1d4a86",fontSize:11,color:"#6f97c4",lineHeight:1.6}}>
-                📊 레이더는 위 <b style={{color:"#8fbaf0"}}>그룹(기술/신체/정신…)</b> 기준으로 색깔별로 겹쳐 표시되고, 프로필에서 그룹을 누르면 그 그룹의 세부 축(능력치)이 보입니다. 그룹·능력치를 여기서 편집하면 레이더에도 그대로 반영됩니다.
+              <div style={{marginTop:18,paddingTop:12,borderTop:"1px solid #d6d2ca",fontSize:11,color:"#5b6b82",lineHeight:1.6}}>
+                📊 레이더는 위 <b style={{color:"#2a4a7a"}}>그룹(기술/신체/정신…)</b> 기준으로 색깔별로 겹쳐 표시되고, 프로필에서 그룹을 누르면 그 그룹의 세부 축(능력치)이 보입니다. 그룹·능력치를 여기서 편집하면 레이더에도 그대로 반영됩니다.
               </div>
             </div>
-            <div style={{padding:"12px 18px",borderTop:"1px solid #1d4a86",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
-              <button onClick={()=>{ if(window.confirm("모든 그룹/능력치를 기본값으로 되돌릴까요?\n선수에 입력된 값 자체는 유지됩니다.")){ setSchema(DEFAULT_SCHEMA); setACat(DEFAULT_SCHEMA.groups[0].id); } }} style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>기본값 복원</button>
-              <button onClick={()=>setAttrMgrOpen(false)} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
+            <div style={{padding:"12px 18px",borderTop:"1px solid #d6d2ca",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+              <button onClick={()=>{ if(window.confirm("모든 그룹/능력치를 기본값으로 되돌릴까요?\n선수에 입력된 값 자체는 유지됩니다.")){ setSchema(DEFAULT_SCHEMA); setACat(DEFAULT_SCHEMA.groups[0].id); } }} style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>기본값 복원</button>
+              <button onClick={()=>setAttrMgrOpen(false)} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
             </div>
           </div>
         </div>
@@ -2958,13 +2958,13 @@ export default function App(){
       {/* 훈련 카탈로그 편집 모달 */}
       {trainCatalogOpen && (
         <div onClick={()=>setTrainCatalogOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1000,padding:16}}>
-          <div onClick={e=>e.stopPropagation()} style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:12,width:520,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
-            <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #1d4a86"}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#4499dd"}}>🔧 훈련 카탈로그 편집</div>
-              <button onClick={()=>setTrainCatalogOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#6f97c4",fontSize:18,cursor:"pointer"}}>✕</button>
+          <div onClick={e=>e.stopPropagation()} style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:12,width:520,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
+            <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #d6d2ca"}}>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#1b50a8"}}>🔧 훈련 카탈로그 편집</div>
+              <button onClick={()=>setTrainCatalogOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#5b6b82",fontSize:18,cursor:"pointer"}}>✕</button>
             </div>
             <div style={{padding:"14px 18px",overflowY:"auto"}}>
-              <div style={{fontSize:11,color:"#6f97c4",marginBottom:12,lineHeight:1.6,background:"#0a1c34",border:"1px solid #123258",borderRadius:6,padding:"8px 11px"}}>
+              <div style={{fontSize:11,color:"#5b6b82",marginBottom:12,lineHeight:1.6,background:"#ffffff",border:"1px solid #e6e2db",borderRadius:6,padding:"8px 11px"}}>
                 그룹별 훈련 항목을 추가·수정·삭제할 수 있습니다. 각 약점 역량에 이 목록에서 2개씩 추천됩니다.
               </div>
               {groups.map((g,gi)=>{
@@ -2972,12 +2972,12 @@ export default function App(){
                 const items = trainCatalog[g.id] || [];
                 return (
                   <div key={g.id} style={{border:`1px solid ${gc}44`,borderLeft:`3px solid ${gc}`,borderRadius:8,marginBottom:12,overflow:"hidden"}}>
-                    <div style={{display:"flex",alignItems:"center",gap:8,background:"#0c1f38",padding:"8px 12px"}}>
+                    <div style={{display:"flex",alignItems:"center",gap:8,background:"#ffffff",padding:"8px 12px"}}>
                       <span style={{fontWeight:700,color:gc,fontSize:13,fontFamily:"'Barlow Condensed',sans-serif"}}>{g.name}</span>
-                      <span style={{fontSize:10,color:"#4a6a8a"}}>{items.length}개</span>
+                      <span style={{fontSize:10,color:"#6b7a90"}}>{items.length}개</span>
                       <button
                         onClick={()=>setTrainCatalog(c=>({...c,[g.id]:[...(c[g.id]||[]),"새 훈련 항목"]}))}
-                        style={{marginLeft:"auto",background:"#0d3a24",border:"1px solid #1e5a30",color:"#69f0ae",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>
+                        style={{marginLeft:"auto",background:"#e7f4ec",border:"1px solid #b7dfc6",color:"#1f9d55",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,fontWeight:700,cursor:"pointer"}}>
                         + 항목 추가
                       </button>
                     </div>
@@ -2994,24 +2994,24 @@ export default function App(){
                           />
                           <button
                             onClick={()=>setTrainCatalog(c=>({...c,[g.id]:items.filter((_,i)=>i!==idx)}))}
-                            style={{background:"transparent",border:"1px solid #5a1a1a",color:"#cc4444",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>
+                            style={{background:"transparent",border:"1px solid #f0b6b1",color:"#d8443a",borderRadius:5,padding:"4px 8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:11,cursor:"pointer"}}>
                             삭제
                           </button>
                         </div>
                       ))}
-                      {items.length===0 && <div style={{fontSize:11,color:"#4a6ea0",padding:"4px 0"}}>항목 없음 — "+ 항목 추가"로 추가하세요.</div>}
+                      {items.length===0 && <div style={{fontSize:11,color:"#6b7a90",padding:"4px 0"}}>항목 없음 — "+ 항목 추가"로 추가하세요.</div>}
                     </div>
                   </div>
                 );
               })}
             </div>
-            <div style={{padding:"12px 18px",borderTop:"1px solid #1d4a86",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+            <div style={{padding:"12px 18px",borderTop:"1px solid #d6d2ca",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
               <button
                 onClick={()=>{ if(window.confirm("훈련 카탈로그를 기본값으로 되돌릴까요?")) setTrainCatalog(DEFAULT_TRAINING_CATALOG); }}
-                style={{background:"transparent",border:"1px solid #1d4a86",color:"#6f97c4",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>
+                style={{background:"transparent",border:"1px solid #d6d2ca",color:"#5b6b82",borderRadius:5,padding:"7px 12px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>
                 기본값 복원
               </button>
-              <button onClick={()=>setTrainCatalogOpen(false)} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
+              <button onClick={()=>setTrainCatalogOpen(false)} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"8px 22px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>완료</button>
             </div>
           </div>
         </div>
@@ -3048,56 +3048,56 @@ export default function App(){
         const MEDAL = ["🥇","🥈","🥉"];
         return (
           <div onClick={()=>setRecFormOpen(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.78)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1200,padding:16}}>
-            <div onClick={e=>e.stopPropagation()} style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:14,width:520,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
-              <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #1d4a86"}}>
-                <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#4499dd"}}>🎯 추천 포메이션</div>
-                <div style={{marginLeft:10,fontSize:11,color:"#4a6ea0"}}>현재 선수 {candPlayers.length}명 기준</div>
-                <button onClick={()=>setRecFormOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#6f97c4",fontSize:18,cursor:"pointer"}}>✕</button>
+            <div onClick={e=>e.stopPropagation()} style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:14,width:520,maxWidth:"96vw",maxHeight:"90vh",display:"flex",flexDirection:"column"}}>
+              <div style={{display:"flex",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #d6d2ca"}}>
+                <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#1b50a8"}}>🎯 추천 포메이션</div>
+                <div style={{marginLeft:10,fontSize:11,color:"#6b7a90"}}>현재 선수 {candPlayers.length}명 기준</div>
+                <button onClick={()=>setRecFormOpen(false)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#5b6b82",fontSize:18,cursor:"pointer"}}>✕</button>
               </div>
               <div style={{padding:"14px 18px",overflowY:"auto"}}>
                 {candPlayers.length===0 && (
-                  <div style={{color:"#4a6ea0",fontSize:12,textAlign:"center",padding:24}}>선수가 없습니다. 오른쪽에서 팀 필터를 확인하세요.</div>
+                  <div style={{color:"#6b7a90",fontSize:12,textAlign:"center",padding:24}}>선수가 없습니다. 오른쪽에서 팀 필터를 확인하세요.</div>
                 )}
                 {ranked.map(({fk, score, lineup:newLineup}, ri)=>{
                   const notes = FORMATION_NOTES[fk];
                   const slots = FORMATIONS[fk]||[];
                   const filled = newLineup.filter(Boolean).length;
                   const missing = slots.length - filled;
-                  const scoreColor = score>=70?"#3ecb8f":score>=50?"#f0a83a":"#e05858";
+                  const scoreColor = score>=70?"#1f9d55":score>=50?"#c47a12":"#d8443a";
                   return (
-                    <div key={fk} style={{border:"1px solid #1d4a86",borderRadius:10,marginBottom:12,overflow:"hidden"}}>
-                      <div style={{background:"#071526",padding:"10px 14px",display:"flex",alignItems:"center",gap:10}}>
+                    <div key={fk} style={{border:"1px solid #d6d2ca",borderRadius:10,marginBottom:12,overflow:"hidden"}}>
+                      <div style={{background:"#eef0f4",padding:"10px 14px",display:"flex",alignItems:"center",gap:10}}>
                         <span style={{fontSize:20}}>{MEDAL[ri]}</span>
                         <div style={{flex:1}}>
-                          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:15,color:"#e6f1ff"}}>{fk}</div>
-                          {missing>0 && <div style={{fontSize:10,color:"#f0a83a"}}>선수 {missing}명 부족</div>}
+                          <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:15,color:"#14223b"}}>{fk}</div>
+                          {missing>0 && <div style={{fontSize:10,color:"#c47a12"}}>선수 {missing}명 부족</div>}
                         </div>
                         <div style={{textAlign:"right"}}>
                           <div style={{fontFamily:"'Oswald',sans-serif",fontSize:22,fontWeight:700,color:scoreColor,lineHeight:1}}>{score}</div>
-                          <div style={{fontSize:9,color:"#4a6ea0"}}>스쿼드 적합도</div>
+                          <div style={{fontSize:9,color:"#6b7a90"}}>스쿼드 적합도</div>
                         </div>
                       </div>
                       {notes && (
-                        <div style={{padding:"9px 14px",background:"#0c1f38",display:"flex",flexDirection:"column",gap:4}}>
+                        <div style={{padding:"9px 14px",background:"#ffffff",display:"flex",flexDirection:"column",gap:4}}>
                           <div style={{display:"flex",gap:8}}>
-                            <span style={{fontSize:10,fontWeight:700,color:"#3ecb8f",width:28,flexShrink:0}}>강점</span>
-                            <span style={{fontSize:11,color:"#c0d4ee"}}>{notes.강점}</span>
+                            <span style={{fontSize:10,fontWeight:700,color:"#1f9d55",width:28,flexShrink:0}}>강점</span>
+                            <span style={{fontSize:11,color:"#5b6b82"}}>{notes.강점}</span>
                           </div>
                           <div style={{display:"flex",gap:8}}>
-                            <span style={{fontSize:10,fontWeight:700,color:"#e05858",width:28,flexShrink:0}}>약점</span>
-                            <span style={{fontSize:11,color:"#c0d4ee"}}>{notes.약점}</span>
+                            <span style={{fontSize:10,fontWeight:700,color:"#d8443a",width:28,flexShrink:0}}>약점</span>
+                            <span style={{fontSize:11,color:"#5b6b82"}}>{notes.약점}</span>
                           </div>
                           <div style={{display:"flex",gap:8}}>
-                            <span style={{fontSize:10,fontWeight:700,color:"#f0a83a",width:28,flexShrink:0}}>추천</span>
-                            <span style={{fontSize:11,color:"#8899aa"}}>{notes.추천}</span>
+                            <span style={{fontSize:10,fontWeight:700,color:"#c47a12",width:28,flexShrink:0}}>추천</span>
+                            <span style={{fontSize:11,color:"#6b7a90"}}>{notes.추천}</span>
                           </div>
                         </div>
                       )}
-                      <div style={{padding:"8px 14px",background:"#071526",borderTop:"1px solid #123258",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-                        <div style={{flex:1,fontSize:11,color:"#4a6ea0"}}>
+                      <div style={{padding:"8px 14px",background:"#eef0f4",borderTop:"1px solid #e6e2db",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                        <div style={{flex:1,fontSize:11,color:"#6b7a90"}}>
                           {newLineup.map((pid,si)=>{
                             const p=players.find(x=>x.id===pid); const pos=slots[si]?.p||"";
-                            return <span key={si} style={{marginRight:6,color:pid?"#8fbaf0":"#4a6ea0"}}>{pos}{pid?` ${p?.name?.split(" ").pop()||""}`:"(-)"}</span>;
+                            return <span key={si} style={{marginRight:6,color:pid?"#2a4a7a":"#6b7a90"}}>{pos}{pid?` ${p?.name?.split(" ").pop()||""}`:"(-)"}</span>;
                           })}
                         </div>
                         <button
@@ -3107,7 +3107,7 @@ export default function App(){
                             setSlotPositions({}); setSlotPosOverrides({}); setSelSlot(null);
                             setRecFormOpen(false);
                           }}
-                          style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer",flexShrink:0}}>
+                          style={{background:"#16428a",border:"none",color:"#fff",borderRadius:6,padding:"7px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer",flexShrink:0}}>
                           이 포메이션 적용
                         </button>
                       </div>
@@ -3145,7 +3145,7 @@ export default function App(){
           if(!el) return;
           try{
             const html2canvas = (await import("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.esm.js")).default;
-            const canvas = await html2canvas(el, {backgroundColor:"#0a1c34", scale:2, useCORS:true, logging:false});
+            const canvas = await html2canvas(el, {backgroundColor:"#ffffff", scale:2, useCORS:true, logging:false});
             canvas.toBlob(async blob=>{
               const file = new File([blob], `${rp.name}_리포트.png`, {type:"image/png"});
               if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
@@ -3159,20 +3159,20 @@ export default function App(){
           }catch(e){ alert("캡처 실패: "+e.message); }
         }
 
-        const BG="#0a1c34", BG2="#0c1f38", BORDER="#1d4a86";
-        const TXT="#e6f1ff", TXT2="#c0d4ee", TXT3="#8899aa";
+        const BG="#ffffff", BG2="#ffffff", BORDER="#cfd6e2";
+        const TXT="#14223b", TXT2="#5b6b82", TXT3="#6b7a90";
         const card={background:BG2,border:`1px solid ${BORDER}`,borderRadius:8,padding:"12px 14px",marginBottom:10};
         return (
           <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.82)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1500,padding:16}}>
-            <div style={{background:"#071526",border:"1px solid #1d4a86",borderRadius:12,width:"min(560px,100%)",maxHeight:"90vh",overflowY:"auto",display:"flex",flexDirection:"column"}}>
+            <div style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:12,width:"min(560px,100%)",maxHeight:"90vh",overflowY:"auto",display:"flex",flexDirection:"column"}}>
               {/* 모달 헤더 */}
-              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 18px",borderBottom:"1px solid #123258",flexShrink:0}}>
+              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 18px",borderBottom:"1px solid #e6e2db",flexShrink:0}}>
                 <span style={{fontSize:14,fontWeight:700,color:TXT,fontFamily:"'Barlow Condensed',sans-serif",letterSpacing:1}}>📋 선수 리포트</span>
                 <div style={{display:"flex",gap:8}}>
-                  <button onClick={handleShare} style={{background:"linear-gradient(135deg,#1e6fbf,#0d4a8f)",border:"none",color:"#fff",borderRadius:6,padding:"6px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>
+                  <button onClick={handleShare} style={{background:"linear-gradient(135deg,#16428a,#16428a)",border:"none",color:"#fff",borderRadius:6,padding:"6px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>
                     {(typeof navigator!=="undefined"&&navigator.share)?"📤 공유":"⬇ 저장"}
                   </button>
-                  <button onClick={()=>setPlayerReportOpen(false)} style={{background:"transparent",border:"1px solid #1d4a86",color:TXT3,borderRadius:6,padding:"6px 10px",fontSize:13,cursor:"pointer"}}>✕</button>
+                  <button onClick={()=>setPlayerReportOpen(false)} style={{background:"transparent",border:"1px solid #d6d2ca",color:TXT3,borderRadius:6,padding:"6px 10px",fontSize:13,cursor:"pointer"}}>✕</button>
                 </div>
               </div>
 
@@ -3182,15 +3182,15 @@ export default function App(){
                 <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:14}}>
                   {rp.photo
                     ? <img src={rp.photo} alt={rp.name} style={{width:70,height:84,objectFit:"cover",borderRadius:8,border:`2px solid ${rpTeam?.color||BORDER}`,flexShrink:0}}/>
-                    : <div style={{width:70,height:84,borderRadius:8,background:"#0c1f38",border:`2px solid ${BORDER}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,flexShrink:0}}>👤</div>
+                    : <div style={{width:70,height:84,borderRadius:8,background:"#ffffff",border:`2px solid ${BORDER}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,flexShrink:0}}>👤</div>
                   }
                   <div style={{flex:1}}>
                     <div style={{fontSize:22,fontWeight:900,fontFamily:"'Oswald',sans-serif",color:TXT,letterSpacing:1,marginBottom:4}}>{rp.name}</div>
                     <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-                      {rp.number&&<span style={{background:"#0c1f38",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700}}>#{rp.number}</span>}
-                      <span style={{background:"#0c1f38",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700}}>{rp.pos}</span>
-                      {rp.age&&<span style={{background:"#0c1f38",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:TXT3,fontFamily:"'Barlow Condensed',sans-serif"}}>만 {rp.age}세</span>}
-                      {rp.club&&<span style={{background:"#0c1f38",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:TXT3,fontFamily:"'Barlow Condensed',sans-serif"}}>{rp.club}</span>}
+                      {rp.number&&<span style={{background:"#ffffff",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700}}>#{rp.number}</span>}
+                      <span style={{background:"#ffffff",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700}}>{rp.pos}</span>
+                      {rp.age&&<span style={{background:"#ffffff",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:TXT3,fontFamily:"'Barlow Condensed',sans-serif"}}>만 {rp.age}세</span>}
+                      {rp.club&&<span style={{background:"#ffffff",border:`1px solid ${BORDER}`,borderRadius:4,padding:"2px 7px",fontSize:11,color:TXT3,fontFamily:"'Barlow Condensed',sans-serif"}}>{rp.club}</span>}
                       {rpTeam&&<span style={{background:rpTeam.color+"22",border:`1px solid ${rpTeam.color}55`,borderRadius:4,padding:"2px 8px",fontSize:11,color:rpTeam.color,fontWeight:700}}>{rpTeam.badge} {rpTeam.name}</span>}
                     </div>
                   </div>
@@ -3215,7 +3215,7 @@ export default function App(){
                             <span style={{fontSize:12,fontWeight:700,color:col,fontFamily:"'Barlow Condensed',sans-serif"}}>{g.name}</span>
                             <span style={{fontSize:12,fontWeight:700,color:col}}>{sc}점</span>
                           </div>
-                          <div style={{height:8,background:"#071526",borderRadius:4,overflow:"hidden"}}>
+                          <div style={{height:8,background:"#eef0f4",borderRadius:4,overflow:"hidden"}}>
                             <div style={{width:`${sc}%`,height:"100%",background:col,borderRadius:4}}/>
                           </div>
                         </div>
@@ -3226,12 +3226,12 @@ export default function App(){
 
                 {/* 포지션 적합도 TOP 3 */}
                 <div style={card}>
-                  <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:9}}>포지션 적합도 TOP 3</div>
+                  <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:9}}>포지션 적합도 TOP 3</div>
                   <div style={{display:"flex",gap:10}}>
                     {topFits.map(([pos,sc],i)=>(
-                      <div key={pos} style={{flex:1,textAlign:"center",background:"#071526",borderRadius:7,padding:"10px 6px"}}>
+                      <div key={pos} style={{flex:1,textAlign:"center",background:"#eef0f4",borderRadius:7,padding:"10px 6px"}}>
                         <div style={{fontSize:11,color:TXT3,marginBottom:4}}>{"🥇🥈🥉"[i]}</div>
-                        <div style={{fontSize:16,fontWeight:900,fontFamily:"'Barlow Condensed',sans-serif",color:"#4499dd"}}>{pos}</div>
+                        <div style={{fontSize:16,fontWeight:900,fontFamily:"'Barlow Condensed',sans-serif",color:"#1b50a8"}}>{pos}</div>
                         <div style={{fontSize:12,fontWeight:700,color:getColor(sc)}}>{sc}점</div>
                       </div>
                     ))}
@@ -3242,7 +3242,7 @@ export default function App(){
                 {/* 성장 이력 요약 */}
                 {history.length>0&&(
                   <div style={card}>
-                    <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:9}}>성장 이력</div>
+                    <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:9}}>성장 이력</div>
                     <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
                       {latestSnap&&(
                         <div style={{display:"flex",alignItems:"center",gap:8}}>
@@ -3256,7 +3256,7 @@ export default function App(){
                       )}
                       {ovrDiff!==null&&(
                         <div style={{display:"flex",alignItems:"center",gap:4}}>
-                          <span style={{fontSize:14,fontWeight:700,color:ovrDiff>0?"#3ecb8f":ovrDiff<0?"#ef5350":TXT3}}>{ovrDiff>0?"+":""}{ovrDiff}</span>
+                          <span style={{fontSize:14,fontWeight:700,color:ovrDiff>0?"#1f9d55":ovrDiff<0?"#d8443a":TXT3}}>{ovrDiff>0?"+":""}{ovrDiff}</span>
                           <span style={{fontSize:10,color:TXT3}}>vs 이전</span>
                         </div>
                       )}
@@ -3268,18 +3268,18 @@ export default function App(){
                 {/* 약점 & 추천 훈련 */}
                 {weakTop3.length>0&&(
                   <div style={card}>
-                    <div style={{fontSize:10,color:"#4499dd",fontWeight:700,letterSpacing:2,marginBottom:9}}>보완이 필요한 역량</div>
+                    <div style={{fontSize:10,color:"#1b50a8",fontWeight:700,letterSpacing:2,marginBottom:9}}>보완이 필요한 역량</div>
                     {weakTop3.map(({ab,score})=>{
                       const gi=groups.findIndex(g=>g.id===ab.group);
                       const gc=groupColorAt(gi<0?0:gi);
                       const recs=(trainCatalog[ab.group]||[]).slice(0,2);
                       return (
-                        <div key={ab.key} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"7px 0",borderBottom:"1px solid #0c1f38"}}>
+                        <div key={ab.key} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"7px 0",borderBottom:"1px solid #e6e2db"}}>
                           <div style={{flex:1}}>
                             <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:4}}>
                               <span style={{fontWeight:700,color:gc,fontSize:12,fontFamily:"'Barlow Condensed',sans-serif"}}>{ab.label}</span>
                               <span style={{background:gc+"33",color:gc,borderRadius:3,padding:"1px 6px",fontSize:11,fontWeight:700}}>{score}점</span>
-                              {score<60&&<span style={{fontSize:10,color:"#e05858",fontWeight:700}}>⚠ 취약</span>}
+                              {score<60&&<span style={{fontSize:10,color:"#d8443a",fontWeight:700}}>⚠ 취약</span>}
                             </div>
                             {recs.length>0&&<div style={{fontSize:11,color:TXT3}}>{recs.map((r,i)=><span key={i}>{i>0?" · ":""}{r}</span>)}</div>}
                           </div>
@@ -3290,7 +3290,7 @@ export default function App(){
                 )}
 
                 {/* 발급일 푸터 */}
-                <div style={{textAlign:"right",fontSize:9,color:"#2a4a6a",marginTop:6}}>
+                <div style={{textAlign:"right",fontSize:9,color:"#93a0b3",marginTop:6}}>
                   EZRA FM · {new Date().toLocaleDateString("ko-KR")} 발급
                 </div>
               </div>
@@ -3302,13 +3302,13 @@ export default function App(){
       {/* SNAPSHOT MODAL */}
       {snapModal && (
         <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:999}}>
-          <div style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:10,padding:"20px 24px",width:280}}>
-            <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,marginBottom:11,color:"#4499dd"}}>📸 스냅샷 기록</div>
-            <div style={{fontSize:11,color:"#4f82c4",marginBottom:5}}>스냅샷 이름</div>
+          <div style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:10,padding:"20px 24px",width:280}}>
+            <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,marginBottom:11,color:"#1b50a8"}}>📸 스냅샷 기록</div>
+            <div style={{fontSize:11,color:"#2a66c9",marginBottom:5}}>스냅샷 이름</div>
             <input value={snapLabel} onChange={e=>setSnapLabel(e.target.value)} placeholder="예: 2025 시즌 종료" style={{...INPUT,marginBottom:13}} />
             <div style={{display:"flex",gap:8}}>
-              <button onClick={recordSnap} style={{background:"#1e6fbf",border:"none",color:"#fff",borderRadius:5,padding:"7px 17px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>기록</button>
-              <button onClick={()=>setSnapModal(false)} style={{background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"7px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
+              <button onClick={recordSnap} style={{background:"#16428a",border:"none",color:"#fff",borderRadius:5,padding:"7px 17px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>기록</button>
+              <button onClick={()=>setSnapModal(false)} style={{background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"7px 11px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>취소</button>
             </div>
           </div>
         </div>
@@ -3317,59 +3317,59 @@ export default function App(){
       {/* 아카데미 회원 불러오기 모달 */}
       {importOpen && (
         <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:999,padding:16}}>
-          <div style={{background:"#0a1a2e",border:"1px solid #1d4a86",borderRadius:12,padding:"20px 22px",width:"100%",maxWidth:380}}>
+          <div style={{background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:12,padding:"20px 22px",width:"100%",maxWidth:380}}>
             <div style={{display:"flex",alignItems:"center",marginBottom:14}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,color:"#4499dd"}}>📥 아카데미 회원 불러오기</div>
-              <button onClick={()=>{setImportOpen(false);setImportText("");setImportPreview(null);setImportManual(false);}} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#6f97c4",fontSize:18,cursor:"pointer"}}>✕</button>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,color:"#1b50a8"}}>📥 아카데미 회원 불러오기</div>
+              <button onClick={()=>{setImportOpen(false);setImportText("");setImportPreview(null);setImportManual(false);}} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#5b6b82",fontSize:18,cursor:"pointer"}}>✕</button>
             </div>
 
             {/* 미리보기 상태 */}
             {importPreview ? (
               <div>
-                <div style={{background:"#061828",border:"1px solid #1e3a5f",borderRadius:8,padding:"12px 14px",marginBottom:12}}>
-                  <div style={{fontSize:12,color:"#00e676",fontWeight:700,marginBottom:8}}>
+                <div style={{background:"#eef0f4",border:"1px solid #e6e2db",borderRadius:8,padding:"12px 14px",marginBottom:12}}>
+                  <div style={{fontSize:12,color:"#15803d",fontWeight:700,marginBottom:8}}>
                     ✓ {importPreview.fresh.length}명 불러올 수 있습니다
-                    {importPreview.skipped>0&&<span style={{color:"#f4a72b",marginLeft:8,fontWeight:400}}>(중복 {importPreview.skipped}명 제외)</span>}
+                    {importPreview.skipped>0&&<span style={{color:"#c47a12",marginLeft:8,fontWeight:400}}>(중복 {importPreview.skipped}명 제외)</span>}
                   </div>
                   <div style={{maxHeight:160,overflowY:"auto",display:"flex",flexDirection:"column",gap:5}}>
                     {importPreview.fresh.map((p,i)=>(
-                      <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:"1px solid #0d2340"}}>
-                        <span style={{fontSize:13,fontWeight:700,color:"#cfe0f5",flex:1}}>{p.name}</span>
-                        <span style={{fontSize:11,color:"#4499dd",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</span>
-                        <span style={{fontSize:11,color:"#335577"}}>{p.age}세</span>
+                      <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:"1px solid #e6e2db"}}>
+                        <span style={{fontSize:13,fontWeight:700,color:"#5b6b82",flex:1}}>{p.name}</span>
+                        <span style={{fontSize:11,color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif"}}>{p.pos}</span>
+                        <span style={{fontSize:11,color:"#93a0b3"}}>{p.age}세</span>
                       </div>
                     ))}
                   </div>
                 </div>
                 <div style={{display:"flex",gap:8}}>
-                  <button onClick={()=>setImportPreview(null)} style={{flex:1,background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 다시</button>
-                  <button onClick={confirmImport} style={{flex:2,background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:14,fontWeight:700,cursor:"pointer"}}>등록 확정</button>
+                  <button onClick={()=>setImportPreview(null)} style={{flex:1,background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 다시</button>
+                  <button onClick={confirmImport} style={{flex:2,background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:5,padding:"9px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:14,fontWeight:700,cursor:"pointer"}}>등록 확정</button>
                 </div>
               </div>
             ) : importManual ? (
               /* 직접 입력 폴백 */
               <div>
-                <div style={{fontSize:11,color:"#6f97c4",marginBottom:8}}>클럽앱에서 복사한 내용을 아래에 붙여넣으세요.</div>
+                <div style={{fontSize:11,color:"#5b6b82",marginBottom:8}}>클럽앱에서 복사한 내용을 아래에 붙여넣으세요.</div>
                 <textarea value={importText} onChange={e=>setImportText(e.target.value)} placeholder='{"source":"ezra-academy", ...}'
-                  style={{width:"100%",height:110,background:"#06121f",border:"1px solid #1d4a86",borderRadius:7,color:"#cfe0f5",fontSize:11,fontFamily:"monospace",padding:9,resize:"none",boxSizing:"border-box"}} />
+                  style={{width:"100%",height:110,background:"#eef0f4",border:"1px solid #d6d2ca",borderRadius:7,color:"#5b6b82",fontSize:11,fontFamily:"monospace",padding:9,resize:"none",boxSizing:"border-box"}} />
                 <div style={{display:"flex",gap:8,marginTop:10}}>
-                  <button onClick={()=>setImportManual(false)} style={{flex:1,background:"#132a48",border:"1px solid #1d4a86",color:"#8899aa",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 뒤로</button>
-                  <button onClick={importAcademy} style={{flex:2,background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>확인</button>
+                  <button onClick={()=>setImportManual(false)} style={{flex:1,background:"#f4f6f9",border:"1px solid #d6d2ca",color:"#6b7a90",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,cursor:"pointer"}}>← 뒤로</button>
+                  <button onClick={importAcademy} style={{flex:2,background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:5,padding:"8px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:13,fontWeight:700,cursor:"pointer"}}>확인</button>
                 </div>
               </div>
             ) : (
               /* 기본 상태: 클립보드 붙여넣기 버튼 */
               <div>
-                <div style={{fontSize:11.5,color:"#6f97c4",lineHeight:1.7,marginBottom:16,background:"#061828",border:"1px solid #123258",borderRadius:7,padding:"10px 12px"}}>
+                <div style={{fontSize:11.5,color:"#5b6b82",lineHeight:1.7,marginBottom:16,background:"#eef0f4",border:"1px solid #e6e2db",borderRadius:7,padding:"10px 12px"}}>
                   EZRA FOOTBALL CLUB 앱에서<br/>
-                  <b style={{color:"#a9c8ef"}}>회원 탭 → 📤 FM으로 내보내기 → 복사</b><br/>
+                  <b style={{color:"#5b6b82"}}>회원 탭 → 📤 FM으로 내보내기 → 복사</b><br/>
                   하고 아래 버튼을 누르세요.
                 </div>
                 <button onClick={pasteFromClipboard}
-                  style={{width:"100%",padding:"14px",background:"linear-gradient(135deg,#1e6fbf,#0d4a7a)",border:"none",color:"#fff",borderRadius:8,fontFamily:"'Barlow Condensed',sans-serif",fontSize:16,fontWeight:700,cursor:"pointer",marginBottom:10,letterSpacing:1}}>
+                  style={{width:"100%",padding:"14px",background:"linear-gradient(135deg,#1b50a8,#16428a)",border:"none",color:"#fff",borderRadius:8,fontFamily:"'Barlow Condensed',sans-serif",fontSize:16,fontWeight:700,cursor:"pointer",marginBottom:10,letterSpacing:1}}>
                   📋 클립보드에서 붙여넣기
                 </button>
-                <button onClick={()=>setImportManual(true)} style={{width:"100%",padding:"8px",background:"transparent",border:"1px solid #1e3a5f",color:"#4477aa",borderRadius:6,fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>
+                <button onClick={()=>setImportManual(true)} style={{width:"100%",padding:"8px",background:"transparent",border:"1px solid #e6e2db",color:"#5b6b82",borderRadius:6,fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,cursor:"pointer"}}>
                   직접 입력
                 </button>
               </div>
