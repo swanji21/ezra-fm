@@ -673,12 +673,14 @@ function printDocShell(title, bodyHtml){
   th, td { border: 1px solid #d6d2ca; padding: 6px 8px; text-align:left; }
   th { background:#eef3fb; color:#16428a; }
   .pitch-wrap { display:flex; justify-content:center; margin: 10px 0; }
+  .wm{ position:fixed; left:50%; top:50%; width:150mm; max-width:86vw; transform:translate(-50%,-50%); opacity:0.06; pointer-events:none; z-index:50; }
   .print-toolbar { text-align:center; margin: 16px 0; }
   .print-toolbar button { font-size:14px; padding:8px 18px; cursor:pointer; border:none; border-radius:6px; background:#16428a; color:#fff; font-weight:700; }
   @media print { .print-toolbar { display:none; } .page { margin: 0; } }
 </style>
 </head><body>
 <div class="print-toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
+<img class="wm" src="${location.origin}/crest.png" alt="" aria-hidden="true"/>
 <div class="page"><div class="sheet"><div class="brand">EZRA FM · EZRA FOOTBALL CLUB</div>${bodyHtml}</div></div>
 <script>
   // A4 한 장(여백 14mm 제외: 182mm × 269mm)에 맞춰 내용 크기를 자동 조정 — 길면 줄이고 짧으면 키움
@@ -984,10 +986,12 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   .fill{ flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; }
   .col{ flex:1; display:flex; flex-direction:column; justify-content:space-between; }
   .toolbar{ text-align:center; margin:10px 0; }
+  .wm{ position:fixed; left:50%; top:50%; width:150mm; max-width:86vw; transform:translate(-50%,-50%); opacity:0.06; pointer-events:none; z-index:50; }
   .toolbar button{ font-size:14.9px; padding:8px 24px; cursor:pointer; border-radius:6px; border:none; background:#16428a; color:#ffffff; font-weight:700; }
   @media print{ .toolbar{ display:none; } body{ font-size:10.3px; } .sheet{ max-width:none; padding:0; height:280mm; min-height:0; } }
 </style></head><body>
 <div class="toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
+<img class="wm" src="${location.origin}/crest.png" alt="" aria-hidden="true"/>
 <div class="sheet">${body}</div>
 </body></html>`;
 }
