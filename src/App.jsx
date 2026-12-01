@@ -661,23 +661,24 @@ function printDocShell(title, bodyHtml){
 <title>${escapeHtml(title)}</title>
 <style>
   @page { margin: 14mm; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:#fff; color:#111; font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; }
+  * { box-sizing: border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; background:#fff; color:#14223b; font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; }
   .sheet { max-width: 720px; margin: 0 auto; padding: 20px 24px 40px; }
-  h1 { font-size: 21px; margin: 0 0 4px; }
-  h2 { font-size: 14px; margin: 18px 0 8px; color:#222; font-weight:700; }
-  .meta { font-size: 12px; color:#555; margin-bottom: 4px; }
+  h1 { font-size: 21px; margin: 0 0 4px; color:#14223b; }
+  .brand { font-size:11px; font-weight:700; letter-spacing:2px; color:#b7791f; border-bottom:3px solid #16428a; padding-bottom:6px; margin-bottom:14px; }
+  h2 { font-size: 14px; margin: 18px 0 8px; color:#16428a; font-weight:700; border-left:3px solid #f5b133; padding-left:7px; }
+  .meta { font-size: 12px; color:#5b6b82; margin-bottom: 4px; }
   table { width:100%; border-collapse: collapse; font-size: 13px; }
-  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align:left; }
-  th { background:#f2f2f2; }
+  th, td { border: 1px solid #d6d2ca; padding: 6px 8px; text-align:left; }
+  th { background:#eef3fb; color:#16428a; }
   .pitch-wrap { display:flex; justify-content:center; margin: 10px 0; }
   .print-toolbar { text-align:center; margin: 16px 0; }
-  .print-toolbar button { font-size:14px; padding:8px 18px; cursor:pointer; }
+  .print-toolbar button { font-size:14px; padding:8px 18px; cursor:pointer; border:none; border-radius:6px; background:#16428a; color:#fff; font-weight:700; }
   @media print { .print-toolbar { display:none; } }
 </style>
 </head><body>
 <div class="print-toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
-<div class="sheet">${bodyHtml}</div>
+<div class="sheet"><div class="brand">EZRA FM · EZRA FOOTBALL CLUB</div>${bodyHtml}</div>
 </body></html>`;
 }
 
@@ -734,12 +735,12 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   const maxFit = sorted[0]?.[1]||1;
   const date = new Date().toLocaleDateString("ko-KR");
   const teamName = team ? `${team.badge||""} ${team.name||""}`.trim() : "";
-  const ovrC = v>=70?"#3ecb8f":v>=50?"#f0a83a":"#e05858";
-  const posC = {GK:"#f0a83a",CB:"#4aa3e0",LB:"#4aa3e0",RB:"#4aa3e0",CDM:"#3ecb8f",CM:"#3ecb8f",CAM:"#3ecb8f",LW:"#e0648a",RW:"#e0648a",ST:"#e0648a"};
-  const grpC = ["#4aa3e0","#3ecb8f","#f0a83a","#c07ae0","#e0648a","#4ad0c0","#a0d048","#e0904a"];
-  const BG="#0a1c34", BG2="#0c1f38", BG3="#071526";
-  const BORDER="#1d4a86", BORDER2="#123258";
-  const TXT="#e6f1ff", TXT2="#c0d4ee", TXT3="#8899aa", TXT4="#4f6a8a";
+  const ovrC = v>=70?"#1f9d55":v>=50?"#d9900f":"#d8443a";
+  const posC = {GK:"#d9900f",CB:"#16428a",LB:"#16428a",RB:"#16428a",CDM:"#1f9d55",CM:"#1f9d55",CAM:"#1f9d55",LW:"#d94677",RW:"#d94677",ST:"#d94677"};
+  const grpC = ["#16428a","#1f9d55","#d9900f","#8b5cf6","#d94677","#0e9488","#65a30d","#e8711c"];
+  const BG="#ffffff", BG2="#f4f6f9", BG3="#eef3fb";
+  const BORDER="#d6d2ca", BORDER2="#e6e2db";
+  const TXT="#14223b", TXT2="#3a4a63", TXT3="#6b7a90", TXT4="#93a0b3";
   const E = escapeHtml;
 
   // ── 헤더 사진 (소형, 48×48) ──
@@ -798,25 +799,25 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
 
   // ── 포지션 적합도 (TOP 5 바 + TOP 3 포지션 chip) ──
   const fitRows = sorted.slice(0,5).map(([pos,score],i)=>{
-    const col=i<3?(posC[pos]||"#4aa3e0"):TXT4;
+    const col=i<3?(posC[pos]||"#16428a"):TXT4;
     const pct=(score/maxFit*100).toFixed(1);
     return `<div style="margin-bottom:3px;display:flex;align-items:center;gap:5px;">
       <span style="font-size:9px;font-weight:700;color:${col};width:30px;">${pos}</span>
       <div style="flex:1;height:6px;background:${BG3};border-radius:3px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:${col};border-radius:3px;"></div></div>
       <span style="font-size:9px;font-weight:700;color:${col};width:22px;text-align:right;">${score}</span>
-      <span style="width:10px;font-size:9px;color:#f0a83a;">${i===0?"★":""}</span>
+      <span style="width:10px;font-size:9px;color:#d9900f;">${i===0?"★":""}</span>
     </div>`;
   }).join("");
 
   const top3Chips = sorted.slice(0,3).map(([pos])=>{
-    const col=posC[pos]||"#4aa3e0";
+    const col=posC[pos]||"#16428a";
     const weights = {};
     abilities.forEach(ab=>{ if(ab.posWeights?.[pos]) weights[ab.key]=ab.posWeights[pos]; });
     const wEntries=Object.entries(Object.keys(weights).length?weights:(POSITION_PROFILES[pos]||{})).sort((a,b)=>b[1]-a[1]).slice(0,4);
     const chips=wEntries.map(([key])=>{
       const ab=abilities.find(a=>a.key===key); if(!ab) return "";
       const sc=abScore(ab,p.attrs?.[key]);
-      const cc=sc!=null?(sc>=70?"#3ecb8f":sc>=50?"#f0a83a":"#e05858"):TXT4;
+      const cc=sc!=null?(sc>=70?"#1f9d55":sc>=50?"#d9900f":"#d8443a"):TXT4;
       return `<span style="display:inline-flex;align-items:center;gap:2px;padding:1px 5px;background:${BG3};border:1px solid ${cc}44;border-radius:3px;margin:1px 1px 1px 0;"><span style="font-size:7px;color:${TXT3};">${E(ab.label)}</span><span style="font-size:8.5px;font-weight:700;color:${cc};">${sc??"-"}</span></span>`;
     }).join("");
     return `<div style="margin-bottom:5px;"><span style="font-size:8.5px;font-weight:700;color:${col};border-left:2px solid ${col};padding-left:4px;margin-right:5px;">${pos}</span>${chips}</div>`;
@@ -839,15 +840,15 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
       const area=d+` L${xf(hist.length-1).toFixed(1)},${(pt2+iH).toFixed(1)} L${pl},${(pt2+iH).toFixed(1)} Z`;
       const dots=ovrs.map((val,i)=>{
         const cx=xf(i).toFixed(1),cy=yf(val).toFixed(1);
-        const vc=val>=70?"#3ecb8f":val>=50?"#f0a83a":"#e05858";
+        const vc=val>=70?"#1f9d55":val>=50?"#d9900f":"#d8443a";
         const dateShort=E((hist[i].date||"").replace(/\d{4}\./,"").trim());
         return `<circle cx="${cx}" cy="${cy}" r="3" fill="${vc}" stroke="${BG2}" stroke-width="1"/>
           <text x="${cx}" y="${(Number(cy)-6).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="700" fill="${vc}">${val}</text>
           <text x="${cx}" y="${(pt2+iH+10).toFixed(1)}" text-anchor="middle" font-size="6" fill="${TXT3}">${dateShort}</text>`;
       }).join("");
       lineSvg=`<svg width="100%" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="display:block;margin-bottom:5px;">
-        <path d="${area}" fill="rgba(74,163,224,0.1)"/>
-        <polyline points="${pts}" fill="none" stroke="#4aa3e0" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="${area}" fill="rgba(22,66,138,0.1)"/>
+        <polyline points="${pts}" fill="none" stroke="#16428a" stroke-width="1.5" stroke-linejoin="round"/>
         ${dots}
       </svg>`;
     }
@@ -855,8 +856,8 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
       const ho=ovrFrom(h.attrs||{},abilities);
       const prev=arr[i+1]?ovrFrom((arr[i+1].attrs||{}),abilities):null;
       const diff=prev!=null?ho-prev:null;
-      const hc=ho>=70?"#3ecb8f":ho>=50?"#f0a83a":"#e05858";
-      const dc=diff===null?"":diff>0?"#3ecb8f":diff<0?"#e05858":TXT3;
+      const hc=ho>=70?"#1f9d55":ho>=50?"#d9900f":"#d8443a";
+      const dc=diff===null?"":diff>0?"#1f9d55":diff<0?"#d8443a":TXT3;
       const da=diff===null?"":diff>0?`+${diff}`:diff<0?`${diff}`:"±0";
       return `<div style="display:flex;align-items:center;gap:5px;padding:2px 0;border-bottom:1px solid ${BORDER2};">
         <span style="font-size:11px;font-weight:900;color:${hc};width:24px;">${ho}</span>
@@ -877,7 +878,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
       trainHtml=weak3.map(({ab,score})=>{
         const gi=groups.findIndex(g=>g.id===ab.group); const gc=grpC[gi<0?0:gi%grpC.length];
         const recs=(catalog[ab.group]||[]).slice(0,2);
-        const badge=score<60?`<span style="font-size:7px;color:#e05858;font-weight:700;"> ⚠</span>`:"";
+        const badge=score<60?`<span style="font-size:7px;color:#d8443a;font-weight:700;"> ⚠</span>`:"";
         const recItems=recs.map((r,i)=>`<div style="font-size:7.5px;color:${TXT2};padding:2px 5px;background:${BG3};border-radius:3px;margin-top:2px;">${i+1}. ${E(r)}</div>`).join("");
         return `<div style="border-left:2px solid ${gc};padding:4px 7px;background:${BG3};border-radius:0 4px 4px 0;margin-bottom:5px;">
           <div style="display:flex;align-items:center;gap:5px;margin-bottom:2px;">
@@ -893,10 +894,10 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
 
   const body=`
   <!-- 헤더 -->
-  <div style="background:${BG3};border:1px solid ${BORDER};border-radius:6px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin-bottom:7px;">
+  <div style="background:${BG3};border:1px solid ${BORDER};border-top:4px solid #16428a;border-bottom:2px solid #f5b133;border-radius:6px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin-bottom:7px;">
     ${photoEl}
     <div style="flex:1;min-width:0;">
-      <div style="font-size:7px;letter-spacing:2px;opacity:0.5;text-transform:uppercase;margin-bottom:1px;">EZRA FOOTBALL CLUB · Player Report</div>
+      <div style="font-size:7px;letter-spacing:2px;color:#b7791f;font-weight:700;text-transform:uppercase;margin-bottom:1px;">EZRA FOOTBALL CLUB · Player Report</div>
       <div style="font-size:18px;font-weight:900;letter-spacing:0.5px;line-height:1.1;">${E(p.name)}</div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">
         <span style="font-size:8px;color:${TXT3};"><b style="color:${TXT4};">포지션</b> ${E(p.pos||"-")}</span>
@@ -913,7 +914,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
     </div>
     <div style="text-align:center;flex-shrink:0;">
       <div style="font-size:7px;color:${TXT4};margin-bottom:2px;">최적</div>
-      <div style="font-size:16px;font-weight:900;color:${posC[topPos]||"#4aa3e0"};">${topPos}</div>
+      <div style="font-size:16px;font-weight:900;color:${posC[topPos]||"#16428a"};">${topPos}</div>
     </div>
   </div>
 
@@ -921,13 +922,13 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   <div style="display:flex;gap:7px;margin-bottom:7px;">
     <!-- 1단: 레이더 + 카테고리 점수 -->
     <div style="width:172px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};">
-      <div style="font-size:8px;font-weight:700;color:#4aa3e0;letter-spacing:1px;margin-bottom:5px;">레이더 & 카테고리</div>
+      <div style="font-size:8px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">레이더 & 카테고리</div>
       <div style="display:flex;justify-content:center;margin-bottom:6px;">${radarSvg}</div>
       ${groupBars}
     </div>
     <!-- 2단: 포지션 적합도 -->
     <div style="width:165px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};">
-      <div style="font-size:8px;font-weight:700;color:#4aa3e0;letter-spacing:1px;margin-bottom:5px;">포지션 적합도</div>
+      <div style="font-size:8px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">포지션 적합도</div>
       ${fitRows}
       <div style="margin-top:7px;border-top:1px solid ${BORDER2};padding-top:5px;">
         <div style="font-size:7px;color:${TXT4};margin-bottom:3px;">TOP 3 핵심 능력치</div>
@@ -936,7 +937,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
     </div>
     <!-- 3단: 능력치 분석 (2열) -->
     <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};">
-      <div style="font-size:8px;font-weight:700;color:#4aa3e0;letter-spacing:1px;margin-bottom:5px;">능력치 분석</div>
+      <div style="font-size:8px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">능력치 분석</div>
       ${abilityHtml}
     </div>
   </div>
@@ -944,11 +945,11 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   <!-- 하단 2단: 성장 추적 | 훈련 추천 -->
   <div style="display:flex;gap:7px;margin-bottom:7px;">
     <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};">
-      <div style="font-size:8px;font-weight:700;color:#4aa3e0;letter-spacing:1px;margin-bottom:5px;">📈 성장 추적 (스냅샷 ${hist.length}회)</div>
+      <div style="font-size:8px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">📈 성장 추적 (스냅샷 ${hist.length}회)</div>
       ${growthHtml}
     </div>
     <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};">
-      <div style="font-size:8px;font-weight:700;color:#4aa3e0;letter-spacing:1px;margin-bottom:5px;">⚽ 맞춤 훈련 추천</div>
+      <div style="font-size:8px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">⚽ 맞춤 훈련 추천</div>
       ${trainHtml}
     </div>
   </div>
@@ -960,10 +961,10 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
 <style>
   @page { margin:8mm; size:A4 portrait; }
   *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body{ margin:0; background:#0a1c34; color:#e6f1ff; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
+  body{ margin:0; background:#ffffff; color:#14223b; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
   .sheet{ max-width:760px; margin:0 auto; padding:10px 14px; }
   .toolbar{ text-align:center; margin:10px 0; }
-  .toolbar button{ font-size:13px; padding:8px 24px; cursor:pointer; border-radius:6px; border:none; background:#4aa3e0; color:#04101f; font-weight:700; }
+  .toolbar button{ font-size:13px; padding:8px 24px; cursor:pointer; border-radius:6px; border:none; background:#16428a; color:#ffffff; font-weight:700; }
   @media print{ .toolbar{ display:none; } body{ font-size:9px; } }
 </style></head><body>
 <div class="toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
@@ -1018,12 +1019,12 @@ function radarSvgForPrint(attrs, abilities, radar){
   const path = vs => vs.map((v,i)=>{const p=pt(i,v); return `${i===0?"M":"L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`;}).join(" ")+"Z";
   const vals = axList.map(ax=>radarAxisScore(ax, attrs, abilities));
   const grid = [25,50,75,99].map(lvl =>
-    `<polygon fill="none" stroke="#999" stroke-width="0.6" points="${axList.map((_,i)=>{const p=pt(i,lvl); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;}).join(" ")}" />`
+    `<polygon fill="none" stroke="#d6d2ca" stroke-width="0.6" points="${axList.map((_,i)=>{const p=pt(i,lvl); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;}).join(" ")}" />`
   ).join("");
-  const axes = axList.map((_,i)=>{const p=pt(i,99); return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#bbb" stroke-width="0.6" />`;}).join("");
+  const axes = axList.map((_,i)=>{const p=pt(i,99); return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#e6e2db" stroke-width="0.6" />`;}).join("");
   const labels = axList.map((ax,i)=>{const p=pt(i,99); const lx=cx+(p.x-cx)*1.24, ly=cy+(p.y-cy)*1.24; return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#333" font-weight="700">${escapeHtml(ax.label)}</text>`;}).join("");
-  const dots = vals.map((v,i)=>{const p=pt(i,v); return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="#111" />`;}).join("");
-  return `<svg width="${size}" height="${size}">${grid}${axes}<path d="${path(vals)}" fill="rgba(0,0,0,0.08)" stroke="#111" stroke-width="2" />${dots}${labels}</svg>`;
+  const dots = vals.map((v,i)=>{const p=pt(i,v); return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="#16428a" />`;}).join("");
+  return `<svg width="${size}" height="${size}">${grid}${axes}<path d="${path(vals)}" fill="rgba(22,66,138,0.12)" stroke="#16428a" stroke-width="2" />${dots}${labels}</svg>`;
 }
 
 // 선수 프린트용 능력치 표(그룹별, 단위 포함)
@@ -1034,9 +1035,9 @@ function buildAbilityPrintTable(attrs, abilities, groups){
     const rows = abs.map(ab => {
       const raw = attrs?.[ab.key];
       const sc = abScore(ab, raw);
-      return `<tr><td>${escapeHtml(ab.label)}${ab.unit?` <span style="color:#888">(${escapeHtml(ab.unit)})</span>`:""}</td>`
+      return `<tr><td>${escapeHtml(ab.label)}${ab.unit?` <span style="color:#93a0b3">(${escapeHtml(ab.unit)})</span>`:""}</td>`
         + `<td style="text-align:right;font-weight:700">${escapeHtml(fmtVal(ab, raw))}</td>`
-        + `<td style="text-align:right;color:#555">${sc!=null?sc:"-"}</td></tr>`;
+        + `<td style="text-align:right;color:#5b6b82">${sc!=null?sc:"-"}</td></tr>`;
     }).join("");
     return `<h2>${escapeHtml(g.name)}</h2><table><thead><tr><th>능력치</th><th style="text-align:right">값</th><th style="text-align:right">점수</th></tr></thead><tbody>${rows}</tbody></table>`;
   });
@@ -1083,8 +1084,8 @@ function buildPlayerPrintBody(p, team, abilities, groups, radarAxes){
   const radar = radarSvgForPrint(p.attrs, abilities, radarAxes);
   const num = p.number!==undefined && p.number!==null && p.number!=="" ? escapeHtml(String(p.number)) : "-";
   const photo = p.photo
-    ? `<img src="${p.photo}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #111;" />`
-    : `<div style="width:96px;height:96px;border-radius:50%;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;">${v}</div>`;
+    ? `<img src="${p.photo}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #16428a;" />`
+    : `<div style="width:96px;height:96px;border-radius:50%;border:2px solid #16428a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#16428a;">${v}</div>`;
   return `<div style="display:flex;align-items:center;gap:20px;">`
     + photo
     + `<div>`
