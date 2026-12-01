@@ -663,7 +663,8 @@ function printDocShell(title, bodyHtml){
   @page { margin: 14mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { margin:0; background:#fff; color:#14223b; font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; }
-  .sheet { max-width: 720px; margin: 0 auto; padding: 20px 24px 40px; }
+  .sheet { width: 560px; padding: 0; }
+  .page { width: 688px; margin: 20px auto 40px; display:flex; justify-content:center; }
   h1 { font-size: 21px; margin: 0 0 4px; color:#14223b; }
   .brand { font-size:11px; font-weight:700; letter-spacing:2px; color:#b7791f; border-bottom:3px solid #16428a; padding-bottom:6px; margin-bottom:14px; }
   h2 { font-size: 14px; margin: 18px 0 8px; color:#16428a; font-weight:700; border-left:3px solid #f5b133; padding-left:7px; }
@@ -674,11 +675,27 @@ function printDocShell(title, bodyHtml){
   .pitch-wrap { display:flex; justify-content:center; margin: 10px 0; }
   .print-toolbar { text-align:center; margin: 16px 0; }
   .print-toolbar button { font-size:14px; padding:8px 18px; cursor:pointer; border:none; border-radius:6px; background:#16428a; color:#fff; font-weight:700; }
-  @media print { .print-toolbar { display:none; } }
+  @media print { .print-toolbar { display:none; } .page { margin: 0; } }
 </style>
 </head><body>
 <div class="print-toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
-<div class="sheet"><div class="brand">EZRA FM · EZRA FOOTBALL CLUB</div>${bodyHtml}</div>
+<div class="page"><div class="sheet"><div class="brand">EZRA FM · EZRA FOOTBALL CLUB</div>${bodyHtml}</div></div>
+<script>
+  // A4 한 장(여백 14mm 제외: 182mm × 269mm)에 맞춰 내용 크기를 자동 조정 — 길면 줄이고 짧으면 키움
+  (function(){
+    var PX = 96/25.4, W = 182*PX, H = 268*PX;
+    function fit(){
+      var sh = document.querySelector('.sheet'); if(!sh) return;
+      sh.style.zoom = 1;
+      var h = sh.scrollHeight, w = sh.scrollWidth;
+      var z = Math.min(H/h, W/w, 1.6);
+      sh.style.zoom = z;
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('beforeprint', fit);
+  })();
+</script>
 </body></html>`;
 }
 
