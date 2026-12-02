@@ -1244,17 +1244,20 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
   function handleSave(){const u={};MENTAL_SURVEY.forEach((d,di)=>{const avg=domainAvgs[di];if(avg!==null)u[d.attrKey]=toAttrScale(avg);});onSave(u);}
   return (
     <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",display:"flex",alignItems:"flex-start",justifyContent:"center",zIndex:1000,overflowY:"auto",padding:"16px 0",WebkitOverflowScrolling:"touch"}}>
-      <div style={{background:"#ffffff",border:"1px solid #d6d2ca",borderRadius:10,width:"min(520px,94vw)",display:"flex",flexDirection:"column",maxHeight:"92vh"}}>
-        <div style={{padding:"14px 16px",borderBottom:"1px solid #e6e2db",flexShrink:0}}>
+      <div style={{background:"#ffffff",border:"1px solid #d6d2ca",borderRadius:10,width:"min(520px,94vw)",display:"flex",flexDirection:"column",maxHeight:"92vh",position:"relative",overflow:"hidden",isolation:"isolate"}}>
+        <img src="/crest.png" alt="" aria-hidden="true" style={{position:"absolute",left:"50%",top:"55%",width:"78%",maxWidth:400,transform:"translate(-50%,-50%)",opacity:0.07,pointerEvents:"none",zIndex:-1}} />
+        <div style={{padding:"14px 16px",borderBottom:"3px solid #f5b133",background:"#16428a",flexShrink:0}}>
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:step==="survey"?8:0}}>
+            <img src="/elephant-logo.png" alt="EZRA" style={{width:36,height:36,flexShrink:0}} />
             <div style={{flex:1}}>
-              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:700,color:"#b7791f",letterSpacing:1}}>🧠 멘탈 설문 측정</div>
-              <div style={{fontSize:11,color:"#5b6b82",marginTop:2}}>{player?.name} · 정신력 자가 평가 (28문항)</div>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:10,fontWeight:600,color:"#f5b133",letterSpacing:2}}>EZRA FM · MENTAL SURVEY</div>
+              <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#ffffff",letterSpacing:0.5}}>멘탈 설문 측정</div>
+              <div style={{fontSize:11,color:"#dce6f7",marginTop:2}}>{player?.name} · 정신력 자가 평가 (28문항)</div>
             </div>
-            <button onClick={onClose} style={{background:"transparent",border:"none",color:"#5b6b82",fontSize:20,cursor:"pointer",lineHeight:1,padding:"4px 6px"}}>✕</button>
+            <button onClick={onClose} style={{background:"transparent",border:"none",color:"#dce6f7",fontSize:20,cursor:"pointer",lineHeight:1,padding:"4px 6px"}}>✕</button>
           </div>
-          {step==="survey"&&<><div style={{height:5,background:"#eef0f4",borderRadius:3,overflow:"hidden"}}><div style={{width:`${(answered/TOTAL_Q)*100}%`,height:"100%",background:"linear-gradient(90deg,#16428a,#f5b133)",borderRadius:3,transition:"width 0.25s"}} /></div><div style={{fontSize:10,color:"#5b6b82",marginTop:3,textAlign:"right"}}>{answered} / {TOTAL_Q} 문항 완료</div></>}
-          {step==="preview"&&<div style={{fontSize:12,color:"#b7791f",fontWeight:700,marginTop:4}}>✅ 28문항 완료 — 결과 확인 후 저장하세요</div>}
+          {step==="survey"&&<><div style={{height:5,background:"rgba(255,255,255,0.22)",borderRadius:3,overflow:"hidden"}}><div style={{width:`${(answered/TOTAL_Q)*100}%`,height:"100%",background:"#f5b133",borderRadius:3,transition:"width 0.25s"}} /></div><div style={{fontSize:10,color:"#dce6f7",marginTop:3,textAlign:"right"}}>{answered} / {TOTAL_Q} 문항 완료</div></>}
+          {step==="preview"&&<div style={{fontSize:12,color:"#f5b133",fontWeight:700,marginTop:4}}>✅ 28문항 완료 — 결과 확인 후 저장하세요</div>}
         </div>
         {step==="survey"&&(
           <div style={{flex:1,overflowY:"auto",padding:"12px 16px",WebkitOverflowScrolling:"touch"}}>
@@ -1268,7 +1271,7 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
                 {domain.questions.map((q,qi)=>{
                   const val=answers[di][qi];const qNum=di*4+qi+1;
                   return (
-                    <div key={qi} style={{marginBottom:12,background:"#ffffff",borderRadius:7,padding:"10px 12px"}}>
+                    <div key={qi} style={{marginBottom:12,background:"rgba(255,255,255,0.55)",borderRadius:7,padding:"10px 12px"}}>
                       <div style={{fontSize:12,color:"#5b6b82",marginBottom:8,lineHeight:1.55}}><span style={{color:"#6b7a90",fontWeight:700}}>{qNum}. </span>{q}</div>
                       <div style={{display:"flex",gap:4,marginBottom:4}}>
                         {SCALE.map(s=><button key={s} onClick={()=>setAnswer(di,qi,s)} style={{flex:1,padding:"8px 2px",background:val===s?"#b7791f":"#ffffff",border:val===s?"1px solid #b7791f":"1px solid #cfd6e2",color:val===s?"#ffffff":"#5b6b82",borderRadius:5,fontSize:14,fontWeight:700,fontFamily:"'Barlow Condensed',sans-serif",cursor:"pointer"}} title={SCALE_LABELS[s]}>{s}</button>)}
@@ -1288,7 +1291,7 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
             {MENTAL_SURVEY.map((domain,di)=>{
               const avg=domainAvgs[di];const attrLabel=attrLabelOf(domain.attrKey);const attrScore=avg!==null?toAttrScale(avg):null;
               return (
-                <div key={di} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"#ffffff",border:"1px solid #e6e2db",borderRadius:7,marginBottom:7}}>
+                <div key={di} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"rgba(255,255,255,0.6)",border:"1px solid #e6e2db",borderRadius:7,marginBottom:7}}>
                   <div style={{flex:1}}>
                     <div style={{fontSize:12,fontWeight:700,color:"#14223b",marginBottom:2}}>{domain.label}</div>
                     <div style={{fontSize:10,color:"#6b7a90"}}>→ {attrLabel}</div>
