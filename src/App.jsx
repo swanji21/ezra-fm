@@ -1903,14 +1903,17 @@ export default function App(){
   const NAV=["선수","팀 관리","베스트 11","경기 일정"];
   const DTABS=["개요","능력치","포지션 적합도","성장 추적","훈련 추천"];
 
-  const cardStyle = {background:"#ffffff",border:"1px solid #e6e2db",borderRadius:8,padding:"12px 15px"};
+  // 반투명(글래스) 카드 — 배경 엠블럼이 은은하게 비치도록
+  const GLASS = "rgba(255,255,255,0.58)";
+  const GLASS_FX = {backdropFilter:"blur(8px) saturate(1.15)",WebkitBackdropFilter:"blur(8px) saturate(1.15)"};
+  const cardStyle = {background:GLASS,...GLASS_FX,border:"1px solid rgba(22,66,138,0.13)",borderRadius:12,padding:"12px 15px",boxShadow:"0 1px 2px rgba(20,34,59,0.04), 0 6px 18px rgba(22,66,138,0.06)"};
 
   function renderPlayerRow(p){
     const v=ovr(p.attrs), isSel=sel?.id===p.id;
     const tc=p.tid?teamMap[p.tid]?.color:"#16428a";
     return (
       <div key={p.id} onClick={()=>{setSel(p);setEditing(false);setEditD(null);setDtab("개요");}}
-        style={{background:isSel?"#e6e2db":"#ffffff",border:isSel?`1px solid ${tc}`:"1px solid #e6e2db",borderLeft:isSel?`3px solid ${tc}`:"3px solid transparent",borderRadius:6,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:10,marginBottom:5,transition:"all 0.15s"}}>
+        style={{background:isSel?"rgba(255,255,255,0.88)":"rgba(255,255,255,0.5)",boxShadow:isSel?"0 4px 14px rgba(22,66,138,0.12)":"none",border:isSel?`1px solid ${tc}55`:"1px solid rgba(22,66,138,0.08)",borderLeft:isSel?`3px solid ${tc}`:"3px solid transparent",borderRadius:9,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:10,marginBottom:5,transition:"all 0.15s"}}>
         <Avatar photo={p.photo} name={p.name} size={36} ovrVal={v} color={getColor(v)} mode={cardMode} number={p.number} pos={p.pos} />
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:13,color:"#14223b",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
@@ -1922,7 +1925,7 @@ export default function App(){
   }
 
   return (
-    <div className="app-shell" style={{position:"relative",isolation:"isolate",background:"#f6f5f2",fontFamily:"'Barlow Condensed',sans-serif",color:"#14223b",display:"flex",flexDirection:"column"}}>
+    <div className="app-shell" style={{position:"relative",isolation:"isolate",background:"linear-gradient(165deg,#e9eef7 0%,#f3f4f7 45%,#f6f2e8 100%)",fontFamily:"'Barlow Condensed',sans-serif",color:"#14223b",display:"flex",flexDirection:"column"}}>
       <div aria-hidden="true" style={{position:"fixed",inset:0,zIndex:-1,pointerEvents:"none",backgroundImage:"url(/crest.png)",backgroundRepeat:"no-repeat",backgroundPosition:"center 58%",backgroundSize:"min(72vmin,640px)",opacity:0.07}} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Oswald:wght@400;700&display=swap');
@@ -2030,7 +2033,7 @@ export default function App(){
             ☰ 선수 목록 {sidebarOpen?"숨기기":`보기 (${players.length})`}
           </button>
           {/* sidebar */}
-          <div className={`player-sidebar${sidebarOpen?"":" collapsed"}`} style={{width:232,background:"#eef0f4",borderRight:"1px solid #e6e2db",display:"flex",flexDirection:"column",flexShrink:0}}>
+          <div className={`player-sidebar${sidebarOpen?"":" collapsed"}`} style={{width:232,background:"rgba(233,238,247,0.55)",backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",borderRight:"1px solid rgba(22,66,138,0.12)",display:"flex",flexDirection:"column",flexShrink:0}}>
             <div style={{padding:"9px 10px",borderBottom:"1px solid #e6e2db",display:"flex",flexDirection:"column",gap:5}}>
               <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="검색…" style={{...INPUT,fontSize:11,padding:"5px 9px"}} />
               <select value={fTeam} onChange={e=>setFTeam(e.target.value)} style={{...INPUT,fontSize:11,padding:"4px 8px"}}>
@@ -2157,7 +2160,7 @@ export default function App(){
                       : <div style={{fontFamily:"'Oswald',sans-serif",fontSize:20,fontWeight:700,letterSpacing:1,marginBottom:5}}>{display.name}</div>
                     }
                     <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
-                      <div style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                      <div style={{background:"rgba(255,255,255,0.7)",border:"1px solid rgba(22,66,138,0.08)",borderRadius:6,padding:"3px 8px"}}>
                         <span style={{fontSize:9,color:"#6b7a90"}}>포지션 </span>
                         {editing
                           ? <select value={editD.pos} onChange={e=>setEditD(d=>({...d,pos:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700}}>
@@ -2167,7 +2170,7 @@ export default function App(){
                         }
                       </div>
                       {[{k:"number",l:"등번호",unit:""},{k:"age",l:"나이",unit:""},{k:"club",l:"구단",unit:""},{k:"heightCm",l:"키",unit:"cm"},{k:"weightKg",l:"몸무게",unit:"kg"},{k:"size",l:"사이즈",unit:""}].map(({k,l,unit})=>(
-                        <div key={k} style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                        <div key={k} style={{background:"rgba(255,255,255,0.7)",border:"1px solid rgba(22,66,138,0.08)",borderRadius:6,padding:"3px 8px"}}>
                           <span style={{fontSize:9,color:"#6b7a90"}}>{l} </span>
                           {editing
                             ? <input type={k==="club"||k==="size"?"text":"number"} value={editD[k]} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,width:70,outline:"none"}} />
@@ -2177,7 +2180,7 @@ export default function App(){
                       ))}
                       {/* 성별 / 수준(취미·전문) — 비교 기준 */}
                       {[{k:"gender",l:"성별",opts:["","남","여"]},{k:"level",l:"수준",opts:["","취미","전문"]}].map(({k,l,opts})=>(
-                        <div key={k} style={{background:"#ffffff",borderRadius:4,padding:"3px 8px"}}>
+                        <div key={k} style={{background:"rgba(255,255,255,0.7)",border:"1px solid rgba(22,66,138,0.08)",borderRadius:6,padding:"3px 8px"}}>
                           <span style={{fontSize:9,color:"#6b7a90"}}>{l} </span>
                           {editing
                             ? <select value={editD[k]||""} onChange={e=>setEditD(d=>({...d,[k]:e.target.value}))} style={{background:"transparent",border:"none",color:"#1b50a8",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,outline:"none"}}>
@@ -2209,9 +2212,9 @@ export default function App(){
                 </div>
 
                 {/* tabs */}
-                <div style={{display:"flex",gap:3,marginBottom:12}}>
+                <div style={{display:"flex",gap:4,marginBottom:12,overflowX:"auto",WebkitOverflowScrolling:"touch"}}>
                   {DTABS.map(t=>(
-                    <button key={t} onClick={()=>setDtab(t)} style={{background:dtab===t?"#16428a":"#ffffff",border:dtab===t?"1px solid #2a66c9":"1px solid #e6e2db",color:dtab===t?"#fff":"#5b6b82",borderRadius:5,padding:"5px 13px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{t}</button>
+                    <button key={t} onClick={()=>setDtab(t)} style={{flexShrink:0,whiteSpace:"nowrap",background:dtab===t?"#16428a":"rgba(255,255,255,0.6)",border:dtab===t?"1px solid #16428a":"1px solid rgba(22,66,138,0.14)",boxShadow:dtab===t?"0 3px 10px rgba(22,66,138,0.25)":"none",color:dtab===t?"#fff":"#3d4f6b",borderRadius:8,padding:"6px 14px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>{t}</button>
                   ))}
                 </div>
 
@@ -2266,21 +2269,22 @@ export default function App(){
                         const gAvg=cmpAvg.avgGroup[g.id]; const gm=cmpMark(avg,gAvg);
                         const gc = groupColorAt(gi);
                         return (
-                          <div key={g.id} style={{...cardStyle,flex:"1 1 220px",minWidth:200}}>
-                            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:7,paddingBottom:5,borderBottom:`1px solid ${gc}44`}}>
-                              <span style={{fontSize:12,fontWeight:700,color:gc,letterSpacing:1,borderLeft:`3px solid ${gc}`,paddingLeft:5}}>{g.name}</span>
+                          <div key={g.id} style={{...cardStyle,flex:"1 1 220px",minWidth:200,padding:0,overflow:"hidden",borderTop:`3px solid ${gc}`}}>
+                            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"9px 14px 8px",background:`linear-gradient(90deg,${gc}1f,${gc}08)`,borderBottom:`1px solid ${gc}33`}}>
+                              <span style={{fontSize:13,fontWeight:700,color:gc,letterSpacing:1}}>{g.name}</span>
                               <span style={{display:"flex",alignItems:"baseline",gap:5}}>
                                 <span style={{fontSize:9,color:"#6b7a90"}}>Ø{gAvg}</span>
                                 <span style={{fontSize:15,fontWeight:900,color:gc,fontFamily:"'Oswald',sans-serif"}}>{avg}</span>
                                 <span style={{fontSize:10,color:gm.col}}>{gm.arrow}</span>
                               </span>
                             </div>
-                            {atrs.map(ab=>{
+                            <div style={{padding:"4px 8px 8px"}}>
+                            {atrs.map((ab,ai)=>{
                               const raw=display.attrs[ab.key]; const sc=abScore(ab,raw);
                               const aRaw=cmpAvg.avgRaw[ab.key]; const aSc=cmpAvg.avgScore[ab.key]; const m=cmpMark(sc,aSc);
                               return (
-                                <div key={ab.key} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0"}}>
-                                  <span style={{flex:1,minWidth:0,fontSize:12,color:"#5b6b82",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
+                                <div key={ab.key} style={{display:"flex",alignItems:"center",gap:6,padding:"5px 6px",borderRadius:6,background:ai%2?"transparent":"rgba(22,66,138,0.035)"}}>
+                                  <span style={{flex:1,minWidth:0,textAlign:"left",fontSize:12.5,color:"#2b3a52",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}} title={ab.label}>
                                     {ab.label}{ab.unit?<span style={{color:"#6b7a90",fontSize:10}}> ({ab.unit})</span>:null}{ab.direction==="low"?<span style={{color:"#e8711c",fontSize:9}} title="낮을수록 좋음"> ↓</span>:null}
                                   </span>
                                   <span style={{fontSize:10,color:"#6b7a90",minWidth:34,textAlign:"right",flexShrink:0}} title="비교 대상 평균">Ø{fmtAvg(ab,aRaw)}</span>
@@ -2289,6 +2293,7 @@ export default function App(){
                                 </div>
                               );
                             })}
+                            </div>
                           </div>
                         );
                       })}
@@ -2313,8 +2318,9 @@ export default function App(){
                       })}
                       <button onClick={()=>setAttrMgrOpen(true)} title="능력치 항목 관리" style={{marginLeft:"auto",background:"transparent",border:"1px solid #e6e2db",color:"#5b6b82",borderRadius:5,padding:"4px 10px",fontFamily:"'Barlow Condensed',sans-serif",fontSize:12,fontWeight:700,cursor:"pointer"}}>⚙ 능력치 관리</button>
                     </div>
-                    <div style={cardStyle}>
-                      <div style={{fontSize:10,color:curGrpColor,fontWeight:700,letterSpacing:2,marginBottom:9,borderLeft:`3px solid ${curGrpColor}`,paddingLeft:6}}>{curGroup?.name||""}</div>
+                    <div style={{...cardStyle,padding:0,overflow:"hidden",borderTop:`3px solid ${curGrpColor}`}}>
+                      <div style={{textAlign:"left",fontSize:13,color:curGrpColor,fontWeight:700,letterSpacing:1,padding:"9px 15px 8px",background:`linear-gradient(90deg,${curGrpColor}1f,${curGrpColor}08)`,borderBottom:`1px solid ${curGrpColor}33`,marginBottom:6}}>{curGroup?.name||""}</div>
+                      <div style={{padding:"2px 12px 10px"}}>
                       {curAbs.length===0 && <div style={{fontSize:12,color:"#6b7a90"}}>이 그룹에 능력치가 없습니다. ⚙ 능력치 관리에서 추가하세요.</div>}
                       {curAbs.map(ab=>{
                         const val = editing ? editD.attrs[ab.key] : display.attrs[ab.key];
@@ -2324,17 +2330,18 @@ export default function App(){
                         ) : (
                           <div key={ab.key} onClick={()=>setQuickInput({ab, color:curGrpColor})}
                             style={{display:"flex",alignItems:"center",gap:8,marginBottom:5,cursor:"pointer",borderRadius:6,padding:"3px 4px",transition:"background 0.15s"}}
-                            onMouseEnter={e=>e.currentTarget.style.background="#ffffff"}
+                            onMouseEnter={e=>e.currentTarget.style.background="rgba(22,66,138,0.05)"}
                             onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-                            <span style={{width:92,fontSize:11,color:"#6b7a90",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{ab.label}</span>
-                            <div style={{flex:1,height:8,background:"#ffffff",borderRadius:4,overflow:"hidden"}}>
-                              <div style={{width:`${sc??0}%`,height:"100%",background:curGrpColor,borderRadius:4}} />
+                            <span style={{width:92,textAlign:"left",fontSize:12,color:"#2b3a52",fontFamily:"'Barlow Condensed',sans-serif",flexShrink:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{ab.label}</span>
+                            <div style={{flex:1,height:8,background:"rgba(22,66,138,0.08)",borderRadius:4,overflow:"hidden"}}>
+                              <div style={{width:`${sc??0}%`,height:"100%",background:`linear-gradient(90deg,${curGrpColor}cc,${curGrpColor})`,borderRadius:4}} />
                             </div>
                             <span style={{minWidth:36,textAlign:"right",fontSize:13,fontWeight:700,color:curGrpColor,fontFamily:"'Barlow Condensed',sans-serif"}}>{val!=null&&val!==""?val:"-"}</span>
                             <span style={{fontSize:10,color:"#5b6b82",flexShrink:0}}>✏</span>
                           </div>
                         );
                       })}
+                      </div>
                     </div>
                   </div>
                   );
