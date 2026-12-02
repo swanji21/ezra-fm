@@ -1175,13 +1175,13 @@ function inferLineupTeam(lineup, players, teamMap, teamFilter){
 
 // ---------- 멘탈 설문 (정신력 자가 평가) ----------
 const MENTAL_SURVEY = [
-  {label:"자신감",attrKey:"leadership",questions:["나는 어려운 상대와 경기할 때도 잘할 수 있다고 믿는다","실수를 한 뒤에도 다음 플레이에 자신 있게 도전한다","중요한 순간(승부차기, 결정적 기회)에 내가 해결할 수 있다고 생각한다","내 강점이 무엇인지 잘 알고 경기에서 활용한다"]},
-  {label:"집중력",attrKey:"workRate",questions:["경기 중 관중이나 주변 소리에 흔들리지 않고 집중한다","경기 끝까지 긴장을 늦추지 않고 플레이한다","지고 있어도 다음 플레이에 빠르게 집중을 되찾는다","훈련할 때도 딴생각 없이 과제에 몰입한다"]},
-  {label:"투지·승부욕",attrKey:"aggression",questions:["지고 있어도 끝까지 포기하지 않고 뛴다","몸싸움이나 경합 상황을 피하지 않는다","이기고 싶은 마음이 강하다","힘든 훈련도 끝까지 해내려고 노력한다"]},
-  {label:"감정 조절",attrKey:"composure",questions:["심판 판정이 불리해도 흥분하지 않고 경기에 집중한다","실수를 했을 때 화를 내기보다 빨리 회복한다","긴장되는 경기에서도 몸이 굳지 않고 평소처럼 움직인다","동료의 실수에도 짜증 내지 않고 격려한다"]},
-  {label:"팀워크·소통",attrKey:"teamwork",questions:["경기 중 동료에게 적극적으로 말을 걸고 신호를 준다","내 개인 기록보다 팀의 승리를 더 중요하게 생각한다","동료가 어려워할 때 먼저 도와주려 한다","감독·코치의 지시를 잘 이해하고 따르려 한다"]},
-  {label:"회복탄력성",attrKey:"vision",questions:["경기에서 진 뒤에도 다음 경기를 위해 마음을 다잡는다","부진할 때도 훈련을 더 열심히 하려고 한다","비판이나 지적을 들어도 발전의 기회로 받아들인다","부상이나 슬럼프를 겪어도 다시 회복할 수 있다고 믿는다"]},
-  {label:"경기 지능·판단력",attrKey:"decisions",questions:["경기 상황을 빠르게 읽고 다음 플레이를 예측한다","패스할지 드리블할지 순간적으로 잘 판단한다","상대의 약점을 파악해 공략하려 한다","경기 흐름에 따라 내 역할을 스스로 조절한다"]},
+  {label:"자신감",attrKey:"leadership",questions:["어려운 상대나 낯선 일 앞에서도 나는 해낼 수 있다고 믿는다","실수나 실패를 한 뒤에도 다시 자신 있게 도전한다","중요한 순간(경기·시험·발표 등)에 내가 해결할 수 있다고 생각한다","나의 강점을 알고 경기와 생활에서 그것을 활용한다"]},
+  {label:"집중력",attrKey:"workRate",questions:["주변 소리나 휴대폰 같은 방해에 흔들리지 않고 집중한다","경기든 공부·일이든 끝날 때까지 집중을 유지한다","일이 잘 풀리지 않아도 다시 지금 할 일에 마음을 모은다","훈련이나 해야 할 일을 할 때 딴생각 없이 몰입한다"]},
+  {label:"투지·승부욕",attrKey:"aggression",questions:["불리한 상황에서도 끝까지 포기하지 않는다","부딪혀야 하는 어려운 상황을 피하지 않고 맞선다","더 잘하고 싶고 목표를 이루고 싶은 마음이 강하다","힘든 훈련이나 과제도 끝까지 해내려고 노력한다"]},
+  {label:"감정 조절",attrKey:"composure",questions:["억울하거나 불공평하다고 느껴도 흥분하지 않고 할 일에 집중한다","실수했을 때 화내기보다 빨리 마음을 추스른다","긴장되는 순간에도 몸과 마음이 굳지 않고 평소처럼 행동한다","다른 사람의 실수에도 짜증 내지 않고 격려한다"]},
+  {label:"팀워크·소통",attrKey:"teamwork",questions:["팀이나 가족·친구에게 내 생각을 먼저 표현하고 소통한다","나 혼자 돋보이기보다 함께 잘되는 것을 더 중요하게 생각한다","주변 사람이 어려워할 때 먼저 도와주려 한다","코치나 주변 사람의 조언을 귀 기울여 듣고 실천하려 한다"]},
+  {label:"회복탄력성",attrKey:"vision",questions:["경기에서 지거나 일이 실패해도 다음을 위해 마음을 다잡는다","잘 풀리지 않는 시기에도 더 성실하게 노력하려 한다","비판이나 지적을 들어도 성장의 기회로 받아들인다","부상·슬럼프·힘든 일을 겪어도 다시 일어설 수 있다고 믿는다"]},
+  {label:"경기 지능·판단력",attrKey:"decisions",questions:["상황을 빠르게 파악하고 다음에 일어날 일을 예측한다","선택의 순간에 상황에 맞는 결정을 내린다","문제가 생기면 원인을 찾아 해결 방법을 생각한다","상황이 바뀌면 내 역할과 행동을 스스로 조절한다"]},
 ];
 
 function QuickInputModal({ab, color, initVal, onSave, onClose}){
@@ -1253,6 +1253,7 @@ function MentalSurveyModal({player,abilities,onSave,onClose}){
               <div style={{fontFamily:"'Oswald',sans-serif",fontSize:10,fontWeight:600,color:"#f5b133",letterSpacing:2}}>EZRA FM · MENTAL SURVEY</div>
               <div style={{fontFamily:"'Oswald',sans-serif",fontSize:16,fontWeight:700,color:"#ffffff",letterSpacing:0.5}}>멘탈 설문 측정</div>
               <div style={{fontSize:11,color:"#dce6f7",marginTop:2}}>{player?.name} · 정신력 자가 평가 (28문항)</div>
+              <div style={{fontSize:10,color:"#f5b133",marginTop:2}}>축구할 때와 생활(학교·일·가정)의 내 모습을 함께 떠올리며 답해 주세요</div>
             </div>
             <button onClick={onClose} style={{background:"transparent",border:"none",color:"#dce6f7",fontSize:20,cursor:"pointer",lineHeight:1,padding:"4px 6px"}}>✕</button>
           </div>
