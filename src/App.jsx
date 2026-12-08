@@ -3356,11 +3356,13 @@ export default function App(){
                   ))}
                 </div>
 
-                {/* 훈련별 측정값 & 매핑 — 카드형 (모바일 대응) */}
+                {/* 훈련별 카드 */}
                 <div style={{display:"flex", flexDirection:"column", gap:8, marginBottom:12}}>
                   {trainData.map(t => {
                     const canOne = t.score != null && !!mtMap[t.label];
                     const scoreColor = t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060";
+                    // 이 훈련명이 현재 어느 그룹 카탈로그에 있는지 찾기
+                    const inGroup = groups.find(g => (trainCatalog[g.id]||[]).includes(t.label));
                     return (
                       <div key={t.label} style={{background:"rgba(7,21,38,0.6)", border:"1px solid #1d4a86", borderRadius:8, padding:"10px 12px"}}>
                         {/* 훈련명 + 측정값 + 점수 */}
@@ -3374,11 +3376,40 @@ export default function App(){
                               <span style={{fontSize:16, fontWeight:900, color:scoreColor, minWidth:28, textAlign:"right"}}>{t.score}</span>}
                           </div>
                         </div>
-                        {/* 능력치 드롭다운 + 적용 버튼 */}
+
+                        {/* ① 훈련 카탈로그에 이름 추가 */}
+                        <div style={{display:"flex", gap:6, alignItems:"center", marginBottom:6}}>
+                          <span style={{fontSize:11, color:"#5b8ab0", flexShrink:0}}>훈련 카탈로그:</span>
+                          {inGroup ? (
+                            <>
+                              <span style={{fontSize:11, color:"#6fe0a8", flex:1}}>{inGroup.name} 그룹에 있음</span>
+                              <button onClick={()=>{
+                                setTrainCatalog(prev => ({...prev, [inGroup.id]: (prev[inGroup.id]||[]).filter(n=>n!==t.label)}));
+                                setMtMsg(`🗑 "${t.label}" 카탈로그에서 삭제됨`);
+                              }} style={{flexShrink:0, background:"rgba(140,30,30,0.3)", border:"1px solid #8a2a2a", color:"#f07070", borderRadius:4, padding:"3px 10px", fontSize:11, cursor:"pointer"}}>삭제</button>
+                            </>
+                          ) : (
+                            <>
+                              <select id={`cat-sel-${t.label}`} defaultValue={groups[0]?.id||""}
+                                style={{flex:1, background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"3px 6px", fontSize:11}}>
+                                {groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
+                              </select>
+                              <button onClick={()=>{
+                                const sel = document.getElementById(`cat-sel-${t.label}`);
+                                const gid = sel?.value || groups[0]?.id;
+                                if(!gid) return;
+                                setTrainCatalog(prev => ({...prev, [gid]: [...new Set([...(prev[gid]||[]), t.label])]}));
+                                setMtMsg(`✅ "${t.label}" → ${groups.find(g=>g.id===gid)?.name} 카탈로그에 추가됨`);
+                              }} style={{flexShrink:0, background:"rgba(20,60,100,0.5)", border:"1px solid #2a66c9", color:"#a0d8ff", borderRadius:4, padding:"3px 10px", fontSize:11, fontWeight:700, cursor:"pointer"}}>+ 추가</button>
+                            </>
+                          )}
+                        </div>
+
+                        {/* ② 능력치 점수 반영 */}
                         <div style={{display:"flex", gap:8, alignItems:"center"}}>
                           <select value={mtMap[t.label]||""} onChange={e=>setMtMap(m=>({...m,[t.label]:e.target.value}))}
                             style={{flex:1, background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"5px 8px", fontSize:12}}>
-                            <option value="">— 적용 안함 —</option>
+                            <option value="">— 능력치 적용 안함 —</option>
                             {abilityOptions.map(ab => <option key={ab.key} value={ab.key}>{ab.label}</option>)}
                           </select>
                           <button disabled={!canOne} onClick={()=>applyOne(t)}
