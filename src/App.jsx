@@ -63,13 +63,19 @@ const DEFAULT_RADAR = [
 const DEFAULT_SCHEMA = { groups: DEFAULT_GROUPS, abilities: DEFAULT_ABILITIES, radar: DEFAULT_RADAR };
 const ALL_ATTR_KEYS = DEFAULT_ABILITIES.map(a => a.key);
 
-// 모션탭 훈련 종류 정의 (고정, 모션탭 앱 기준)
-const MT_TYPES = [
-  { label:"수비 반응훈련",         col:"반응시간(평균)", unit:"초", dir:"low",  formula: v => Math.max(0,Math.min(100,Math.round((4.5-v)/3.0*100))) },
-  { label:"지그재그 드리블",        col:"반응시간(평균)", unit:"초", dir:"low",  formula: v => Math.max(0,Math.min(100,Math.round((10-v)/8.0*100))) },
-  { label:"10m 왕복 스프린트",      col:"반응시간(평균)", unit:"초", dir:"low",  formula: v => Math.max(0,Math.min(100,Math.round((5.0-v)/3.5*100))) },
-  { label:"4면 반응 패스 턴 훈련",  col:"운동 터치수",    unit:"회", dir:"high", formula: v => Math.max(0,Math.min(100,Math.round((v-20)/40*100))) },
+// 모션탭 훈련 종류 기본값 (직렬화 가능 — formula 대신 minVal/maxVal 사용)
+// dir="low": score = (maxVal-v)/(maxVal-minVal)*100, dir="high": (v-minVal)/(maxVal-minVal)*100
+const DEFAULT_MT_TYPES = [
+  { label:"수비 반응훈련",         col:"반응시간(평균)", unit:"초", dir:"low",  minVal:1.5, maxVal:4.5 },
+  { label:"지그재그 드리블",        col:"반응시간(평균)", unit:"초", dir:"low",  minVal:2.0, maxVal:10.0 },
+  { label:"10m 왕복 스프린트",      col:"반응시간(평균)", unit:"초", dir:"low",  minVal:1.5, maxVal:5.0 },
+  { label:"4면 반응 패스 턴 훈련",  col:"운동 터치수",    unit:"회", dir:"high", minVal:20,  maxVal:60 },
 ];
+function mtScore(mt, v){
+  if(mt.maxVal === mt.minVal) return 50;
+  if(mt.dir === "low") return Math.max(0,Math.min(100,Math.round((mt.maxVal-v)/(mt.maxVal-mt.minVal)*100)));
+  return Math.max(0,Math.min(100,Math.round((v-mt.minVal)/(mt.maxVal-mt.minVal)*100)));
+}
 const DEFAULT_MT_MAP = {
   "수비 반응훈련":           "decisions",
   "지그재그 드리블":          "agility",
@@ -1383,8 +1389,15 @@ export default function App(){
   const [mtFile, setMtFile] = useState(null);
   const [mtRows, setMtRows] = useState(null);
   const [mtAgg, setMtAgg] = useState("best");
+  const [mtTypes, setMtTypes] = useState(() => { try { const s=localStorage.getItem("ezra_mt_types"); return s?JSON.parse(s):DEFAULT_MT_TYPES; } catch{ return DEFAULT_MT_TYPES; } });
   const [mtMap, setMtMap] = useState({...DEFAULT_MT_MAP});
   const [mtMsg, setMtMsg] = useState("");
+  const [mtEditOpen, setMtEditOpen] = useState(false); // 훈련 항목 편집 UI
+  const [mtNewLabel, setMtNewLabel] = useState("");
+  const [mtNewCol, setMtNewCol] = useState("반응시간(평균)");
+  const [mtNewDir, setMtNewDir] = useState("low");
+  const [mtNewMin, setMtNewMin] = useState("");
+  const [mtNewMax, setMtNewMax] = useState("");
   const [radarEditOpen, setRadarEditOpen] = useState(false); // 선수별 레이더 편집 모달
   const [mentalSurveyPlayer, setMentalSurveyPlayer] = useState(null); // 멘탈 설문 대상 선수
   const [radarGroup, setRadarGroup] = useState(null); // 그룹 레이더 드릴다운 대상(그룹 id) / null=오버뷰
@@ -1511,6 +1524,10 @@ export default function App(){
     if(user) return;
     localStorage.setItem("ezra-training-catalog", JSON.stringify(trainCatalog));
   }, [trainCatalog, user]);
+
+  useEffect(() => {
+    localStorage.setItem("ezra_mt_types", JSON.stringify(mtTypes));
+  }, [mtTypes]);
 
   // 로그인 상태: 변경될 때마다 자동으로 Firebase에 저장하고, 이 기기의 동기화 시각도 갱신
   useEffect(() => {
@@ -3208,32 +3225,21 @@ export default function App(){
           reader.readAsArrayBuffer(file);
         }
 
-        // 훈련별 측정값 집계
-        function aggregate(trainLabel, colKey){
+        function aggregate(trainLabel, colKey, dir){
           if(!mtRows) return null;
           const vals = mtRows
             .filter(r => String(r["게임시컨텐츠"]||"").includes(trainLabel))
             .map(r => Number(r[colKey]))
             .filter(v => !isNaN(v) && v > 0);
           if(!vals.length) return null;
-          if(mtAgg === "best"){
-            const mt = MT_TYPES.find(t => t.label === trainLabel);
-            return mt?.dir === "low" ? Math.min(...vals) : Math.max(...vals);
-          }
+          if(mtAgg === "best") return dir === "low" ? Math.min(...vals) : Math.max(...vals);
           if(mtAgg === "last") return vals[vals.length-1];
           return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length * 100)/100;
         }
 
-        // 집계된 값 → 0-100 점수
-        function toScore(trainLabel, val){
-          const mt = MT_TYPES.find(t => t.label === trainLabel);
-          if(!mt || val == null) return null;
-          return mt.formula(val);
-        }
-
-        const trainData = MT_TYPES.map(mt => {
-          const raw = aggregate(mt.label, mt.col);
-          const score = raw != null ? toScore(mt.label, raw) : null;
+        const trainData = mtTypes.map(mt => {
+          const raw = aggregate(mt.label, mt.col, mt.dir);
+          const score = raw != null ? mtScore(mt, raw) : null;
           return { ...mt, raw, score };
         });
 
@@ -3249,9 +3255,22 @@ export default function App(){
           setMtMsg(`✅ ${display.name}의 능력치가 업데이트 되었습니다.`);
         }
 
+        function addMtType(){
+          const label = mtNewLabel.trim();
+          if(!label){ return; }
+          const minV = Number(mtNewMin), maxV = Number(mtNewMax);
+          if(isNaN(minV)||isNaN(maxV)||minV===maxV){ setMtMsg("100점/0점 기준값을 올바르게 입력하세요."); return; }
+          const unit = mtNewCol === "운동 터치수" ? "회" : "초";
+          const newItem = { label, col:mtNewCol, unit, dir:mtNewDir, minVal: mtNewDir==="low"?maxV:minV, maxVal: mtNewDir==="low"?minV:maxV };
+          setMtTypes(prev => [...prev, newItem]);
+          setMtMap(m => ({...m, [label]: ""}));
+          setMtNewLabel(""); setMtNewMin(""); setMtNewMax(""); setMtMsg("");
+        }
+
         const abilityOptions = abilities.map(ab => ({ key: ab.key, label: ab.label }));
         const ovl = { position:"fixed", inset:0, background:"rgba(5,13,28,0.88)", zIndex:2100, display:"flex", alignItems:"center", justifyContent:"center" };
-        const box = { background:"#0c1f38", border:"1px solid #1d4a86", borderRadius:10, padding:24, maxWidth:580, width:"95vw", maxHeight:"90vh", overflowY:"auto", fontFamily:"'Barlow Condensed',sans-serif", color:"#e6f1ff" };
+        const box = { background:"#0c1f38", border:"1px solid #1d4a86", borderRadius:10, padding:24, maxWidth:600, width:"95vw", maxHeight:"92vh", overflowY:"auto", fontFamily:"'Barlow Condensed',sans-serif", color:"#e6f1ff" };
+        const inp = { background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"4px 8px", fontSize:12, outline:"none" };
 
         return (
           <div style={ovl} onClick={()=>setMotionTabOpen(false)}>
@@ -3265,7 +3284,7 @@ export default function App(){
               </div>
 
               {/* 파일 선택 */}
-              <label style={{display:"block", border:"2px dashed #1d4a86", borderRadius:8, padding:"16px", textAlign:"center", cursor:"pointer", marginBottom:16, background:"rgba(29,74,134,0.1)"}}>
+              <label style={{display:"block", border:"2px dashed #1d4a86", borderRadius:8, padding:"12px", textAlign:"center", cursor:"pointer", marginBottom:16, background:"rgba(29,74,134,0.1)"}}>
                 <input type="file" accept=".xlsx,.numbers,.csv" style={{display:"none"}} onChange={e=>{
                   const f = e.target.files[0]; if(!f) return;
                   setMtFile(f); setMtRows(null); setMtMsg(""); parseMtFile(f);
@@ -3273,9 +3292,54 @@ export default function App(){
                 {mtFile ? <span style={{color:"#6fe0a8", fontWeight:700}}>{mtFile.name}</span> : <span style={{color:"#5b8ab0"}}>📂 파일을 클릭하여 선택</span>}
               </label>
 
+              {/* ── 훈련 항목 관리 ── */}
+              <div style={{border:"1px solid #1d4a86", borderRadius:8, marginBottom:16, overflow:"hidden"}}>
+                <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", padding:"8px 12px", background:"rgba(29,74,134,0.2)", cursor:"pointer"}}
+                  onClick={()=>setMtEditOpen(o=>!o)}>
+                  <span style={{fontSize:13, fontWeight:700, color:"#a0d8ff"}}>⚙ 훈련 항목 관리</span>
+                  <span style={{color:"#5b8ab0", fontSize:12}}>{mtEditOpen ? "▲ 접기" : "▼ 펼치기"}</span>
+                </div>
+                {mtEditOpen && (
+                  <div style={{padding:"10px 12px"}}>
+                    {/* 기존 항목 목록 */}
+                    {mtTypes.map((mt, i) => (
+                      <div key={mt.label+i} style={{display:"flex", alignItems:"center", gap:8, marginBottom:6, fontSize:12}}>
+                        <span style={{flex:1, color:"#e6f1ff"}}>{mt.label}</span>
+                        <span style={{color:"#5b8ab0", fontSize:11}}>{mt.col === "운동 터치수" ? "터치수" : "반응시간"} · {mt.dir==="low"?"낮을수록↓":"높을수록↑"} · {mt.dir==="low"?mt.maxVal:mt.minVal}→{mt.dir==="low"?mt.minVal:mt.maxVal}{mt.unit}</span>
+                        <button onClick={()=>{
+                          setMtTypes(prev => prev.filter((_,j)=>j!==i));
+                          setMtMap(m => { const n={...m}; delete n[mt.label]; return n; });
+                        }} style={{background:"rgba(180,40,40,0.2)", border:"1px solid #8a2a2a", color:"#f07070", borderRadius:4, padding:"2px 8px", fontSize:11, cursor:"pointer"}}>✕</button>
+                      </div>
+                    ))}
+                    {/* 새 항목 추가 폼 */}
+                    <div style={{borderTop:"1px solid #1d4a86", marginTop:8, paddingTop:10}}>
+                      <div style={{fontSize:12, color:"#5b8ab0", marginBottom:6}}>새 훈련 항목 추가</div>
+                      <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:6}}>
+                        <input placeholder="훈련 이름 (모션탭 이름과 동일하게)" value={mtNewLabel} onChange={e=>setMtNewLabel(e.target.value)}
+                          style={{...inp, gridColumn:"1/-1"}}/>
+                        <select value={mtNewCol} onChange={e=>setMtNewCol(e.target.value)} style={inp}>
+                          <option value="반응시간(평균)">반응시간(평균) — 초</option>
+                          <option value="운동 터치수">운동 터치수 — 회</option>
+                        </select>
+                        <select value={mtNewDir} onChange={e=>setMtNewDir(e.target.value)} style={inp}>
+                          <option value="low">낮을수록 좋음 ↓</option>
+                          <option value="high">높을수록 좋음 ↑</option>
+                        </select>
+                        <input type="number" placeholder={mtNewDir==="low"?"100점 기준 (최고 기록)":"100점 기준 (최고 기록)"} value={mtNewMin} onChange={e=>setMtNewMin(e.target.value)} style={inp}/>
+                        <input type="number" placeholder="0점 기준 (최저 기록)" value={mtNewMax} onChange={e=>setMtNewMax(e.target.value)} style={inp}/>
+                      </div>
+                      <button onClick={addMtType} style={{background:"linear-gradient(135deg,#1a4a7a,#0d2d50)", border:"1px solid #2a66c9", color:"#a0d8ff", borderRadius:4, padding:"5px 12px", fontSize:12, fontWeight:700, cursor:"pointer"}}>+ 추가</button>
+                      <button onClick={()=>{ if(window.confirm("기본값으로 되돌릴까요?")){ setMtTypes(DEFAULT_MT_TYPES); setMtMap({...DEFAULT_MT_MAP}); }}}
+                        style={{marginLeft:8, background:"transparent", border:"1px solid #3a5a7a", color:"#5b8ab0", borderRadius:4, padding:"5px 12px", fontSize:12, cursor:"pointer"}}>기본값 복원</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {hasAny && <>
                 {/* 집계 방식 */}
-                <div style={{display:"flex", gap:12, marginBottom:16, alignItems:"center"}}>
+                <div style={{display:"flex", gap:12, marginBottom:12, alignItems:"center"}}>
                   <span style={{fontSize:12, color:"#7ea8cc"}}>집계 방식:</span>
                   {[["best","최고값"],["last","최근값"],["avg","평균값"]].map(([v,l]) => (
                     <label key={v} style={{fontSize:12, color: mtAgg===v ? "#6fe0a8" : "#7ea8cc", cursor:"pointer", display:"flex", gap:4, alignItems:"center"}}>
@@ -3285,7 +3349,7 @@ export default function App(){
                 </div>
 
                 {/* 훈련별 측정값 & 매핑 */}
-                <table style={{width:"100%", borderCollapse:"collapse", marginBottom:16, fontSize:12}}>
+                <table style={{width:"100%", borderCollapse:"collapse", marginBottom:12, fontSize:12}}>
                   <thead>
                     <tr style={{borderBottom:"1px solid #1d4a86", color:"#5b8ab0"}}>
                       <th style={{textAlign:"left", padding:"4px 6px"}}>훈련 종류</th>
@@ -3317,10 +3381,6 @@ export default function App(){
                     ))}
                   </tbody>
                 </table>
-
-                <div style={{fontSize:11, color:"#5b8ab0", marginBottom:12}}>
-                  * 점수는 측정값을 0–100으로 환산한 값입니다. 각 훈련의 환산 기준: 반응시간 1.5초=100점/4.5초=0점, 스프린트 1.5초=100점/5초=0점, 패스 턴 60회=100점/20회=0점
-                </div>
 
                 <button disabled={!canApply} onClick={applyToPlayer}
                   style={{width:"100%", background: canApply?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#0d2a1e", border:`1px solid ${canApply?"#2a8a56":"#1a4a2e"}`, color: canApply?"#6fe0a8":"#3a6a4a", borderRadius:6, padding:"10px", fontSize:14, fontWeight:700, cursor: canApply?"pointer":"default"}}>
