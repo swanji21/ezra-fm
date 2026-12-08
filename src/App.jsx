@@ -3246,18 +3246,32 @@ export default function App(){
         const hasAny = mtRows && mtRows.length > 0;
         const canApply = hasAny && trainData.some(t => t.score != null && mtMap[t.label]);
 
+        // 능력치 적용 시: 단위가 있는 능력치 → 원값(raw), 단위 없는(0-100 스케일) → 환산 점수
+        function resolveApply(abilKey, t){
+          // 📡 MotionTab 이름 옵션 → 라벨로 스키마 능력치 찾기
+          let ab = abilities.find(a => a.key === abilKey) || abilities.find(a => a.label === abilKey);
+          const finalKey = ab ? ab.key : abilKey;
+          const val = (ab?.unit && t.raw != null) ? t.raw : t.score;
+          return { finalKey, ab, val };
+        }
+
         function applyOne(t){
           if(t.score == null || !mtMap[t.label]) return;
+          const { finalKey, ab, val } = resolveApply(mtMap[t.label], t);
           setPlayers(prev => prev.map(p => p.id === display.id
-            ? {...p, attrs: {...(p.attrs||{}), [mtMap[t.label]]: t.score}}
+            ? {...p, attrs: {...(p.attrs||{}), [finalKey]: val}}
             : p));
-          setMtMsg(`✅ ${t.label} → ${abilities.find(a=>a.key===mtMap[t.label])?.label||mtMap[t.label]} (${t.score}점) 반영`);
+          const valStr = ab?.unit ? `${val}${ab.unit}` : `${val}점`;
+          setMtMsg(`✅ ${t.label} → ${ab?.label || finalKey} (${valStr}) 반영`);
         }
 
         function applyToPlayer(){
           const newAttrs = { ...(display.attrs || {}) };
           trainData.forEach(t => {
-            if(t.score != null && mtMap[t.label]) newAttrs[mtMap[t.label]] = t.score;
+            if(t.score != null && mtMap[t.label]){
+              const { finalKey, val } = resolveApply(mtMap[t.label], t);
+              newAttrs[finalKey] = val;
+            }
           });
           setPlayers(prev => prev.map(p => p.id === display.id ? {...p, attrs: newAttrs} : p));
           setMtMsg(`✅ ${display.name}의 능력치가 업데이트 되었습니다.`);
