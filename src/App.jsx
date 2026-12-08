@@ -3356,49 +3356,40 @@ export default function App(){
                   ))}
                 </div>
 
-                {/* 훈련별 측정값 & 매핑 */}
-                <table style={{width:"100%", borderCollapse:"collapse", marginBottom:12, fontSize:12}}>
-                  <thead>
-                    <tr style={{borderBottom:"1px solid #1d4a86", color:"#5b8ab0"}}>
-                      <th style={{textAlign:"left", padding:"4px 6px"}}>훈련 종류</th>
-                      <th style={{textAlign:"right", padding:"4px 6px"}}>측정값</th>
-                      <th style={{textAlign:"right", padding:"4px 6px"}}>점수</th>
-                      <th style={{textAlign:"left", padding:"4px 6px"}}>→ 능력치</th>
-                      <th style={{padding:"4px 6px"}}></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {trainData.map(t => {
-                      const canOne = t.score != null && !!mtMap[t.label];
-                      return (
-                        <tr key={t.label} style={{borderBottom:"1px solid #0d2d50"}}>
-                          <td style={{padding:"6px 6px", color: t.raw!=null ? "#e6f1ff" : "#3a5a7a"}}>{t.label}</td>
-                          <td style={{textAlign:"right", padding:"6px 6px", color: t.raw!=null ? "#a0d8ff" : "#3a5a7a"}}>
-                            {t.raw != null ? `${t.raw}${t.unit}` : "—"}
-                          </td>
-                          <td style={{textAlign:"right", padding:"6px 6px"}}>
-                            {t.score != null
-                              ? <span style={{color: t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060", fontWeight:700}}>{t.score}</span>
-                              : <span style={{color:"#3a5a7a"}}>—</span>}
-                          </td>
-                          <td style={{padding:"6px 6px"}}>
-                            <select value={mtMap[t.label]||""} onChange={e=>setMtMap(m=>({...m,[t.label]:e.target.value}))}
-                              style={{background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"2px 6px", fontSize:11, width:"100%"}}>
-                              <option value="">— 적용 안함 —</option>
-                              {abilityOptions.map(ab => <option key={ab.key} value={ab.key}>{ab.label}</option>)}
-                            </select>
-                          </td>
-                          <td style={{padding:"6px 4px", whiteSpace:"nowrap"}}>
-                            <button disabled={!canOne} onClick={()=>applyOne(t)}
-                              style={{background: canOne?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#071526", border:`1px solid ${canOne?"#2a8a56":"#1d3a2e"}`, color: canOne?"#6fe0a8":"#2a4a3a", borderRadius:4, padding:"3px 8px", fontSize:11, fontWeight:700, cursor: canOne?"pointer":"default", whiteSpace:"nowrap"}}>
-                              적용
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                {/* 훈련별 측정값 & 매핑 — 카드형 (모바일 대응) */}
+                <div style={{display:"flex", flexDirection:"column", gap:8, marginBottom:12}}>
+                  {trainData.map(t => {
+                    const canOne = t.score != null && !!mtMap[t.label];
+                    const scoreColor = t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060";
+                    return (
+                      <div key={t.label} style={{background:"rgba(7,21,38,0.6)", border:"1px solid #1d4a86", borderRadius:8, padding:"10px 12px"}}>
+                        {/* 훈련명 + 측정값 + 점수 */}
+                        <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8}}>
+                          <span style={{fontSize:13, fontWeight:700, color: t.raw!=null?"#e6f1ff":"#3a5a7a"}}>{t.label}</span>
+                          <div style={{display:"flex", alignItems:"center", gap:10}}>
+                            {t.raw != null
+                              ? <span style={{fontSize:12, color:"#a0d8ff"}}>{t.raw}{t.unit}</span>
+                              : <span style={{fontSize:12, color:"#3a5a7a"}}>데이터 없음</span>}
+                            {t.score != null &&
+                              <span style={{fontSize:16, fontWeight:900, color:scoreColor, minWidth:28, textAlign:"right"}}>{t.score}</span>}
+                          </div>
+                        </div>
+                        {/* 능력치 드롭다운 + 적용 버튼 */}
+                        <div style={{display:"flex", gap:8, alignItems:"center"}}>
+                          <select value={mtMap[t.label]||""} onChange={e=>setMtMap(m=>({...m,[t.label]:e.target.value}))}
+                            style={{flex:1, background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"5px 8px", fontSize:12}}>
+                            <option value="">— 적용 안함 —</option>
+                            {abilityOptions.map(ab => <option key={ab.key} value={ab.key}>{ab.label}</option>)}
+                          </select>
+                          <button disabled={!canOne} onClick={()=>applyOne(t)}
+                            style={{flexShrink:0, background: canOne?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#071526", border:`1px solid ${canOne?"#2a8a56":"#1d3a2e"}`, color: canOne?"#6fe0a8":"#2a4a3a", borderRadius:6, padding:"5px 16px", fontSize:13, fontWeight:700, cursor: canOne?"pointer":"default"}}>
+                            적용
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
 
                 <button disabled={!canApply} onClick={applyToPlayer}
                   style={{width:"100%", background: canApply?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#0d2a1e", border:`1px solid ${canApply?"#2a8a56":"#1a4a2e"}`, color: canApply?"#6fe0a8":"#3a6a4a", borderRadius:6, padding:"10px", fontSize:14, fontWeight:700, cursor: canApply?"pointer":"default"}}>
