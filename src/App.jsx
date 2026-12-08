@@ -3275,7 +3275,13 @@ export default function App(){
           setMtNewLabel(""); setMtNewMin(""); setMtNewMax(""); setMtMsg("");
         }
 
-        const abilityOptions = abilities.map(ab => ({ key: ab.key, label: ab.label }));
+        const abilityOptions = [
+          ...abilities.map(ab => ({ key: ab.key, label: ab.label })),
+          // 모션탭 훈련 이름 자체를 능력치 키로 사용 (커스텀 능력치 항목)
+          ...mtTypes
+            .filter(mt => !abilities.some(ab => ab.key === mt.label || ab.label === mt.label))
+            .map(mt => ({ key: mt.label, label: `📡 ${mt.label}` })),
+        ];
         const ovl = { position:"fixed", inset:0, background:"rgba(5,13,28,0.88)", zIndex:2100, display:"flex", alignItems:"center", justifyContent:"center" };
         const box = { background:"#0c1f38", border:"1px solid #1d4a86", borderRadius:10, padding:24, maxWidth:600, width:"95vw", maxHeight:"92vh", overflowY:"auto", fontFamily:"'Barlow Condensed',sans-serif", color:"#e6f1ff" };
         const inp = { background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"4px 8px", fontSize:12, outline:"none" };
