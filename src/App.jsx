@@ -3246,6 +3246,14 @@ export default function App(){
         const hasAny = mtRows && mtRows.length > 0;
         const canApply = hasAny && trainData.some(t => t.score != null && mtMap[t.label]);
 
+        function applyOne(t){
+          if(t.score == null || !mtMap[t.label]) return;
+          setPlayers(prev => prev.map(p => p.id === display.id
+            ? {...p, attrs: {...(p.attrs||{}), [mtMap[t.label]]: t.score}}
+            : p));
+          setMtMsg(`✅ ${t.label} → ${abilities.find(a=>a.key===mtMap[t.label])?.label||mtMap[t.label]} (${t.score}점) 반영`);
+        }
+
         function applyToPlayer(){
           const newAttrs = { ...(display.attrs || {}) };
           trainData.forEach(t => {
@@ -3356,35 +3364,45 @@ export default function App(){
                       <th style={{textAlign:"right", padding:"4px 6px"}}>측정값</th>
                       <th style={{textAlign:"right", padding:"4px 6px"}}>점수</th>
                       <th style={{textAlign:"left", padding:"4px 6px"}}>→ 능력치</th>
+                      <th style={{padding:"4px 6px"}}></th>
                     </tr>
                   </thead>
                   <tbody>
-                    {trainData.map(t => (
-                      <tr key={t.label} style={{borderBottom:"1px solid #0d2d50"}}>
-                        <td style={{padding:"6px 6px", color: t.raw!=null ? "#e6f1ff" : "#3a5a7a"}}>{t.label}</td>
-                        <td style={{textAlign:"right", padding:"6px 6px", color: t.raw!=null ? "#a0d8ff" : "#3a5a7a"}}>
-                          {t.raw != null ? `${t.raw}${t.unit}` : "—"}
-                        </td>
-                        <td style={{textAlign:"right", padding:"6px 6px"}}>
-                          {t.score != null
-                            ? <span style={{color: t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060", fontWeight:700}}>{t.score}</span>
-                            : <span style={{color:"#3a5a7a"}}>—</span>}
-                        </td>
-                        <td style={{padding:"6px 6px"}}>
-                          <select value={mtMap[t.label]||""} onChange={e=>setMtMap(m=>({...m,[t.label]:e.target.value}))}
-                            style={{background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"2px 6px", fontSize:11, width:"100%"}}>
-                            <option value="">— 적용 안함 —</option>
-                            {abilityOptions.map(ab => <option key={ab.key} value={ab.key}>{ab.label}</option>)}
-                          </select>
-                        </td>
-                      </tr>
-                    ))}
+                    {trainData.map(t => {
+                      const canOne = t.score != null && !!mtMap[t.label];
+                      return (
+                        <tr key={t.label} style={{borderBottom:"1px solid #0d2d50"}}>
+                          <td style={{padding:"6px 6px", color: t.raw!=null ? "#e6f1ff" : "#3a5a7a"}}>{t.label}</td>
+                          <td style={{textAlign:"right", padding:"6px 6px", color: t.raw!=null ? "#a0d8ff" : "#3a5a7a"}}>
+                            {t.raw != null ? `${t.raw}${t.unit}` : "—"}
+                          </td>
+                          <td style={{textAlign:"right", padding:"6px 6px"}}>
+                            {t.score != null
+                              ? <span style={{color: t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060", fontWeight:700}}>{t.score}</span>
+                              : <span style={{color:"#3a5a7a"}}>—</span>}
+                          </td>
+                          <td style={{padding:"6px 6px"}}>
+                            <select value={mtMap[t.label]||""} onChange={e=>setMtMap(m=>({...m,[t.label]:e.target.value}))}
+                              style={{background:"#071526", border:"1px solid #1d4a86", color:"#e6f1ff", borderRadius:4, padding:"2px 6px", fontSize:11, width:"100%"}}>
+                              <option value="">— 적용 안함 —</option>
+                              {abilityOptions.map(ab => <option key={ab.key} value={ab.key}>{ab.label}</option>)}
+                            </select>
+                          </td>
+                          <td style={{padding:"6px 4px", whiteSpace:"nowrap"}}>
+                            <button disabled={!canOne} onClick={()=>applyOne(t)}
+                              style={{background: canOne?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#071526", border:`1px solid ${canOne?"#2a8a56":"#1d3a2e"}`, color: canOne?"#6fe0a8":"#2a4a3a", borderRadius:4, padding:"3px 8px", fontSize:11, fontWeight:700, cursor: canOne?"pointer":"default", whiteSpace:"nowrap"}}>
+                              적용
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
 
                 <button disabled={!canApply} onClick={applyToPlayer}
                   style={{width:"100%", background: canApply?"linear-gradient(135deg,#1a5c3c,#0d3a24)":"#0d2a1e", border:`1px solid ${canApply?"#2a8a56":"#1a4a2e"}`, color: canApply?"#6fe0a8":"#3a6a4a", borderRadius:6, padding:"10px", fontSize:14, fontWeight:700, cursor: canApply?"pointer":"default"}}>
-                  {display.name}의 능력치에 반영
+                  전체 반영
                 </button>
               </>}
 
