@@ -3381,8 +3381,9 @@ export default function App(){
                   {trainData.map(t => {
                     const canOne = t.score != null && !!mtMap[t.label];
                     const scoreColor = t.score>=70?"#6fe0a8":t.score>=40?"#f0c850":"#e06060";
-                    // 이 훈련명이 현재 어느 그룹 카탈로그에 있는지 찾기
                     const inGroup = groups.find(g => (trainCatalog[g.id]||[]).includes(t.label));
+                    // 이 훈련의 메타 정보 (단위, 방향, 범위)
+                    const mtType = mtTypes.find(mt => mt.label === t.label);
                     return (
                       <div key={t.label} style={{background:"rgba(7,21,38,0.6)", border:"1px solid #1d4a86", borderRadius:8, padding:"10px 12px"}}>
                         {/* 훈련명 + 측정값 + 점수 */}
@@ -3397,15 +3398,15 @@ export default function App(){
                           </div>
                         </div>
 
-                        {/* ① 훈련 카탈로그에 이름 추가 */}
+                        {/* ① 그룹에 추가 (카탈로그 + 능력치 항목 자동 등록 + 측정값 반영) */}
                         <div style={{display:"flex", gap:6, alignItems:"center", marginBottom:6}}>
-                          <span style={{fontSize:11, color:"#5b8ab0", flexShrink:0}}>훈련 카탈로그:</span>
+                          <span style={{fontSize:11, color:"#5b8ab0", flexShrink:0}}>그룹에 추가:</span>
                           {inGroup ? (
                             <>
-                              <span style={{fontSize:11, color:"#6fe0a8", flex:1}}>{inGroup.name} 그룹에 있음</span>
+                              <span style={{fontSize:11, color:"#6fe0a8", flex:1}}>{inGroup.name} 그룹에 등록됨</span>
                               <button onClick={()=>{
                                 setTrainCatalog(prev => ({...prev, [inGroup.id]: (prev[inGroup.id]||[]).filter(n=>n!==t.label)}));
-                                setMtMsg(`🗑 "${t.label}" 카탈로그에서 삭제됨`);
+                                setMtMsg(`🗑 "${t.label}" 그룹에서 삭제됨`);
                               }} style={{flexShrink:0, background:"rgba(140,30,30,0.3)", border:"1px solid #8a2a2a", color:"#f07070", borderRadius:4, padding:"3px 10px", fontSize:11, cursor:"pointer"}}>삭제</button>
                             </>
                           ) : (
@@ -3415,11 +3416,42 @@ export default function App(){
                                 {groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
                               </select>
                               <button onClick={()=>{
-                                const sel = document.getElementById(`cat-sel-${t.label}`);
-                                const gid = sel?.value || groups[0]?.id;
+                                const selEl = document.getElementById(`cat-sel-${t.label}`);
+                                const gid = selEl?.value || groups[0]?.id;
                                 if(!gid) return;
+
+                                // ① 훈련 카탈로그에 추가
                                 setTrainCatalog(prev => ({...prev, [gid]: [...new Set([...(prev[gid]||[]), t.label])]}));
-                                setMtMsg(`✅ "${t.label}" → ${groups.find(g=>g.id===gid)?.name} 카탈로그에 추가됨`);
+
+                                // ② 스키마에 능력치 항목이 없으면 자동 생성
+                                const existingAb = schema.abilities.find(a => a.label === t.label);
+                                let abilKey = existingAb?.key;
+                                if(!existingAb && mtType) {
+                                  abilKey = "a_" + Date.now() + "_" + Math.floor(Math.random()*1000);
+                                  const capturedKey = abilKey;
+                                  updateSchema(s => {
+                                    s.abilities.push({
+                                      key: capturedKey,
+                                      label: t.label,
+                                      group: gid,
+                                      unit: mtType.unit,
+                                      direction: mtType.dir,
+                                      min: mtType.minVal,
+                                      max: mtType.maxVal,
+                                    });
+                                    return s;
+                                  });
+                                }
+
+                                // ③ 측정값이 있으면 선수에게 반영
+                                if(abilKey && t.raw != null) {
+                                  setPlayers(prev => prev.map(p => p.id === display.id
+                                    ? {...p, attrs: {...(p.attrs||{}), [abilKey]: t.raw}}
+                                    : p));
+                                }
+
+                                const gName = groups.find(g=>g.id===gid)?.name||gid;
+                                setMtMsg(`✅ "${t.label}" → ${gName} 그룹 등록${t.raw!=null?`, 측정값(${t.raw}${t.unit}) 반영`:""}`);
                               }} style={{flexShrink:0, background:"rgba(20,60,100,0.5)", border:"1px solid #2a66c9", color:"#a0d8ff", borderRadius:4, padding:"3px 10px", fontSize:11, fontWeight:700, cursor:"pointer"}}>+ 추가</button>
                             </>
                           )}
