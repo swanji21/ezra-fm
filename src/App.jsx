@@ -3278,8 +3278,11 @@ export default function App(){
               newAttrs[finalKey] = val;
             }
           });
-          setPlayers(prev => prev.map(p => p.id === display.id ? {...p, attrs: newAttrs} : p));
-          setMtMsg(`✅ ${display.name}의 능력치가 업데이트 되었습니다.`);
+          const snap = { date: TODAY, label: "📡 모션탭 측정", attrs: { ...newAttrs } };
+          setPlayers(prev => prev.map(p => p.id === display.id
+            ? { ...p, attrs: newAttrs, history: [...(p.history||[]), snap] }
+            : p));
+          setMtMsg(`✅ ${display.name} 측정 기록 저장됨 (성장 추적에 반영)`);
         }
 
         function addMtType(){
@@ -3455,15 +3458,18 @@ export default function App(){
                                   });
                                 }
 
-                                // ③ 측정값이 있으면 선수에게 반영
+                                // ③ 측정값이 있으면 선수에게 반영 + 성장 스냅샷 추가
                                 if(abilKey && t.raw != null) {
-                                  setPlayers(prev => prev.map(p => p.id === display.id
-                                    ? {...p, attrs: {...(p.attrs||{}), [abilKey]: t.raw}}
-                                    : p));
+                                  setPlayers(prev => prev.map(p => {
+                                    if(p.id !== display.id) return p;
+                                    const newAttrs = {...(p.attrs||{}), [abilKey]: t.raw};
+                                    const snap = { date: TODAY, label: `📡 ${t.label}`, attrs: {...newAttrs} };
+                                    return { ...p, attrs: newAttrs, history: [...(p.history||[]), snap] };
+                                  }));
                                 }
 
                                 const gName = groups.find(g=>g.id===gid)?.name||gid;
-                                setMtMsg(`✅ "${t.label}" → ${gName} 그룹 등록${t.raw!=null?`, 측정값(${t.raw}${t.unit}) 반영`:""}`);
+                                setMtMsg(`✅ "${t.label}" → ${gName} 등록, 측정값 기록 저장`);
                               }} style={{flexShrink:0, background:"rgba(20,60,100,0.5)", border:"1px solid #2a66c9", color:"#a0d8ff", borderRadius:4, padding:"3px 10px", fontSize:11, fontWeight:700, cursor:"pointer"}}>+ 추가</button>
                             </>
                           )}
