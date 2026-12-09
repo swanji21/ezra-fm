@@ -3226,21 +3226,23 @@ export default function App(){
         }
 
         function aggregate(trainLabel, colKey, dir){
-          if(!mtRows) return null;
+          if(!mtRows) return { raw: null, vals: [] };
           const vals = mtRows
             .filter(r => String(r["게임시컨텐츠"]||"").includes(trainLabel))
             .map(r => Number(r[colKey]))
             .filter(v => !isNaN(v) && v > 0);
-          if(!vals.length) return null;
-          if(mtAgg === "best") return dir === "low" ? Math.min(...vals) : Math.max(...vals);
-          if(mtAgg === "last") return vals[vals.length-1];
-          return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length * 100)/100;
+          if(!vals.length) return { raw: null, vals: [] };
+          let raw;
+          if(mtAgg === "best") raw = dir === "low" ? Math.min(...vals) : Math.max(...vals);
+          else if(mtAgg === "last") raw = vals[vals.length-1];
+          else raw = Math.round(vals.reduce((a,b)=>a+b,0)/vals.length * 100)/100;
+          return { raw, vals };
         }
 
         const trainData = mtTypes.map(mt => {
-          const raw = aggregate(mt.label, mt.col, mt.dir);
+          const { raw, vals } = aggregate(mt.label, mt.col, mt.dir);
           const score = raw != null ? mtScore(mt, raw) : null;
-          return { ...mt, raw, score };
+          return { ...mt, raw, score, vals };
         });
 
         const hasAny = mtRows && mtRows.length > 0;
@@ -3397,6 +3399,12 @@ export default function App(){
                               <span style={{fontSize:16, fontWeight:900, color:scoreColor, minWidth:28, textAlign:"right"}}>{t.score}</span>}
                           </div>
                         </div>
+                        {/* 읽힌 값 목록 (차이 확인용) */}
+                        {t.vals && t.vals.length > 0 && (
+                          <div style={{fontSize:10, color:"#4a7a9a", marginBottom:6, lineHeight:"1.6"}}>
+                            읽힌 {t.vals.length}개: {t.vals.join(", ")}{t.unit} → {mtAgg==="best"?"최고":"최근값"||"평균"}: <strong style={{color:"#a0d8ff"}}>{t.raw}{t.unit}</strong>
+                          </div>
+                        )}
 
                         {/* ① 그룹에 추가 (카탈로그 + 능력치 항목 자동 등록 + 측정값 반영) */}
                         <div style={{display:"flex", gap:6, alignItems:"center", marginBottom:6}}>
