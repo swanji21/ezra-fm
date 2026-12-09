@@ -3218,6 +3218,9 @@ export default function App(){
                 return obj;
               }).filter(r => r["게임시컨텐츠"]);
               setMtRows(rows);
+              // 파일의 열 이름을 메시지로 표시 (매칭 디버그)
+              setMtMsg(`📋 열: ${header.filter(h=>h).join(" · ")}`);
+
             } catch(err) {
               setMtMsg("파일 파싱 오류: " + err.message);
             }
@@ -3284,7 +3287,7 @@ export default function App(){
           if(!label){ return; }
           const minV = Number(mtNewMin), maxV = Number(mtNewMax);
           if(isNaN(minV)||isNaN(maxV)||minV===maxV){ setMtMsg("100점/0점 기준값을 올바르게 입력하세요."); return; }
-          const unit = mtNewCol === "운동 터치수" ? "회" : "초";
+          const unit = mtNewCol === "운동 터치수" ? "회" : "초"; // 반응시간, 운동시간 모두 초
           const newItem = { label, col:mtNewCol, unit, dir:mtNewDir, minVal: mtNewDir==="low"?maxV:minV, maxVal: mtNewDir==="low"?minV:maxV };
           setMtTypes(prev => [...prev, newItem]);
           setMtMap(m => ({...m, [label]: ""}));
@@ -3351,6 +3354,7 @@ export default function App(){
                         <select value={mtNewCol} onChange={e=>setMtNewCol(e.target.value)} style={inp}>
                           <option value="반응시간(평균)">반응시간(평균) — 초</option>
                           <option value="운동 터치수">운동 터치수 — 회</option>
+                          <option value="운동시간(초)">운동시간(초) — 초</option>
                         </select>
                         <select value={mtNewDir} onChange={e=>setMtNewDir(e.target.value)} style={inp}>
                           <option value="low">낮을수록 좋음 ↓</option>
@@ -3371,7 +3375,7 @@ export default function App(){
                 {/* 집계 방식 */}
                 <div style={{display:"flex", gap:12, marginBottom:12, alignItems:"center"}}>
                   <span style={{fontSize:12, color:"#7ea8cc"}}>집계 방식:</span>
-                  {[["best","최고값"],["last","최근값"],["avg","평균값"]].map(([v,l]) => (
+                  {[["best","최고값"],["last","최근값"],["avg","평균 (재평균 주의)"]].map(([v,l]) => (
                     <label key={v} style={{fontSize:12, color: mtAgg===v ? "#6fe0a8" : "#7ea8cc", cursor:"pointer", display:"flex", gap:4, alignItems:"center"}}>
                       <input type="radio" name="mtAgg" value={v} checked={mtAgg===v} onChange={()=>setMtAgg(v)} style={{accentColor:"#6fe0a8"}}/> {l}
                     </label>
