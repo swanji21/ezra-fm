@@ -962,12 +962,15 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   </div>
 
   <!-- 헤더 하단 연결 바 -->
-  <div style="background:${HDR};border-radius:0 0 0 0;height:4px;margin-bottom:8px;"></div>
+  <div style="background:${HDR};height:3px;margin-bottom:0;"></div>
+
+  <!-- 콘텐츠 패딩 래퍼 -->
+  <div style="padding:8px 10px;flex:1;display:flex;flex-direction:column;min-height:0;">
 
   <!-- 메인 3단 -->
-  <div class="row" style="display:flex;gap:7px;margin-bottom:7px;flex:1.45;">
+  <div class="row" style="display:flex;gap:6px;margin-bottom:6px;flex:1.4;">
     <!-- 1단: 레이더 + 카테고리 점수 -->
-    <div style="width:172px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+    <div style="flex:1;min-width:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
       <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">레이더 &amp; 카테고리</span></div>
       <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill" style="justify-content:space-evenly;"><div style="display:flex;justify-content:center;margin-bottom:6px;">${radarSvg}</div>
@@ -975,7 +978,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
       </div>
     </div>
     <!-- 2단: 포지션 적합도 -->
-    <div style="width:165px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+    <div style="flex:1;min-width:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
       <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">포지션 적합도</span></div>
       <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${fitRows}
@@ -986,7 +989,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
       </div>
     </div>
     <!-- 3단: 능력치 분석 (2열) -->
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+    <div style="flex:1.1;min-width:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
       <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">능력치 분석</span></div>
       <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${abilityHtml}</div>
@@ -994,15 +997,15 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
     </div>
   </div>
 
-  <!-- 하단 2단: 성장 추적 | 훈련 추천 -->
-  <div class="row" style="display:flex;gap:7px;margin-bottom:7px;flex:1;">
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+  <!-- 하단 2단: 성장 추적(좁) | 훈련 추천(넓) -->
+  <div class="row" style="display:flex;gap:6px;margin-bottom:6px;flex:1;">
+    <div style="flex:1;min-width:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
       <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">📈 성장 추적 (스냅샷 ${hist.length}회)</span></div>
       <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${growthHtml}</div>
       </div>
     </div>
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+    <div style="flex:1.6;min-width:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
       <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">⚽ 맞춤 훈련 추천</span></div>
       <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill" style="justify-content:space-evenly;">${trainHtml}</div>
@@ -1010,7 +1013,8 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
     </div>
   </div>
 
-  <div style="padding-top:5px;border-top:2px solid ${HDR};font-size:8px;color:${TXT4};text-align:center;letter-spacing:1.5px;">EZRA FOOTBALL CLUB · ${E(p.name)} · ${date}</div>`;
+  <div style="padding-top:5px;border-top:1.5px solid ${BORDER2};font-size:8px;color:${TXT4};text-align:center;letter-spacing:1.5px;">EZRA FOOTBALL CLUB · ${E(p.name)} · ${date}</div>
+  </div>`; /* 콘텐츠 패딩 래퍼 닫기 */
 
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/>
 <title>${E(p.name)} 선수 리포트</title>
@@ -1019,7 +1023,7 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body{ margin:0; background:#e8eef8; color:#0d1b30; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
   html,body{ height:100%; }
-  .sheet{ max-width:760px; margin:0 auto; padding:12px 16px; display:flex; flex-direction:column; min-height:1075px; background:#f2f6fc; border-radius:8px; }
+  .sheet{ max-width:760px; margin:12px auto; padding:0; display:flex; flex-direction:column; min-height:1075px; background:#f2f6fc; border-radius:12px; border:1.5px solid #b0c4de; box-shadow:0 4px 24px rgba(14,32,64,0.10); overflow:hidden; }
   .fill{ flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden; }
   .col{ flex:1; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
   .toolbar{ text-align:center; margin:10px 0; }
@@ -1029,9 +1033,10 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
     .toolbar{ display:none; }
     html,body{ width:210mm; height:297mm; overflow:hidden; background:#e8eef8 !important; }
     .sheet{
-      max-width:none; width:100%; padding:0 3px; margin:0;
+      max-width:none; width:100%; padding:0; margin:0;
       height:287mm; min-height:0; overflow:hidden;
-      border-radius:0; background:#f2f6fc !important;
+      border-radius:0; border:none; box-shadow:none;
+      background:#f2f6fc !important;
     }
     .row{ overflow:hidden; min-height:0; margin-bottom:4px !important; }
     .fill{ overflow:hidden; }
