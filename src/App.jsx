@@ -1015,17 +1015,28 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/>
 <title>${E(p.name)} 선수 리포트</title>
 <style>
-  @page { margin:8mm; size:A4 portrait; }
+  @page { margin:5mm; size:A4 portrait; }
   *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body{ margin:0; background:#e8eef8; color:#0d1b30; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
   html,body{ height:100%; }
   .sheet{ max-width:760px; margin:0 auto; padding:12px 16px; display:flex; flex-direction:column; min-height:1075px; background:#f2f6fc; border-radius:8px; }
-  .fill{ flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; }
-  .col{ flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .fill{ flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden; }
+  .col{ flex:1; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
   .toolbar{ text-align:center; margin:10px 0; }
   .wm{ position:fixed; left:50%; top:50%; width:150mm; max-width:86vw; transform:translate(-50%,-50%); opacity:0.06; pointer-events:none; z-index:50; }
   .toolbar button{ font-size:14.9px; padding:8px 24px; cursor:pointer; border-radius:6px; border:none; background:#16428a; color:#ffffff; font-weight:700; }
-  @media print{ .toolbar{ display:none; } body{ font-size:10.3px; } .sheet{ max-width:none; padding:0; height:280mm; min-height:0; } }
+  @media print{
+    .toolbar{ display:none; }
+    html,body{ width:210mm; height:297mm; overflow:hidden; background:#e8eef8 !important; }
+    .sheet{
+      max-width:none; width:100%; padding:0 3px; margin:0;
+      height:287mm; min-height:0; overflow:hidden;
+      border-radius:0; background:#f2f6fc !important;
+    }
+    .row{ overflow:hidden; min-height:0; margin-bottom:4px !important; }
+    .fill{ overflow:hidden; }
+    .col{ overflow:hidden; }
+  }
 </style></head><body>
 <div class="toolbar"><button onclick="window.print()">🖨 인쇄하기</button></div>
 <img class="wm" src="${location.origin}/crest.png" alt="" aria-hidden="true"/>
