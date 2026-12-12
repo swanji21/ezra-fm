@@ -778,9 +778,12 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   const ovrC = v>=70?"#1f9d55":v>=50?"#d9900f":"#d8443a";
   const posC = {GK:"#d9900f",CB:"#16428a",LB:"#16428a",RB:"#16428a",CDM:"#1f9d55",CM:"#1f9d55",CAM:"#1f9d55",LW:"#d94677",RW:"#d94677",ST:"#d94677"};
   const grpC = ["#16428a","#1f9d55","#d9900f","#8b5cf6","#d94677","#0e9488","#65a30d","#e8711c"];
-  const BG="#ffffff", BG2="#f4f6f9", BG3="#eef3fb";
-  const BORDER="#d6d2ca", BORDER2="#e6e2db";
-  const TXT="#14223b", TXT2="#3a4a63", TXT3="#6b7a90", TXT4="#93a0b3";
+  const BG="#f2f6fc", BG2="#ffffff", BG3="#e8f0fb";
+  const BORDER="#b0c4de", BORDER2="#c8d8ee";
+  const TXT="#0d1b30", TXT2="#243654", TXT3="#4a6480", TXT4="#7a9ab8";
+  const HDR="#0f2040";   // 섹션 헤더 배경 (진한 네이비)
+  const HDR_T="#e8f0ff"; // 섹션 헤더 텍스트 (연한 블루-화이트)
+  const GOLD="#f5b133";
   const E = escapeHtml;
 
   // ── 헤더 사진 (소형, 48×48) ──
@@ -933,77 +936,90 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   }
 
   const body=`
-  <!-- 헤더 -->
-  <div style="background:${BG3};border:1px solid ${BORDER};border-top:4px solid #16428a;border-bottom:2px solid #f5b133;border-radius:6px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin-bottom:7px;">
-    ${photoEl}
+  <!-- 헤더: 진한 네이비 배경 -->
+  <div style="background:${HDR};border-radius:7px 7px 0 0;padding:10px 14px;display:flex;align-items:center;gap:12px;margin-bottom:0;border-bottom:3px solid ${GOLD};">
+    ${photoEl.replace(/border:2px solid [^;]+/, `border:2px solid ${GOLD}44`)}
     <div style="flex:1;min-width:0;">
-      <div style="font-size:8px;letter-spacing:2px;color:#b7791f;font-weight:700;text-transform:uppercase;margin-bottom:1px;">EZRA FOOTBALL CLUB · Player Report</div>
-      <div style="font-size:20.7px;font-weight:900;letter-spacing:0.5px;line-height:1.1;">${E(p.name)}</div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">
-        <span style="font-size:9.2px;color:${TXT3};"><b style="color:${TXT4};">포지션</b> ${E(p.pos||"-")}</span>
-        ${p.age?`<span style="font-size:9.2px;color:${TXT3};"><b style="color:${TXT4};">나이</b> ${p.age}</span>`:""}
-        ${p.number?`<span style="font-size:9.2px;color:${TXT3};"><b style="color:${TXT4};">#</b>${E(String(p.number))}</span>`:""}
-        ${p.club?`<span style="font-size:9.2px;color:${TXT3};"><b style="color:${TXT4};">구단</b> ${E(p.club)}</span>`:""}
-        ${teamName?`<span style="font-size:9.2px;color:${TXT3};">${E(teamName)}</span>`:""}
-        <span style="font-size:9.2px;color:${TXT3};margin-left:auto;">${date}</span>
+      <div style="font-size:7.5px;letter-spacing:2.5px;color:${GOLD};font-weight:700;text-transform:uppercase;margin-bottom:2px;">EZRA FOOTBALL CLUB · Player Report</div>
+      <div style="font-size:22px;font-weight:900;letter-spacing:0.5px;line-height:1.1;color:#ffffff;">${E(p.name)}</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;">
+        <span style="font-size:9px;color:#a0c0e8;"><b style="color:#c8ddf4;">포지션</b> ${E(p.pos||"-")}</span>
+        ${p.age?`<span style="font-size:9px;color:#a0c0e8;"><b style="color:#c8ddf4;">나이</b> ${p.age}</span>`:""}
+        ${p.number?`<span style="font-size:9px;color:#a0c0e8;"><b style="color:#c8ddf4;">#</b>${E(String(p.number))}</span>`:""}
+        ${p.club?`<span style="font-size:9px;color:#a0c0e8;"><b style="color:#c8ddf4;">구단</b> ${E(p.club)}</span>`:""}
+        ${teamName?`<span style="font-size:9px;color:#a0c0e8;">${E(teamName)}</span>`:""}
+        <span style="font-size:9px;color:#7090b0;margin-left:auto;">${date}</span>
       </div>
     </div>
     <div style="text-align:center;flex-shrink:0;">
-      ${ovrRing}
-      <div style="font-size:8px;color:${ovrC};font-weight:700;margin-top:1px;">OVR</div>
+      ${ovrRing.replace(/fill="none" stroke="[^"]*" stroke-width="4"\/><circle/, `fill="none" stroke="#1e3a60" stroke-width="4"/><circle`)}
+      <div style="font-size:7.5px;color:${ovrC};font-weight:700;margin-top:2px;letter-spacing:1px;">OVR</div>
     </div>
-    <div style="text-align:center;flex-shrink:0;">
-      <div style="font-size:8px;color:${TXT4};margin-bottom:2px;">최적</div>
-      <div style="font-size:18.4px;font-weight:900;color:${posC[topPos]||"#16428a"};">${topPos}</div>
+    <div style="text-align:center;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:6px 10px;">
+      <div style="font-size:7.5px;color:#7090b0;margin-bottom:1px;">최적 포지션</div>
+      <div style="font-size:20px;font-weight:900;color:${posC[topPos]||GOLD};">${topPos}</div>
     </div>
   </div>
+
+  <!-- 헤더 하단 연결 바 -->
+  <div style="background:${HDR};border-radius:0 0 0 0;height:4px;margin-bottom:8px;"></div>
 
   <!-- 메인 3단 -->
   <div class="row" style="display:flex;gap:7px;margin-bottom:7px;flex:1.45;">
     <!-- 1단: 레이더 + 카테고리 점수 -->
-    <div style="width:172px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};display:flex;flex-direction:column;min-height:0;">
-      <div style="font-size:9.2px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">레이더 & 카테고리</div>
+    <div style="width:172px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+      <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">레이더 &amp; 카테고리</span></div>
+      <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill" style="justify-content:space-evenly;"><div style="display:flex;justify-content:center;margin-bottom:6px;">${radarSvg}</div>
       <div>${groupBars}</div></div>
+      </div>
     </div>
     <!-- 2단: 포지션 적합도 -->
-    <div style="width:165px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};display:flex;flex-direction:column;min-height:0;">
-      <div style="font-size:9.2px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">포지션 적합도</div>
+    <div style="width:165px;flex-shrink:0;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+      <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">포지션 적합도</span></div>
+      <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${fitRows}
       <div style="margin-top:7px;border-top:1px solid ${BORDER2};padding-top:5px;">
-        <div style="font-size:8px;color:${TXT4};margin-bottom:3px;">TOP 3 핵심 능력치</div>
+        <div style="font-size:7.5px;color:${TXT4};margin-bottom:3px;letter-spacing:0.5px;">TOP 3 핵심 능력치</div>
         ${top3Chips}
       </div></div>
+      </div>
     </div>
     <!-- 3단: 능력치 분석 (2열) -->
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};display:flex;flex-direction:column;min-height:0;">
-      <div style="font-size:9.2px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">능력치 분석</div>
+    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+      <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">능력치 분석</span></div>
+      <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${abilityHtml}</div>
+      </div>
     </div>
   </div>
 
   <!-- 하단 2단: 성장 추적 | 훈련 추천 -->
   <div class="row" style="display:flex;gap:7px;margin-bottom:7px;flex:1;">
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};display:flex;flex-direction:column;min-height:0;">
-      <div style="font-size:9.2px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">📈 성장 추적 (스냅샷 ${hist.length}회)</div>
+    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+      <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">📈 성장 추적 (스냅샷 ${hist.length}회)</span></div>
+      <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill">${growthHtml}</div>
+      </div>
     </div>
-    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;padding:7px;background:${BG2};display:flex;flex-direction:column;min-height:0;">
-      <div style="font-size:9.2px;font-weight:700;color:#16428a;letter-spacing:1px;margin-bottom:5px;">⚽ 맞춤 훈련 추천</div>
+    <div style="flex:1;border:1px solid ${BORDER};border-radius:6px;overflow:hidden;background:${BG2};display:flex;flex-direction:column;min-height:0;">
+      <div style="background:${HDR};padding:5px 8px;"><span style="font-size:8.5px;font-weight:700;color:${HDR_T};letter-spacing:1.5px;">⚽ 맞춤 훈련 추천</span></div>
+      <div style="padding:7px;flex:1;display:flex;flex-direction:column;">
       <div class="fill" style="justify-content:space-evenly;">${trainHtml}</div>
+      </div>
     </div>
   </div>
 
-  <div style="padding-top:5px;border-top:1px solid ${BORDER2};font-size:8.6px;color:${TXT4};text-align:center;letter-spacing:1px;">EZRA FOOTBALL CLUB · ${E(p.name)} · ${date}</div>`;
+  <div style="padding-top:5px;border-top:2px solid ${HDR};font-size:8px;color:${TXT4};text-align:center;letter-spacing:1.5px;">EZRA FOOTBALL CLUB · ${E(p.name)} · ${date}</div>`;
 
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/>
 <title>${E(p.name)} 선수 리포트</title>
 <style>
   @page { margin:8mm; size:A4 portrait; }
   *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body{ margin:0; background:#ffffff; color:#14223b; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
+  body{ margin:0; background:#e8eef8; color:#0d1b30; font-family:'Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif; }
   html,body{ height:100%; }
-  .sheet{ max-width:760px; margin:0 auto; padding:10px 14px; display:flex; flex-direction:column; min-height:1075px; }
+  .sheet{ max-width:760px; margin:0 auto; padding:12px 16px; display:flex; flex-direction:column; min-height:1075px; background:#f2f6fc; border-radius:8px; }
   .fill{ flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; }
   .col{ flex:1; display:flex; flex-direction:column; justify-content:space-between; }
   .toolbar{ text-align:center; margin:10px 0; }
