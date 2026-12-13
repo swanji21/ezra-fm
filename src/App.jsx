@@ -1017,15 +1017,14 @@ function buildPlayerReportFullDoc(p, team, abilities, groups, radarAxes, trainCa
   .toolbar button{ font-size:14.9px; padding:8px 24px; cursor:pointer; border-radius:6px; border:none; background:#16428a; color:#ffffff; font-weight:700; }
   @media print{
     .toolbar{ display:none; }
-    html,body{ width:210mm; height:297mm; overflow:hidden; background:#e8eef8 !important; }
-    html,body{ background:#07111f !important; }
+    html,body{ background:#ffffff !important; height:auto; overflow:visible; }
     .sheet{
       max-width:none; width:100%; padding:0; margin:0;
-      height:287mm; min-height:0; overflow:hidden;
-      border-radius:0; border:none; box-shadow:none;
+      min-height:0; height:auto; overflow:visible;
+      border-radius:8px; border:1.5px solid #1e3860; box-shadow:none;
       background:#0d1f38 !important;
     }
-    .row{ overflow:hidden; min-height:0; margin-bottom:4px !important; }
+    .row{ overflow:hidden; min-height:0; }
     .fill{ overflow:hidden; }
     .col{ overflow:hidden; }
   }
